@@ -1,4 +1,5 @@
 """Offline checks for playground input variants; no TensorFlow or WOMD download."""
+import json
 import math
 import unittest
 
@@ -70,6 +71,22 @@ class PromptVariantTests(unittest.TestCase):
         self.assertNotIn(HYBRID_OUTPUT_INSTRUCTION, result[0]['content'])
         self.assertIn('2-3 short sentences', result[0]['content'])
 
+    def test_decoded_labels(self):
+        from src.models.playground_variants import with_decoded_labels
+        messages = [{'role': 'system', 'content':
+                     'Header.\nMap types: 1 freeway lane.\nAgent types: 1 vehicle.\n'
+                     'Traffic lights: 6 go.\nTail.'},
+                    {'role': 'user', 'content': json.dumps({
+                        'neighbors': [{'type': 1, 'history': []}, {'type': 9, 'history': []}],
+                        'map_points': [['feature_1', 2, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]],
+                        'light_histories': [[['feature_2', 6, 0.0, 0.0, 0.0], None]]})}]
+        result = with_decoded_labels(messages)
+        payload = json.loads(result[1]['content'])
+        self.assertEqual([n['type'] for n in payload['neighbors']], ['vehicle', 9])
+        self.assertEqual(payload['map_points'][0][1], 'lane')
+        self.assertEqual(payload['light_histories'][0][0][1], 'go')
+        self.assertEqual(result[0]['content'], 'Header.\nTail.')
+
     def test_extract_reasoned_json(self):
         text = ('The lead car brakes, so I slow down. Turn is near.\n'
                 '{"speed_mps":8.1,"curvature_1pm":0.01}')
@@ -86,7 +103,7 @@ class LightLaneNoteTests(unittest.TestCase):
         obs, _ = build_observation(example_features())
         self.assertEqual(ego_lane_light_note(obs),
                          'The traffic light controlling your current lane (id 101) '
-                         'shows state 6 at (2.00, 0.00) m.')
+                         'shows "go" at (2.00, 0.00) m.')
 
     def test_no_light_on_lane(self):
         raw = example_features()

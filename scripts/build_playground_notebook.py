@@ -119,6 +119,7 @@ torch.cuda.manual_seed_all(17)
         'use_role_prompt': True,
         'use_reasoning': False,
         'use_light_lane_tag': True,
+        'use_decoded_labels': True,
         'show_route_geometry': True,
     }) + '\nGENERATION = ' + repr(model)
         + '\nSCENE = ' + repr(scene)
@@ -247,6 +248,8 @@ if PLAYGROUND['use_reasoning']:
     messages = with_reasoning_output(messages)
 if PLAYGROUND['use_role_prompt']:
     messages = with_role_prompt(messages)
+if PLAYGROUND['use_decoded_labels']:
+    messages = with_decoded_labels(messages)
 extras = []
 if PLAYGROUND['use_derived_motion']:
     extras.append('Derived ego motion: ' + json.dumps(derived_motion_summary(observation)))

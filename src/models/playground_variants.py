@@ -3,6 +3,7 @@
 Exploratory knobs for notebooks/06_input_playground.ipynb; none of this is a
 versioned result until a knob graduates through preregistration.
 """
+import json
 import math
 import re
 
@@ -10,6 +11,13 @@ from src.data.womd_dataset import Observation
 from src.models.hybrid_zero_shot import HYBRID_OUTPUT_INSTRUCTION, hybrid_output_model
 
 LANE_TYPES = (1, 2, 3)
+
+MAP_TYPE_NAMES = {1: 'freeway_lane', 2: 'lane', 3: 'bike_lane', 15: 'road_edge',
+                  16: 'road_edge', 17: 'stop_sign', 18: 'crosswalk', 19: 'speed_bump'}
+AGENT_TYPE_NAMES = {0: 'unknown', 1: 'vehicle', 2: 'pedestrian', 3: 'cyclist', 4: 'other'}
+LIGHT_STATE_NAMES = {0: 'unknown', 1: 'arrow_stop', 2: 'arrow_caution', 3: 'arrow_go',
+                     4: 'stop', 5: 'caution', 6: 'go', 7: 'flashing_stop', 8: 'flashing_caution'}
+LEGEND_PREFIXES = ('Map types:', 'Agent types:', 'Traffic lights:')
 
 ROLE_SENTENCE = ('You are the motion planner of a self-driving car. '
                  '"Ego" is your own vehicle; predict its future motion.')
@@ -66,6 +74,26 @@ def with_reasoning_output(messages: list[dict]) -> list[dict]:
     return result
 
 
+def with_decoded_labels(messages: list[dict]) -> list[dict]:
+    """Write label names into the scene JSON and drop the code legend from system."""
+    result = [dict(message) for message in messages]
+    payload = json.loads(result[1]['content'])
+    for row in payload.get('neighbors', []):
+        row['type'] = AGENT_TYPE_NAMES.get(row['type'], row['type'])
+    for row in payload.get('map_points', []):
+        row[1] = MAP_TYPE_NAMES.get(row[1], row[1])
+    for history in payload.get('light_histories', []):
+        for entry in history:
+            if entry is not None:
+                entry[1] = LIGHT_STATE_NAMES.get(entry[1], entry[1])
+    result[1]['content'] = json.dumps(payload, ensure_ascii=True, allow_nan=False,
+                                      separators=(',', ':'))
+    lines = result[0]['content'].split('\n')
+    result[0]['content'] = '\n'.join(line for line in lines
+                                     if not line.startswith(LEGEND_PREFIXES))
+    return result
+
+
 def extract_reasoned_json(text: str) -> str | None:
     """Find the motion JSON anywhere in free text; return None when absent."""
     number = r'-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?'
@@ -97,6 +125,8 @@ def ego_lane_light_note(observation: Observation) -> str:
     for slot in range(len(lights.valid[current])):
         if lights.valid[current][slot] and lights.lane_id[current][slot] == lane:
             x, y = lights.xyz[current][slot][:2]
+            state = lights.state[current][slot]
+            name = LIGHT_STATE_NAMES.get(state, state)
             return (f'The traffic light controlling your current lane (id {lane}) '
-                    f'shows state {lights.state[current][slot]} at ({x:.2f}, {y:.2f}) m.')
+                    f'shows "{name}" at ({x:.2f}, {y:.2f}) m.')
     return f'No traffic light controls your current lane (id {lane}).'
