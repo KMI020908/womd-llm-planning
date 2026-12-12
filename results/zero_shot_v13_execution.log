@@ -1,0 +1,204 @@
+[11.500] stderr: 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[11.501] stderr: 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[11.501] stderr: 0.00s - to python to disable frozen modules.
+[11.501] stderr: 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[12.227] stderr: 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[12.227] stderr: 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[12.227] stderr: 0.00s - to python to disable frozen modules.
+[12.227] stderr: 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[13.799] stdout: DNS preflight passed
+[39.295] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[39.295] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.295] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.295] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[39.295] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[39.295] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.499] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[39.499] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.499] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.499] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[39.499] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[39.499] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.499] stderr: 
+[39.499] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[39.499] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.499] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.499] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[39.499] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[39.499] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[39.588] stdout: Pinned package installation verified
+[106.008] stdout: Allocated CUDA devices: ['Tesla T4', 'Tesla T4']
+[106.014] stdout: Python 3.13.16 ; torch 2.11.0+cu130 ; CUDA 13.0
+[106.014] stdout: GPU: Tesla T4
+[106.384] stderr: test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... 
+[106.386] stderr: test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... ok
+[106.386] stderr: 
+[106.386] stderr: ok
+[106.388] stderr: test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... 
+[106.389] stderr: test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... ok
+[106.389] stderr: 
+[106.389] stderr: ok
+[106.391] stderr: test_ego_audit_detects_wrong_velocity_and_ignores_future (__main__.ZeroShotTests.test_ego_audit_detects_wrong_velocity_and_ignores_future) ... 
+[106.392] stderr: test_ego_audit_detects_wrong_velocity_and_ignores_future (__main__.ZeroShotTests.test_ego_audit_detects_wrong_velocity_and_ignores_future) ... ok
+[106.392] stderr: 
+[106.392] stderr: ok
+[106.395] stderr: test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... 
+[106.395] stderr: test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... ok
+[106.396] stderr: 
+[106.396] stderr: ok
+[106.397] stderr: test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... 
+[106.398] stderr: test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... ok
+[106.398] stderr: 
+[106.398] stderr: ok
+[106.400] stderr: test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... 
+[106.401] stderr: test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... ok
+[106.401] stderr: 
+[106.401] stderr: ok
+[106.403] stderr: test_motion_prompt_uses_observation_without_future_or_baseline (__main__.ZeroShotTests.test_motion_prompt_uses_observation_without_future_or_baseline) ... 
+[106.404] stderr: test_motion_prompt_uses_observation_without_future_or_baseline (__main__.ZeroShotTests.test_motion_prompt_uses_observation_without_future_or_baseline) ... ok
+[106.404] stderr: 
+[106.404] stderr: ok
+[106.405] stderr: test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... 
+[106.406] stderr: test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... ok
+[106.406] stderr: 
+[106.406] stderr: ok
+[106.407] stderr: test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... 
+[106.408] stderr: test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... ok
+[106.408] stderr: 
+[106.408] stderr: ok
+[106.409] stderr: test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... 
+[106.413] stderr: test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... ok
+[106.413] stderr: 
+[106.413] stderr: ok
+[106.414] stderr: test_structured_output_prompt_uses_flat_alternating_coordinates (__main__.ZeroShotTests.test_structured_output_prompt_uses_flat_alternating_coordinates) ... 
+[106.415] stderr: test_structured_output_prompt_uses_flat_alternating_coordinates (__main__.ZeroShotTests.test_structured_output_prompt_uses_flat_alternating_coordinates) ... ok
+[106.415] stderr: 
+[106.415] stderr: ok
+[106.416] stderr: test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... 
+[106.417] stderr: test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... ok
+[106.417] stderr: 
+[106.417] stderr: ok
+[106.418] stderr: test_pydantic_contract_rejects_old_wrong_horizons_and_coercion (__main__.StructuredOutputTests.test_pydantic_contract_rejects_old_wrong_horizons_and_coercion) ... 
+[106.572] stderr: test_pydantic_contract_rejects_old_wrong_horizons_and_coercion (__main__.StructuredOutputTests.test_pydantic_contract_rejects_old_wrong_horizons_and_coercion) ... ok
+[106.572] stderr: 
+[106.572] stderr: ok
+[106.573] stderr: test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output (__main__.StructuredOutputTests.test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output) ... 
+[106.640] stderr: test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output (__main__.StructuredOutputTests.test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output) ... ok
+[106.640] stderr: 
+[106.640] stderr: ok
+[106.641] stderr: 
+[106.641] stderr: 
+[106.641] stderr: 
+[106.642] stderr: ----------------------------------------------------------------------
+[106.642] stderr: Ran 14 tests in 0.257s
+[106.642] stderr: 
+[106.642] stderr: OK
+[106.642] stderr: 
+[106.642] stderr: ----------------------------------------------------------------------
+[106.642] stderr: Ran 14 tests in 0.257s
+[106.642] stderr: 
+[106.642] stderr: OK
+[106.649] stdout: Selected common dev scenarios: 3
+[107.227] stdout: Pinned sources and 1 KB probe OK
+[118.640] stdout: Input audit: [{"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.5003998401278722, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.5000999900019995, "neighbors_in_radius": 47, "neighbors_kept": 16, "map_points_in_radius": 2421, "map_cells_in_radius": 1240, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "0fe871e4865607129fc7384df22896d667b728dd1badde7b3358d7b40a7525c0", "scenario_key": "252d45c78762e18151d3a15413c8e0bba269ca564e8267461f9f74a27eab3957"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 15.510029013512515, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 14.860272541242303, "neighbors_in_radius": 45, "neighbors_kept": 16, "map_points_in_radius": 9906, "map_cells_in_radius": 5098, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "24d0d56e9a4d772ac56493c42579c30a3a33d72ff835261e2625023210c089b4", "scenario_key": "e89ef06ad2c30927de66ec5513957baac74c4d1293c8cf9276a64326e236dc63"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.02, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.01, "neighbors_in_radius": 123, "neighbors_kept": 16, "map_points_in_radius": 6012, "map_cells_in_radius": 3199, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "5f601bd1a71cb7df26ccfcb1f1c28ef2e69f92ceb210edc1457bde8129c75a16", "scenario_key": "dadd7326f5c7ce8315f8f9b0a15e90fc052cc57dff29522fe5394b440719a953"}]
+[118.642] stdout: Exact scenario IDs loaded; shared Observation/Target ready for all methods
+[141.092] stdout: Numeric tokenizer replay: {"positive": {"passed": true, "output_tokens": 605}, "negative": {"passed": true, "output_tokens": 605}, "mixed": {"passed": true, "output_tokens": 544}, "exponents": {"passed": true, "output_tokens": 754}}
+[141.640] stderr: `torch_dtype` is deprecated! Use `dtype` instead!
+[141.640] stderr: 
+[141.640] stderr: `torch_dtype` is deprecated! Use `dtype` instead!
+[226.469] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[226.469] stderr:   torch._check_is_size(blocksize)
+[226.469] stderr: 
+[226.469] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[226.469] stderr:   torch._check_is_size(blocksize)
+[271.895] stderr: The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[271.895] stderr: 
+[271.895] stderr: The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[274.039] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[274.039] stderr:   torch._check_is_size(blocksize)
+[274.039] stderr: 
+[274.039] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[274.039] stderr:   torch._check_is_size(blocksize)
+[274.220] stdout: cv e89ef06ad2c3 ok ADE: 3.458594198042257
+[274.220] stdout: ctrv e89ef06ad2c3 ok ADE: 3.7471298808421545
+[382.098] stdout: emma_inspired_zero_shot e89ef06ad2c3 ok ADE: 43.262066155627124
+[382.098] stdout: cv dadd7326f5c7 ok ADE: 0.10695489977487624
+[382.098] stdout: ctrv dadd7326f5c7 ok ADE: 0.1069543900513429
+[494.432] stdout: emma_inspired_zero_shot dadd7326f5c7 ok ADE: 0.1487407441885591
+[494.432] stdout: cv 252d45c78762 ok ADE: 0.3699156548006819
+[494.432] stdout: ctrv 252d45c78762 ok ADE: 0.3707280723583345
+[599.356] stdout: emma_inspired_zero_shot 252d45c78762 ok ADE: 0.40760688681598445
+[599.356] stdout: [
+[599.356] stdout:   {
+[599.356] stdout:     "split": "dev",
+[599.356] stdout:     "model_id": "ctrv",
+[599.356] stdout:     "attempted_scenarios": 3,
+[599.356] stdout:     "invalid_predictions": 0,
+[599.356] stdout:     "invalid_output_rate": 0.0,
+[599.356] stdout:     "scenarios_without_target": 0,
+[599.356] stdout:     "ade_m": 1.4082707810839439,
+[599.356] stdout:     "ade_m_n": 3,
+[599.356] stdout:     "fde_5s_m": 3.651017345253033,
+[599.356] stdout:     "fde_5s_m_n": 3,
+[599.356] stdout:     "l2_1s_m": 0.21182230825996576,
+[599.356] stdout:     "l2_1s_m_n": 3,
+[599.356] stdout:     "l2_3s_m": 1.5909592963129828,
+[599.356] stdout:     "l2_3s_m_n": 3,
+[599.356] stdout:     "l2_5s_m": 3.651017345253033,
+[599.356] stdout:     "l2_5s_m_n": 3,
+[599.356] stdout:     "latency_median_ms": 0.12812099998882331,
+[599.356] stdout:     "latency_p95_ms": 0.13176400000247668,
+[599.356] stdout:     "latency_n": 3
+[599.356] stdout:   },
+[599.356] stdout:   {
+[599.356] stdout:     "split": "dev",
+[599.356] stdout:     "model_id": "cv",
+[599.356] stdout:     "attempted_scenarios": 3,
+[599.356] stdout:     "invalid_predictions": 0,
+[599.356] stdout:     "invalid_output_rate": 0.0,
+[599.356] stdout:     "scenarios_without_target": 0,
+[599.356] stdout:     "ade_m": 1.3118215842059384,
+[599.356] stdout:     "ade_m_n": 3,
+[599.356] stdout:     "fde_5s_m": 3.317480830488298,
+[599.356] stdout:     "fde_5s_m_n": 3,
+[599.356] stdout:     "l2_1s_m": 0.208825821748974,
+[599.356] stdout:     "l2_1s_m_n": 3,
+[599.356] stdout:     "l2_3s_m": 1.5008333321921496,
+[599.356] stdout:     "l2_3s_m_n": 3,
+[599.356] stdout:     "l2_5s_m": 3.317480830488298,
+[599.356] stdout:     "l2_5s_m_n": 3,
+[599.356] stdout:     "latency_median_ms": 0.08441500000344604,
+[599.356] stdout:     "latency_p95_ms": 0.08969800001068506,
+[599.356] stdout:     "latency_n": 3
+[599.356] stdout:   },
+[599.356] stdout:   {
+[599.356] stdout:     "split": "dev",
+[599.356] stdout:     "model_id": "emma_inspired_zero_shot",
+[599.356] stdout:     "attempted_scenarios": 3,
+[599.356] stdout:     "invalid_predictions": 0,
+[599.356] stdout:     "invalid_output_rate": 0.0,
+[599.356] stdout:     "scenarios_without_target": 0,
+[599.356] stdout:     "ade_m": 14.606137928877223,
+[599.356] stdout:     "ade_m_n": 3,
+[599.356] stdout:     "fde_5s_m": 29.251809263853136,
+[599.356] stdout:     "fde_5s_m_n": 3,
+[599.356] stdout:     "l2_1s_m": 5.480357040931779,
+[599.356] stdout:     "l2_1s_m_n": 3,
+[599.356] stdout:     "l2_3s_m": 17.127335156330815,
+[599.356] stdout:     "l2_3s_m_n": 3,
+[599.356] stdout:     "l2_5s_m": 29.251809263853136,
+[599.356] stdout:     "l2_5s_m_n": 3,
+[599.356] stdout:     "latency_median_ms": 107864.44234099997,
+[599.356] stdout:     "latency_p95_ms": 112335.4921780001,
+[599.356] stdout:     "latency_n": 3
+[599.356] stdout:   }
+[599.356] stdout: ]
+[599.401] stdout: Smoke complete; training=False; holdout=False; closed_loop=False
+[605.873] stderr: /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[605.873] stderr:   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[606.081] stderr: /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[606.081] stderr:   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[606.906] stderr: [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[607.014] stderr: [NbConvertApp] Writing 305402 bytes to __notebook__.ipynb
+[609.655] stderr: [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[610.594] stderr: [NbConvertApp] Writing 873859 bytes to __results__.html

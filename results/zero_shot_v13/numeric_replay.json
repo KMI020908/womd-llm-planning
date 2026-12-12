@@ -1,0 +1,18 @@
+{
+  "positive": {
+    "passed": true,
+    "output_tokens": 605
+  },
+  "negative": {
+    "passed": true,
+    "output_tokens": 605
+  },
+  "mixed": {
+    "passed": true,
+    "output_tokens": 544
+  },
+  "exponents": {
+    "passed": true,
+    "output_tokens": 754
+  }
+}

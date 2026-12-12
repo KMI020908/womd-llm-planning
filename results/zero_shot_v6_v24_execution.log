@@ -1,0 +1,235 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+DNS preflight passed
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+Pinned package installation verified
+Allocated CUDA devices: ['Tesla T4', 'Tesla T4']
+Python 3.13.16 ; torch 2.11.0+cu130 ; CUDA 13.0
+GPU: Tesla T4
+test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... 
+test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... ok
+
+ok
+test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... 
+test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... ok
+
+ok
+test_ego_audit_detects_wrong_velocity_and_ignores_future (__main__.ZeroShotTests.test_ego_audit_detects_wrong_velocity_and_ignores_future) ... 
+test_ego_audit_detects_wrong_velocity_and_ignores_future (__main__.ZeroShotTests.test_ego_audit_detects_wrong_velocity_and_ignores_future) ... ok
+
+ok
+test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... 
+test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... ok
+
+ok
+test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... 
+test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... ok
+
+ok
+test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... 
+test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... ok
+
+ok
+test_motion_prompt_uses_observation_without_future_or_baseline (__main__.ZeroShotTests.test_motion_prompt_uses_observation_without_future_or_baseline) ... 
+test_motion_prompt_uses_observation_without_future_or_baseline (__main__.ZeroShotTests.test_motion_prompt_uses_observation_without_future_or_baseline) ... ok
+
+ok
+test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... 
+test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... ok
+
+ok
+test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... 
+test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... ok
+
+ok
+test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... 
+test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... ok
+
+ok
+test_structured_output_prompt_uses_flat_alternating_coordinates (__main__.ZeroShotTests.test_structured_output_prompt_uses_flat_alternating_coordinates) ... 
+test_structured_output_prompt_uses_flat_alternating_coordinates (__main__.ZeroShotTests.test_structured_output_prompt_uses_flat_alternating_coordinates) ... ok
+
+ok
+test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... 
+test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... ok
+
+ok
+test_pydantic_contract_rejects_old_wrong_horizons_and_coercion (__main__.StructuredOutputTests.test_pydantic_contract_rejects_old_wrong_horizons_and_coercion) ... 
+test_pydantic_contract_rejects_old_wrong_horizons_and_coercion (__main__.StructuredOutputTests.test_pydantic_contract_rejects_old_wrong_horizons_and_coercion) ... ok
+
+ok
+test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output (__main__.StructuredOutputTests.test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output) ... 
+test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output (__main__.StructuredOutputTests.test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output) ... ok
+
+ok
+test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time (__main__.NamedAxisTests.test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time) ... 
+test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time (__main__.NamedAxisTests.test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time) ... ok
+
+ok
+test_named_prompt_preserves_observation_and_calibration (__main__.NamedAxisTests.test_named_prompt_preserves_observation_and_calibration) ... 
+test_named_prompt_preserves_observation_and_calibration (__main__.NamedAxisTests.test_named_prompt_preserves_observation_and_calibration) ... ok
+
+ok
+test_pydantic_rejects_time_order_types_and_extra_fields (__main__.NamedAxisTests.test_pydantic_rejects_time_order_types_and_extra_fields) ... 
+test_pydantic_rejects_time_order_types_and_extra_fields (__main__.NamedAxisTests.test_pydantic_rejects_time_order_types_and_extra_fields) ... ok
+
+ok
+test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points (__main__.NamedAxisTests.test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points) ... 
+test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points (__main__.NamedAxisTests.test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points) ... ok
+
+ok
+test_complete_output_is_required_without_repair (__main__.NamedWomdTests.test_complete_output_is_required_without_repair) ... 
+test_complete_output_is_required_without_repair (__main__.NamedWomdTests.test_complete_output_is_required_without_repair) ... ok
+
+ok
+test_future_mutation_cannot_change_named_request (__main__.NamedWomdTests.test_future_mutation_cannot_change_named_request) ... 
+test_future_mutation_cannot_change_named_request (__main__.NamedWomdTests.test_future_mutation_cannot_change_named_request) ... ok
+
+ok
+test_real_request_preserves_context_without_calibration (__main__.NamedWomdTests.test_real_request_preserves_context_without_calibration) ... 
+test_real_request_preserves_context_without_calibration (__main__.NamedWomdTests.test_real_request_preserves_context_without_calibration) ... ok
+
+ok
+test_axis_prompt_changes_only_output_and_calibration_wording (__main__.HybridAxisTests.test_axis_prompt_changes_only_output_and_calibration_wording) ... 
+test_axis_prompt_changes_only_output_and_calibration_wording (__main__.HybridAxisTests.test_axis_prompt_changes_only_output_and_calibration_wording) ... ok
+
+ok
+test_complete_motion_is_integrated_but_partial_output_is_not_repaired (__main__.HybridAxisTests.test_complete_motion_is_integrated_but_partial_output_is_not_repaired) ... 
+test_complete_motion_is_integrated_but_partial_output_is_not_repaired (__main__.HybridAxisTests.test_complete_motion_is_integrated_but_partial_output_is_not_repaired) ... ok
+
+ok
+test_constant_velocity_is_exact_for_every_axis_case (__main__.HybridAxisTests.test_constant_velocity_is_exact_for_every_axis_case) ... 
+test_constant_velocity_is_exact_for_every_axis_case (__main__.HybridAxisTests.test_constant_velocity_is_exact_for_every_axis_case) ... ok
+
+ok
+test_generator_matches_ctrv_and_handles_stationary_curvature (__main__.HybridAxisTests.test_generator_matches_ctrv_and_handles_stationary_curvature) ... 
+test_generator_matches_ctrv_and_handles_stationary_curvature (__main__.HybridAxisTests.test_generator_matches_ctrv_and_handles_stationary_curvature) ... ok
+
+ok
+test_generator_rejects_invalid_numbers_without_clipping (__main__.HybridAxisTests.test_generator_rejects_invalid_numbers_without_clipping) ... 
+test_generator_rejects_invalid_numbers_without_clipping (__main__.HybridAxisTests.test_generator_rejects_invalid_numbers_without_clipping) ... ok
+
+ok
+test_pydantic_rejects_nonfinite_coerced_and_negative_values (__main__.HybridAxisTests.test_pydantic_rejects_nonfinite_coerced_and_negative_values) ... 
+test_pydantic_rejects_nonfinite_coerced_and_negative_values (__main__.HybridAxisTests.test_pydantic_rejects_nonfinite_coerced_and_negative_values) ... ok
+
+ok
+test_regex_requires_exact_two_field_motion_json (__main__.HybridAxisTests.test_regex_requires_exact_two_field_motion_json) ... 
+test_regex_requires_exact_two_field_motion_json (__main__.HybridAxisTests.test_regex_requires_exact_two_field_motion_json) ... ok
+
+ok
+test_token_cap_without_eos_is_invalid_even_if_parser_could_finish (__main__.HybridAxisTests.test_token_cap_without_eos_is_invalid_even_if_parser_could_finish) ... 
+test_token_cap_without_eos_is_invalid_even_if_parser_could_finish (__main__.HybridAxisTests.test_token_cap_without_eos_is_invalid_even_if_parser_could_finish) ... ok
+
+ok
+test_future_mutation_cannot_change_hybrid_real_request (__main__.HybridWomdTests.test_future_mutation_cannot_change_hybrid_real_request) ... 
+test_future_mutation_cannot_change_hybrid_real_request (__main__.HybridWomdTests.test_future_mutation_cannot_change_hybrid_real_request) ... ok
+
+ok
+test_real_request_preserves_named_input_and_excludes_calibration (__main__.HybridWomdTests.test_real_request_preserves_named_input_and_excludes_calibration) ... 
+test_real_request_preserves_named_input_and_excludes_calibration (__main__.HybridWomdTests.test_real_request_preserves_named_input_and_excludes_calibration) ... ok
+
+ok
+
+
+
+----------------------------------------------------------------------
+Ran 31 tests in 4.738s
+
+OK
+
+----------------------------------------------------------------------
+Ran 31 tests in 4.738s
+
+OK
+Selected common dev scenarios: 30
+Pinned sources and 1 KB probe OK
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [24]":
+---------------------------------------------------------------------------
+ValueError                                Traceback (most recent call last)
+/tmp/ipykernel_23/3535249682.py in audited_records(records, selected_source)
+     17             try:
+---> 18                 observation, _ = build_observation(raw)
+     19             except ValueError as error:
+
+/tmp/ipykernel_23/4288123208.py in build_observation(raw)
+    284         ego_slice = slice(ego * steps, (ego + 1) * steps)
+--> 285         _check_times(times[ego_slice], mask[ego_slice], current_time, nominal)
+    286     observation = Observation(ego, _agent_history(raw, n, frame), _roadgraph(raw, frame), _lights(raw, frame))
+
+/tmp/ipykernel_23/4288123208.py in _check_times(values, valid, current, nominal)
+    193         if keep and abs((int(timestamp) - current) / 1e6 - expected) >= 0.05:
+--> 194             raise ValueError(
+    195                 f"Timestamp differs from nominal grid by at least half a frame: "
+
+ValueError: Timestamp differs from nominal grid by at least half a frame: actual=0, expected=-1000000, nominal_s=-1.0
+
+The above exception was the direct cause of the following exception:
+
+ValueError                                Traceback (most recent call last)
+/tmp/ipykernel_23/3535249682.py in <cell line: 0>()
+     35         assert path.stat().st_size == src['bytes'] and file_crc32c(path) == src['crc32c']
+     36         raw_records = iter_tfrecord_features(str(path), max(r.record_index for r in selected_source) + 1)
+---> 37         for sample in samples_from_selected_records(audited_records(raw_records, selected_source), selected_source, src['object'], src['generation'], 'dev'):
+     38             assert sample.context.scenario_key not in samples_by_key
+     39             samples_by_key[sample.context.scenario_key] = sample
+
+/tmp/ipykernel_23/3882321976.py in samples_from_selected_records(raw_records, selected, source_object, source_generation, role)
+     38         raise ValueError("Duplicate selected record")
+     39     found = set()
+---> 40     for index, raw in enumerate(raw_records):
+     41         if index not in wanted:
+     42             continue
+
+/tmp/ipykernel_23/3535249682.py in audited_records(records, selected_source)
+     18                 observation, _ = build_observation(raw)
+     19             except ValueError as error:
+---> 20                 raise ValueError(f"Selected dev record_index {index}: {error}") from error
+     21             report = audit_ego_input(raw, observation, SceneTextConfig(**EXPERIMENT['scene']))
+     22             report['scenario_key'] = hashlib.sha256(raw['scenario/id'][0]).hexdigest()
+
+ValueError: Selected dev record_index 65: Timestamp differs from nominal grid by at least half a frame: actual=0, expected=-1000000, nominal_s=-1.0
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 235772 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 1029150 bytes to __results__.html

@@ -1,0 +1,58 @@
+{
+  "current_speeds.png": {
+    "bytes": 34304,
+    "sha256": "15ffc315f97516296f8319f5361c1f0dfdceff31289fb6ed1a933831c816a33f"
+  },
+  "ego_local.png": {
+    "bytes": 39611,
+    "sha256": "adb5499143b54d456cd423b20df1f0705e1fa58ff66676959e00e090698242ab"
+  },
+  "environment_probe.json": {
+    "bytes": 214,
+    "sha256": "be7d38121a1f0c4c739c0d5cf57891ef45020e62722a8434b526cbc7a36794a3"
+  },
+  "environment_versions.txt": {
+    "bytes": 16042,
+    "sha256": "4aab418f40b5b8a8c771335c5c833ab00d4d9f718a90791cbddab1af10521638"
+  },
+  "feature_inventory.csv": {
+    "bytes": 3863,
+    "sha256": "e4cfe2788d21af325871b91c4c1146a3fd25da444ad7c3d358ecb9438d43d940"
+  },
+  "run_manifest.json": {
+    "bytes": 1222,
+    "sha256": "433e6ef8c890cdf6722a70ce4dd35adfed436448ccc5449f02df00115f8c6757"
+  },
+  "sample_overview.png": {
+    "bytes": 49253,
+    "sha256": "d18fa36fcbc4f84a2ac813c9a7609361e0724bbdfb2da128943a7328628a0798"
+  },
+  "scenario_summary.csv": {
+    "bytes": 1920,
+    "sha256": "d4fb6deb97f45b92e63d49383ca72b35583a0fe9ca6f6a9f3984a4671f619d87"
+  },
+  "scene_bev.png": {
+    "bytes": 103107,
+    "sha256": "820de0a0de855ed0b23d51b7a31fa82a4ef9e26e40321785bdf05751406c2837"
+  },
+  "time_grid.png": {
+    "bytes": 29807,
+    "sha256": "1e7597a33d12c490159622fd0afe8074310763895084a20754ad4f0e335a33e8"
+  },
+  "time_grid_diagnostic.json": {
+    "bytes": 111,
+    "sha256": "300309cba48e7e1263d0312642c1de5fe9bb109d0d4c47c047588c19317fbc7c"
+  },
+  "valid_mask.png": {
+    "bytes": 41565,
+    "sha256": "73b67407f63fbc77f44b1ff296da700fe4330fe28cc89304b6418fc93d654167"
+  },
+  "waymax_bev.png": {
+    "bytes": 38599,
+    "sha256": "4f61893b922c9690de6b2e83b0dd9667af026bdf9d6609783b28708fb40e16ea"
+  },
+  "waymax_install.json": {
+    "bytes": 138,
+    "sha256": "c5e8ae4bb8026a2aa3195e506c84db412444181a79ce0ae98f1b0856aca46c81"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "emma_inspired_zero_shot_v6",
+  "status": "not executed",
+  "evaluation_protocol": "shared_evaluation_v2",
+  "evaluation_role": "dev",
+  "smoke_scenarios": 30,
+  "model": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 2048,
+    "max_time_s": 240.0,
+    "prefill_chunk_size": 512,
+    "enforce_output_schema": true,
+    "prompt_revision": "motion_v3"
+  },
+  "scene": {
+    "max_neighbors": 16,
+    "max_map_points": 96,
+    "max_lights": 8,
+    "radius_m": 100.0,
+    "map_cell_m": 2.0,
+    "decimal_places": 2
+  },
+  "methods": ["cv", "ctrv", "emma_inspired_zero_shot"],
+  "output": "LLM emits one speed_mps >= 0 and one signed curvature_1pm for the whole five seconds; a deterministic CTRV generator returns the common 50 XY at 0.1..5.0s",
+  "output_contract": {
+    "representation": "speed_curvature_v1",
+    "generated_numbers": 2,
+    "timestamps_generated": false,
+    "waypoint_decoder": "constant_speed_curvature_ctrv_0.1s",
+    "initial_direction": "current measured velocity direction, or current body heading when stationary",
+    "partial_output_repair": false,
+    "fallback": false
+  },
+  "quantization": "NF4 4-bit, double quantization, float16 compute; approximate frozen weights",
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 17,
+    "attempts_per_scenario_method": 1,
+    "repair": false,
+    "fallback": false
+  },
+  "warmup": "one unrelated text generation, not a trajectory demonstration; excluded from timing",
+  "latency_scope": "one planner call including serialization/tokenization/generation/decode and deterministic integration; excludes model loading, data IO, scoring",
+  "selection": "first 30 records of the pre-fixed seed-67 dev manifest, identical for CV/CTRV/LM; bounded development evaluation, not final holdout",
+  "data_failure_policy": "abort complete run before publishing aggregate metrics; never silently remove a scenario",
+  "generation_time_limit": "max_time is a soft Hugging Face limit, not a hard process deadline; report overruns",
+  "holdout_access": false,
+  "training_performed": false,
+  "runtime_packages": {
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "bitsandbytes": "0.48.2",
+    "huggingface-hub": "0.36.0",
+    "lm-format-enforcer": "0.11.3",
+    "pydantic": "2.12.3"
+  },
+  "torch": "use the V4-verified GPU Kaggle runtime torch; assert exactly two T4 and record actual versions",
+  "acceptance_gate": {
+    "scope": "controlled first30 dev gate, not final holdout",
+    "required_valid_predictions": 30,
+    "ade_max_ratio_to_ctrv": 1.25,
+    "fde_5s_max_ratio_to_ctrv": 1.25,
+    "zero_prompt_overflow_timeout_or_token_limit": true
+  },
+  "limitations": [
+    "no camera data or verified navigation intent",
+    "Qwen weights are not EMMA weights",
+    "no driving fine-tuning",
+    "V4 scene serialization and lossy input cropping remain unchanged",
+    "prompt overflow remains possible and is not hidden or truncated",
+    "constant speed and curvature cannot represent acceleration or a time-varying turn within one five-second prediction",
+    "the LLM chooses only two motion parameters; deterministic integration supplies all geometry and must not be counted as LLM numerical trajectory generation",
+    "no assumption that pretrained model excludes public WOMD from its pretraining data",
+    "offline experiment only; no real-time or safety claim"
+  ],
+  "expected_synthetic_tests": 31,
+  "change_from_v5": "Only the LLM wire output and deterministic decoder change: speed_mps and curvature_1pm replace ten XY support pairs. Model/revision/NF4, named ego input, map/neighbors/lights, seed-67 first30 IDs, input8192/output2048/time240s and greedy decoding remain unchanged. No CoT/training/tools/retry/repair/fallback/holdout/closed-loop.",
+  "data_protocol_amendment": "Raw WOMD timestamp_micros fields are advisory and no longer gate acceptance after the failed versions 16/18/24 on dev record_index 65. Observation and Target use the fixed nominal 10 Hz grids (-1.0..0.0 s and 0.1..5.0 s) and per-agent validity masks only. Applied identically to CV, CTRV and hybrid before any V6 scoring; no scenario is skipped, reordered or masked."
+}

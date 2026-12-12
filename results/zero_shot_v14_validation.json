@@ -1,0 +1,359 @@
+{
+  "selected_scenarios": 30,
+  "attempts": 90,
+  "summary": [
+    {
+      "split": "dev",
+      "model_id": "ctrv",
+      "attempted_scenarios": 30,
+      "invalid_predictions": 0,
+      "invalid_output_rate": 0.0,
+      "scenarios_without_target": 0,
+      "ade_m": 1.5704111298984358,
+      "ade_m_n": 30,
+      "fde_5s_m": 4.664948384696154,
+      "fde_5s_m_n": 30,
+      "l2_1s_m": 0.19796566209236566,
+      "l2_1s_m_n": 30,
+      "l2_3s_m": 1.6201843536508895,
+      "l2_3s_m_n": 30,
+      "l2_5s_m": 4.664948384696154,
+      "l2_5s_m_n": 30,
+      "latency_median_ms": 0.20272350002414896,
+      "latency_p95_ms": 0.27791100001195446,
+      "latency_n": 30
+    },
+    {
+      "split": "dev",
+      "model_id": "cv",
+      "attempted_scenarios": 30,
+      "invalid_predictions": 0,
+      "invalid_output_rate": 0.0,
+      "scenarios_without_target": 0,
+      "ade_m": 1.8564951822410667,
+      "ade_m_n": 30,
+      "fde_5s_m": 5.260958595859335,
+      "fde_5s_m_n": 30,
+      "l2_1s_m": 0.2503762915768268,
+      "l2_1s_m_n": 30,
+      "l2_3s_m": 1.9986802810694118,
+      "l2_3s_m_n": 30,
+      "l2_5s_m": 5.260958595859335,
+      "l2_5s_m_n": 30,
+      "latency_median_ms": 0.09928000008585514,
+      "latency_p95_ms": 0.12114999935874948,
+      "latency_n": 30
+    },
+    {
+      "split": "dev",
+      "model_id": "emma_inspired_zero_shot",
+      "attempted_scenarios": 30,
+      "invalid_predictions": 30,
+      "invalid_output_rate": 1.0,
+      "scenarios_without_target": 0,
+      "ade_m": null,
+      "ade_m_n": 0,
+      "fde_5s_m": null,
+      "fde_5s_m_n": 0,
+      "l2_1s_m": null,
+      "l2_1s_m_n": 0,
+      "l2_3s_m": null,
+      "l2_3s_m_n": 0,
+      "l2_5s_m": null,
+      "l2_5s_m_n": 0,
+      "latency_median_ms": 241801.43122400023,
+      "latency_p95_ms": 242563.53736099982,
+      "latency_n": 30
+    }
+  ],
+  "paired": [
+    {
+      "method_a": "cv",
+      "method_b": "ctrv",
+      "attempted_pairs": 30,
+      "valid_pairs": 30,
+      "mean_ade_a_minus_b_m": 0.2860840523426309
+    },
+    {
+      "method_a": "cv",
+      "method_b": "emma_inspired_zero_shot",
+      "attempted_pairs": 30,
+      "valid_pairs": 0,
+      "mean_ade_a_minus_b_m": null
+    },
+    {
+      "method_a": "ctrv",
+      "method_b": "emma_inspired_zero_shot",
+      "attempted_pairs": 30,
+      "valid_pairs": 0,
+      "mean_ade_a_minus_b_m": null
+    }
+  ],
+  "lm_diagnostics": [
+    {
+      "scenario_key": "e89ef06ad2c30927de66ec5513957baac74c4d1293c8cf9276a64326e236dc63",
+      "prompt_tokens": 7582,
+      "generated_tokens": 524,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.62312484899996
+    },
+    {
+      "scenario_key": "dadd7326f5c7ce8315f8f9b0a15e90fc052cc57dff29522fe5394b440719a953",
+      "prompt_tokens": 7763,
+      "generated_tokens": 510,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.85135719899995
+    },
+    {
+      "scenario_key": "252d45c78762e18151d3a15413c8e0bba269ca564e8267461f9f74a27eab3957",
+      "prompt_tokens": 7595,
+      "generated_tokens": 522,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.78491246099998
+    },
+    {
+      "scenario_key": "8b0d28ea96f393bbf45fc11702e76622ff2dda2ee24f9b20763e5820bc4cd82e",
+      "prompt_tokens": 7244,
+      "generated_tokens": 538,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.76656335799998
+    },
+    {
+      "scenario_key": "e74d2e9e5ebe874a189a8af6911164e16eca233c7926a0b6129d32d6d489e650",
+      "prompt_tokens": 8147,
+      "generated_tokens": 493,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.84419954500004
+    },
+    {
+      "scenario_key": "ef9b52fe2380b37b31b176caf6f55dd3cc5b5dca53a52916e6bba7bed6cbfc99",
+      "prompt_tokens": 8032,
+      "generated_tokens": 497,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.89527351000015
+    },
+    {
+      "scenario_key": "a019e11f38fcf00a95528e21a467c324f8def3d89fe7ebba107e1ba8a41bb533",
+      "prompt_tokens": 8185,
+      "generated_tokens": 489,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.89710775999993
+    },
+    {
+      "scenario_key": "f2df527af2cc36cbf3d83330bb73e728a0ec23ceaf46cdde9240b2e7beff392c",
+      "prompt_tokens": 8117,
+      "generated_tokens": 496,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.89542671299978
+    },
+    {
+      "scenario_key": "2869b9b8777c40a89d64c6d8a40801568dd2b9263d53ad8ff536576823d32223",
+      "prompt_tokens": 7307,
+      "generated_tokens": 536,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.66092333300003
+    },
+    {
+      "scenario_key": "6107a09ba3ad75af2db2ea7f38bef5c40b17e25dfafb382f5bfe1ab3875a04f1",
+      "prompt_tokens": 7672,
+      "generated_tokens": 516,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 242.53807160299993
+    },
+    {
+      "scenario_key": "45cb537fad3e2c605b63472baf219196f5370e0b503f9cd575e551f6822e1013",
+      "prompt_tokens": 7538,
+      "generated_tokens": 523,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.55983479499992
+    },
+    {
+      "scenario_key": "7190fb7cb031641ef82cf49f9bec9ced3c7d9598729f56b53aa4f0e819946fd8",
+      "prompt_tokens": 7451,
+      "generated_tokens": 528,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.8968388950002
+    },
+    {
+      "scenario_key": "743b623fb05321daa5f3655849014b53c9b09c8df7eb057ea36160c9f796efa9",
+      "prompt_tokens": 7581,
+      "generated_tokens": 520,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.56498778200012
+    },
+    {
+      "scenario_key": "45ea6042b5ea6f72b49d63e44caff85a94ea87bb6b0c037b3c27ee5921fb7926",
+      "prompt_tokens": 7750,
+      "generated_tokens": 513,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.83690960800004
+    },
+    {
+      "scenario_key": "81760a5388ec93d0f409cac8d38db4d7d9189d3d77c0e2a3261c098ff1d8b24e",
+      "prompt_tokens": 8071,
+      "generated_tokens": 496,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.70946295700014
+    },
+    {
+      "scenario_key": "e1a2a190c787a8ef4b75e5c6574488b0cf6bb893c51ea1e831c4d88a197c3c65",
+      "prompt_tokens": 6184,
+      "generated_tokens": 607,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.7892869540001
+    },
+    {
+      "scenario_key": "d67595b1712dc0beea7be375b37c9e9ce635621f6a2aab5d438f2187e0e3d253",
+      "prompt_tokens": 8130,
+      "generated_tokens": 493,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.80880484999943
+    },
+    {
+      "scenario_key": "386282ebe42a5f216b0afea8f92c810a63a79c927dda7e2c7ece699850003223",
+      "prompt_tokens": 8218,
+      "generated_tokens": 0,
+      "failure_reason": "prompt_overflow",
+      "planner_elapsed_s": 0.07917134699982853
+    },
+    {
+      "scenario_key": "0df2298cb31b7a3e77e204c9b5edf9f6d0feb0dd916eb339b648e359ff4b8a3f",
+      "prompt_tokens": 8182,
+      "generated_tokens": 491,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.7747536019997
+    },
+    {
+      "scenario_key": "a499fe73b1de9a399f2cb49d4c47743a0c2aa12a144bf20e0a7f50af802fc71c",
+      "prompt_tokens": 5753,
+      "generated_tokens": 641,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.61134025499996
+    },
+    {
+      "scenario_key": "37a6638280b19a638165125b13bd7875723eb366fd9218ad29245497a6ecfcab",
+      "prompt_tokens": 7283,
+      "generated_tokens": 538,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 242.71125605399993
+    },
+    {
+      "scenario_key": "9e6b6b767a2136251bb744ca9a0e65bc3b8f61af9e242dc6546e4cb8cff9680f",
+      "prompt_tokens": 7570,
+      "generated_tokens": 522,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.60132634800084
+    },
+    {
+      "scenario_key": "3b424faceb4efc9dd9f250c976ba47761344834a6598e7ca3dae652aa12385b9",
+      "prompt_tokens": 8194,
+      "generated_tokens": 0,
+      "failure_reason": "prompt_overflow",
+      "planner_elapsed_s": 0.10685057800037612
+    },
+    {
+      "scenario_key": "87cd0ebb0483df4fd530e0d7f39d087d8d99e21b0d2f0d3cfa73178aff718927",
+      "prompt_tokens": 8264,
+      "generated_tokens": 0,
+      "failure_reason": "prompt_overflow",
+      "planner_elapsed_s": 0.055414405000192346
+    },
+    {
+      "scenario_key": "1c65da345c3e11d62ebeb0dc55b3a7a68d024308ba057bb56d00411945b3f072",
+      "prompt_tokens": 8402,
+      "generated_tokens": 0,
+      "failure_reason": "prompt_overflow",
+      "planner_elapsed_s": 0.07601831300053163
+    },
+    {
+      "scenario_key": "6abf8ef9c04fa196fc2bef99ee9e4a4a0d115088256aa29433685fa997f0b800",
+      "prompt_tokens": 7674,
+      "generated_tokens": 516,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.5053777410003
+    },
+    {
+      "scenario_key": "209bb6957d13fb5360b13bd76d0cf9149e38c819aaad7324fc396b5e9236d010",
+      "prompt_tokens": 8120,
+      "generated_tokens": 492,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.77835425900048
+    },
+    {
+      "scenario_key": "045546d6f8c0bd1bc9aed3d21686c79c85f1c9aaae1f66eac4c63096d92b34ba",
+      "prompt_tokens": 7603,
+      "generated_tokens": 521,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.89656419099992
+    },
+    {
+      "scenario_key": "555361464e84d23bcc78cf2854eb0093fd5a2d81519c173c8c85222fce35c595",
+      "prompt_tokens": 8171,
+      "generated_tokens": 491,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.78900290899946
+    },
+    {
+      "scenario_key": "9463b6def291471019a536efea9b860c38efbee5911d47f66710f2a47ddb4a97",
+      "prompt_tokens": 7544,
+      "generated_tokens": 523,
+      "failure_reason": "generation_time_budget",
+      "planner_elapsed_s": 241.55100961699918
+    }
+  ],
+  "files": {
+    "aggregate_metrics.csv": {
+      "bytes": 672,
+      "sha256": "5c5b16a2fe67ba97b0bdfe9faec2026470145a257347ce4cc3e98fc17ff56586"
+    },
+    "attempts_checkpoint.jsonl": {
+      "bytes": 660780,
+      "sha256": "8280ed58476984fe3d35afee61172b4e73b2ffefd7fb5fb1d5602fb01dab50ad"
+    },
+    "dev_manifest.jsonl": {
+      "bytes": 71329,
+      "sha256": "9c4b8dfe3f9bea0266f3a564865f7939ce0e6d0c3656f209b67b9d2d7e5948ec"
+    },
+    "evaluation_protocol.json": {
+      "bytes": 2232,
+      "sha256": "1e887249d5dcacfc6e5b8b10e44155041119c8d5d8af70415805862249ecd9ac"
+    },
+    "experiment_config.json": {
+      "bytes": 4210,
+      "sha256": "0cd0eff9c18d3a97e2ac34d2c1891a0c72074a72cadaf631e36dcc494be86e70"
+    },
+    "input_audit.json": {
+      "bytes": 17678,
+      "sha256": "3dc5263d2de61d170742437e0b0c6d59459f81228154a2643372ad1e588b6cd7"
+    },
+    "named_replay.json": {
+      "bytes": 176,
+      "sha256": "0eb7dc9c1aa3e8b633544539b7ca613c0c733337a34ffb99ab4b436f8eacc071"
+    },
+    "numeric_replay.json": {
+      "bytes": 264,
+      "sha256": "fa7aa956b4dacd7227a8e192d2e2242d00185019818365107476f73435c3c328"
+    },
+    "paired_metrics.csv": {
+      "bytes": 172,
+      "sha256": "58ec594aee39daaf2fb87cdc3c53bd9b1c9ce164adc650a174f932393bba202a"
+    },
+    "predictions.jsonl": {
+      "bytes": 166366,
+      "sha256": "136e69ef9cea3bae130b89ef6dcb7055d96c67e6770cd97fa004d44c879b7666"
+    },
+    "responses.jsonl": {
+      "bytes": 439830,
+      "sha256": "f0a55f8fa9344fb0b4aa961b36bb014081959d496c9f0b3e5fe21e88367e4d5e"
+    },
+    "run_manifest.json": {
+      "bytes": 5459,
+      "sha256": "7bd448122ca8a1b794ff2777d3dcec03bd9606f15dea413d1b24f47e56fa32b6"
+    },
+    "scenario_metrics.csv": {
+      "bytes": 25636,
+      "sha256": "e7b4f5083deb8892dd1274cd2c30046ac9df266812e6145a826529584f448b4e"
+    }
+  },
+  "limitation": "Aggregates, IDs/masks, code/config and raw-response parsing reproduced; per-scenario distances not recomputed without raw Target."
+}

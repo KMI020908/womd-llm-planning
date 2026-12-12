@@ -1,0 +1,63 @@
+{
+  "notebook": "01_dataset_api.ipynb",
+  "utc": "2026-11-11T22:12:09.786039+00:00",
+  "protocol": "womd_ego_v1",
+  "config": {
+    "future_steps": 50
+  },
+  "sources": {
+    "training": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00000-of-01000",
+      "bytes": 1224401591,
+      "generation": "1760565341108458",
+      "crc32c": "6QqYWQ=="
+    },
+    "validation": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00000-of-00150",
+      "bytes": 770274492,
+      "generation": "1760565041233848",
+      "crc32c": "oXhqXQ=="
+    }
+  },
+  "requested_per_split": 30,
+  "read_per_split": {
+    "training": 30,
+    "validation": 30
+  },
+  "ordered_id_sha256": {
+    "training": "145393e3f699b1d962ce17b178fec43442a4f0b774ad45a0bce49c124cc532c4",
+    "validation": "7436115ab3b5c41cf948a0a64dd23444dc94150f1aecee3de909c04fce98c758"
+  },
+  "python": "3.13.18",
+  "versions": {
+    "tensorflow": "2.21.0",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.0",
+    "google-cloud-storage": "3.17.1",
+    "google-crc32c": "1.9.0"
+  },
+  "synthetic_tests": {
+    "run": 10,
+    "passed": true
+  },
+  "real_checks": {
+    "training": {
+      "no_future_fields_needed": true,
+      "future_mutation_invariant": true,
+      "target_roundtrip": true,
+      "repeat_order_and_ids": true
+    },
+    "validation": {
+      "no_future_fields_needed": true,
+      "future_mutation_invariant": true,
+      "target_roundtrip": true,
+      "repeat_order_and_ids": true
+    }
+  },
+  "observed_split_overlap": 0,
+  "training_performed": false,
+  "selection": "first N records of one shard per official split; diagnostic, not representative"
+}

@@ -1,0 +1,13 @@
+[30.055] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[30.055] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.055] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.055] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[30.055] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[30.055] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[69.261] stdout: MODEL_PREFLIGHT {"model_id": "Qwen/Qwen2.5-14B-Instruct", "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8", "gated": false, "license": "apache-2.0", "model_type": "qwen2", "layers": 48, "hidden_size": 5120, "context_size": 32768, "weights_download_bytes": 29540134000, "same_vocab_as_7b": true, "same_chat_template_as_7b": true, "same_special_tokens_as_7b": true, "named_replay": {"passed": true, "output_token_counts": {"zero": 904, "signed": 1044}, "pattern_sha256": "cba57d59f784e9d54d668e5c42adeb774859df70a6fede66b25565827965354a"}}
+[74.017] stderr: /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[74.017] stderr:   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[74.494] stderr: /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[74.494] stderr:   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[75.505] stderr: [NbConvertApp] Converting notebook __script__.ipynb to html
+[77.049] stderr: [NbConvertApp] Writing 313515 bytes to __results__.html

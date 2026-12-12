@@ -1,0 +1,161 @@
+{
+  "bucket": "waymo_open_dataset_motion_v_1_3_1",
+  "data_protocol": "womd_ego_v1",
+  "dt_s": 0.1,
+  "evaluation": {
+    "baselines": [
+      "cv",
+      "ctrv"
+    ],
+    "closed_loop": "all selected holdout IDs for all methods; closed_loop_v1 controller and replay background; failures retained",
+    "holdout_metrics_during_audit": false,
+    "open_loop": "same selected dev/holdout IDs and target masks; existing metrics",
+    "scope": "pilot, not official test; scenario-disjoint only; no verified geographic/log independence; not representative WOMD benchmark"
+  },
+  "excluded_diagnostic_keys": [
+    "00dd81d09dbe6fa84291d197516eca43882d8e8e2f8a44685fc5fbc5b1676ee5",
+    "051c483a60b54271ef53a9b34ad8319417fda41788ae235d4cc24a2152942512",
+    "089072871d1b0b1264b20850b4b68f91858f021f2e61516214f1deca74842572",
+    "15960bfb19805035850e3f4f7feda626113e019fa0308725bc56b879ce13bf20",
+    "1843fb1fd7f469038555491f232016d02ea02b46e1ed80b9cfff2f20a2f51b75",
+    "1d34dc8b7762ccb317e802ed9e97dd34fc5b8802acbb7361b2dbe7f434ed2363",
+    "22dff33e30b2923d79f44936be427fc5d18221c4520ac52778f37c711b7ee3fb",
+    "235a8a1d56d9207c11ea6e054b6e65abc4169943e09a5a99b7e1d17e60eb5020",
+    "30ca1cedfc84e1a19fcaa41464a2ca0cb70f938de22078bd2c8ca159143a72a7",
+    "37bddc8ed88b47f6e04303996007ce21405313430851c368ff44c41d90de94c0",
+    "3b3ffb4c0a5236d63f52391e8fb9e8626982fc9287597487a5ae863f7227adf8",
+    "3f248b6c862411a184eb9d6837c7d68fb06b54aba7e0d85d60952cbb0da5f9ca",
+    "47228dd0f6dda1a05ba96a76ac3f2ce30f9ec8e1c300085711e90ab2b0887234",
+    "4739aa2843d3db1817e0590b8e9475ba6708725ba5d9707da0f7836830266b8f",
+    "4a703d7ae5972da34b575e106cd83871e2f64fc67ca8f0e36591c3b27c40a910",
+    "4c721009f0cdaf212315ac8867fa38f417e2002bf83e7816bea42897c887fda2",
+    "4cfe1d80702c8da3a6b2c37ca0a066ffb39cd4ca5fa75709d0f770bf05be713a",
+    "4dff99824e0d8225e2b624af0d943425a9ff7f385819ed032f395d5b296c1b99",
+    "50639355db6ed878a94ed28f88d143826ba692a7b13e9c4c88de5f8c24343617",
+    "51a7b0c70962407a7f8b7786d3c5a4c7ff8c005883ab64ae6588597b8e009ecc",
+    "62a29c803073a9284580a0a8fc91ae4c6701b4b7cf9282ea8ad115cd57b42a65",
+    "62babb092e1b9ec98fe74a9ea00d71d915489f51f40e286fd2f62060b7f52fce",
+    "6f23bf896312308953b1390bbd18309089e683517dde3627b8e9238a27c65dee",
+    "6f9b1fdd2362a63543a8125b3db04cfe2948548639729be5461764837904195d",
+    "72a99514d21ae08cf4d828ca3dadb11096299854e225bb24c3084b3eb3ec2f6f",
+    "73aba4373adfd72cf25a426686b5dc0898569284dfa9095fa0ce4b91c795dbbb",
+    "74cdebe7e599b3b8175ab261f4f4337b5c3203f47a195bfa7518472e29d37e7c",
+    "7a6f2c2061162809729d99618eb6d43254fa79a42fcc6453698096579d55031e",
+    "7c96284ee3747d343821026cbe71b90ee198d6cbcd6354502f5a271c22426db2",
+    "887eea3c84e3f8dd4adf48d9c664a47e65927d45827ad4b06dd55e4da50dee52",
+    "88ea40db981f52d55dd282f6c976f5af8d74746f58743f545039a86c8276e41a",
+    "8957084292659941bd3c301d294bddda1fdcd96d3dcbaf13601fe35598a1b24f",
+    "92bfb50f61260c4aacc935d5af11019b958dedc52979a7172bdfa2465f563998",
+    "9546a389e966930b8be974b46d02397428ae94787d30e2b9348d3ee37e9b5b8e",
+    "9d927cda7ac4615af6ca914f57c78e96782e4741a791eb8b06ed297fa0d9bfac",
+    "a070c9a47dae5a080ac02a05e080cb98d3d5217d32f35c4cf5b64bd3cfc3ecb8",
+    "a6ce8cd5992a72640e21f98019f9c2b86fe289741dc6732459149c526da9e9bf",
+    "a7bcf6dc07d8a12cd65bd7f84f477ad52307a2dd051424a0e46dba71a841f50a",
+    "b112b306e28bffde440622f23f561e8b6ab5d60d2a88afac72883660800b6fe3",
+    "b610d4043052a2a6d78c9f0d0bc58a3eda712158202caa7f53e19143effc1f31",
+    "b77ec1fa9dfea94a2656f3f9cd5f14b1d96d25e8072ca856581ac496d76ba6e8",
+    "bb9ba4e365c867df4fb2706d9ae98de29402f2248ab6b035d6c28adcb76eae1e",
+    "be663ee2bb2359b5e46bf67cbb9e600d7abaef3a7abbbe398f0629f675d7b786",
+    "c74e058f122fe14f3e005521f98bfecd74c170a36409fee120feefc6e0635175",
+    "c7a144c27655daca5fe701be2dcb202f11429d236dccadedae1800b9402327ab",
+    "cb6f02c241536732a2caf642eec468d5f55f1032abc759fd55d7dd6a614dffe6",
+    "cf9df1134ed156d0732726b06fa6f34ec0c37bc2a21f13c0ea21f2415edea2a9",
+    "cff37a06dec4799c4316cdf58b577376192e06f1ad1150127c6c05f1cd40ff16",
+    "d2fc49ce190985931a8ef382b899e5f930e80e1e6031ea77100c5927e9fa881b",
+    "d610656f678ac2682f945c76ee1b0007b111d01ff1bcff76b9c2c742145f6c26",
+    "e21c8394aa18237fcabafd1b189c3eda4cabe28f129ff0874335b38ef64f1668",
+    "e265e8d7cb844df21692c860b9519c23961de9efd44a9876a4504d2786dd841d",
+    "e4dfdb495417e435f2f51ebbc66baddeffe3906f901b085df21fc5a189096202",
+    "e6864fbd2da9c144a887550b8202e3a3a250ed4aa278525cd7fbc8cbdee39e28",
+    "e79e850c8476081f9d09e9eab7d8add89d68c1ef334450d30a26373ca7401f1e",
+    "ef3886596e9de7afe2d6f07e51cd574f027892f8cb768509cc0c3bcb33089875",
+    "f1ee524669bd7e32bb9332e626238102ab4405f59aee1fa43c6b83ffe55d681f",
+    "f32cfe253348942b0197325c52250bd1e344b3371e74863bfcc84d1b67bc3fb9",
+    "fc8f731fbd1af6c3f2dd102dc3b8e117da572a475dacf8adecb9e0ddb2ffdc86",
+    "fdd273eead3c04cb27d0a08bcaa96a00940c73396c40b99962d590c1837ab52e"
+  ],
+  "experiment_id": "structured_pilot_v2",
+  "future_steps": 50,
+  "history_steps": 11,
+  "max_download_bytes": 17179869184,
+  "model": {
+    "agent_selection": "all 128 slots, masked by observed history; ego always retained",
+    "agent_slots": 128,
+    "angles": "sin/cos; no fitted normalization; map/lane IDs used only for relations, never continuous magnitudes",
+    "attention_heads": 4,
+    "d_model": 128,
+    "dropout": 0.1,
+    "ffn_dim": 512,
+    "history_steps": 11,
+    "layers": 4,
+    "light_selection": "nearest valid history position to ego, tie by slot; encode past/current with masks",
+    "map_selection": "nearest valid points by current ego-local XY distance, tie by source index; report truncation",
+    "max_light_slots": 16,
+    "max_map_points": 512,
+    "name": "structured_transformer",
+    "numeric_scaling": {
+      "size_m": 10.0,
+      "velocity_mps": 30.0,
+      "xyz_m": 100.0
+    },
+    "output": "50x2 ego-local XY meters via regression head; no future input or route",
+    "tokenization": "one history-encoded token per agent; one token per map point; one history-encoded token per light; type embeddings; ego query"
+  },
+  "revision": {
+    "previous": "structured_pilot_v1",
+    "reason": "Kaggle notebook version 2 scanned 1967 train records in shards 1-4, insufficient for 2048. Add declared shard 5 before training or scoring; dev/holdout and seed unchanged."
+  },
+  "roles": {
+    "dev": {
+      "official_split": "validation",
+      "sample_count": 256,
+      "shard_count": 150,
+      "shard_indices": [
+        1
+      ]
+    },
+    "holdout": {
+      "official_split": "validation",
+      "sample_count": 256,
+      "shard_count": 150,
+      "shard_indices": [
+        2
+      ]
+    },
+    "train": {
+      "official_split": "training",
+      "sample_count": 2048,
+      "shard_count": 1000,
+      "shard_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "selection": "SHA256(seed:role:scenario_key), ascending; complete scan of declared shards; no target-based filtering",
+  "selection_seed": 20261114,
+  "status": "not executed on WOMD",
+  "training": {
+    "batch_size": 32,
+    "checkpoint": "lowest dev ADE among epochs; tie goes to earlier epoch",
+    "device": "single Kaggle GPU after CPU audit; exact GPU, package versions, parameter count and peak memory must be logged",
+    "gradient_clip_norm": 1.0,
+    "holdout_access": "index IDs only until all model configurations and checkpoints locked; one final comparison; never early stopping",
+    "learning_rate": 0.0003,
+    "loss": "masked XY MSE averaged per scenario then over scenarios with >=1 valid target; report zero-target count",
+    "max_epochs": 20,
+    "max_wall_seconds_per_seed": 7200,
+    "optimizer": "AdamW",
+    "resource_gate": "before full training: one batch forward/backward and 100 timed steps; report actual throughput and memory; protocol changes create v2 before holdout evaluation",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "weight_decay": 0.01
+  },
+  "training_performed": false
+}

@@ -1,0 +1,93 @@
+[{"stream_name":"stderr","time":9.23806759,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.238118703,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.238125363,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.238130062,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.071406045,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.071446034,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.071452194999999,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.071456957,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.102466798,"data":"Note: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stderr","time":36.461946098,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":36.461978153,"data":"I0000 00:00:1794657154.410956      17 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":36.671429704,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":36.671456169,"data":"I0000 00:00:1794657154.410956      17 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":36.671462177,"data":"\n"}
+,{"stream_name":"stderr","time":36.671467071,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":36.67147188,"data":"I0000 00:00:1794657154.410956      17 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":50.841313968,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":50.841354556,"data":"I0000 00:00:1794657170.222521      17 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":51.047699299,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":51.047731813,"data":"I0000 00:00:1794657170.222521      17 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":51.047739063,"data":"\n"}
+,{"stream_name":"stderr","time":51.047744987,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":51.047751235,"data":"I0000 00:00:1794657170.222521      17 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":55.214834149,"data":"CPU split audit; TensorFlow 2.21.0\n"}
+,{"stream_name":"stderr","time":55.295434071,"data":"test_duplicate_even_outside_selected_subset_fails (__main__.SplitProtocolTests.test_duplicate_even_outside_selected_subset_fails) ... \n"}
+,{"stream_name":"stderr","time":55.296820167999996,"data":"test_duplicate_even_outside_selected_subset_fails (__main__.SplitProtocolTests.test_duplicate_even_outside_selected_subset_fails) ... ok\n"}
+,{"stream_name":"stderr","time":55.296855821,"data":"\n"}
+,{"stream_name":"stderr","time":55.296884409,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.298151625,"data":"test_duplicate_locator_and_generation_mismatch_fail (__main__.SplitProtocolTests.test_duplicate_locator_and_generation_mismatch_fail) ... \n"}
+,{"stream_name":"stderr","time":55.299192367,"data":"test_duplicate_locator_and_generation_mismatch_fail (__main__.SplitProtocolTests.test_duplicate_locator_and_generation_mismatch_fail) ... ok\n"}
+,{"stream_name":"stderr","time":55.299211769,"data":"\n"}
+,{"stream_name":"stderr","time":55.29921711,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.30040995,"data":"test_exclusion_and_insufficient_pool_fail (__main__.SplitProtocolTests.test_exclusion_and_insufficient_pool_fail) ... \n"}
+,{"stream_name":"stderr","time":55.301602285,"data":"test_exclusion_and_insufficient_pool_fail (__main__.SplitProtocolTests.test_exclusion_and_insufficient_pool_fail) ... ok\n"}
+,{"stream_name":"stderr","time":55.301625628,"data":"\n"}
+,{"stream_name":"stderr","time":55.301630885,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.302768907,"data":"test_hash_tracks_identity_order_and_generation (__main__.SplitProtocolTests.test_hash_tracks_identity_order_and_generation) ... \n"}
+,{"stream_name":"stderr","time":55.303872692,"data":"test_hash_tracks_identity_order_and_generation (__main__.SplitProtocolTests.test_hash_tracks_identity_order_and_generation) ... ok\n"}
+,{"stream_name":"stderr","time":55.303933376,"data":"\n"}
+,{"stream_name":"stderr","time":55.303938768,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.30515831,"data":"test_invalid_identity_and_source_rejected (__main__.SplitProtocolTests.test_invalid_identity_and_source_rejected) ... \n"}
+,{"stream_name":"stderr","time":55.306195219,"data":"test_invalid_identity_and_source_rejected (__main__.SplitProtocolTests.test_invalid_identity_and_source_rejected) ... ok\n"}
+,{"stream_name":"stderr","time":55.306216328,"data":"\n"}
+,{"stream_name":"stderr","time":55.306222201,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.307424866,"data":"test_no_model_or_target_data_in_index (__main__.SplitProtocolTests.test_no_model_or_target_data_in_index) ... \n"}
+,{"stream_name":"stderr","time":55.308467202,"data":"test_no_model_or_target_data_in_index (__main__.SplitProtocolTests.test_no_model_or_target_data_in_index) ... ok\n"}
+,{"stream_name":"stderr","time":55.308485551,"data":"\n"}
+,{"stream_name":"stderr","time":55.308490392,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.309731648,"data":"test_order_independent_and_disjoint (__main__.SplitProtocolTests.test_order_independent_and_disjoint) ... \n"}
+,{"stream_name":"stderr","time":55.31090665,"data":"test_order_independent_and_disjoint (__main__.SplitProtocolTests.test_order_independent_and_disjoint) ... ok\n"}
+,{"stream_name":"stderr","time":55.310929089,"data":"\n"}
+,{"stream_name":"stderr","time":55.310934601,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.312033164,"data":"test_wrong_source_empty_source_and_missing_role_fail (__main__.SplitProtocolTests.test_wrong_source_empty_source_and_missing_role_fail) ... \n"}
+,{"stream_name":"stderr","time":55.31328104,"data":"test_wrong_source_empty_source_and_missing_role_fail (__main__.SplitProtocolTests.test_wrong_source_empty_source_and_missing_role_fail) ... ok\n"}
+,{"stream_name":"stderr","time":55.313303982,"data":"\n"}
+,{"stream_name":"stderr","time":55.31330951,"data":"ok\n"}
+,{"stream_name":"stderr","time":55.314415299,"data":"\n"}
+,{"stream_name":"stderr","time":55.31444805,"data":"\n"}
+,{"stream_name":"stderr","time":55.314453212,"data":"\n"}
+,{"stream_name":"stderr","time":55.315422942,"data":"----------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":55.315461692,"data":"Ran 8 tests in 0.017s\n"}
+,{"stream_name":"stderr","time":55.315467855,"data":"\n"}
+,{"stream_name":"stderr","time":55.315472352,"data":"OK\n"}
+,{"stream_name":"stderr","time":55.315476583,"data":"\n"}
+,{"stream_name":"stderr","time":55.315480912,"data":"----------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":55.31548589,"data":"Ran 8 tests in 0.017s\n"}
+,{"stream_name":"stderr","time":55.315490153,"data":"\n"}
+,{"stream_name":"stderr","time":55.315494149,"data":"OK\n"}
+,{"stream_name":"stdout","time":58.848560422,"data":"All 1 KB probes passed; planned bytes: 8208760298\n"}
+,{"stream_name":"stderr","time":79.656619987,"data":"E0000 00:00:1794657199.084587      17 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)\n"}
+,{"stream_name":"stderr","time":79.8606053,"data":"E0000 00:00:1794657199.084587      17 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)\n"}
+,{"stream_name":"stderr","time":79.860641931,"data":"\n"}
+,{"stream_name":"stderr","time":79.860647382,"data":"E0000 00:00:1794657199.084587      17 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)\n"}
+,{"stream_name":"stdout","time":80.600711336,"data":"dev validation_tfexample.tfrecord-00001-of-00150 records: 309 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":102.887595055,"data":"holdout validation_tfexample.tfrecord-00002-of-00150 records: 306 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":136.375378012,"data":"train training_tfexample.tfrecord-00001-of-01000 records: 479 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":175.313201162,"data":"train training_tfexample.tfrecord-00002-of-01000 records: 514 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":208.562886663,"data":"train training_tfexample.tfrecord-00003-of-01000 records: 479 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":243.474141,"data":"train training_tfexample.tfrecord-00004-of-01000 records: 495 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":281.489310623,"data":"train training_tfexample.tfrecord-00005-of-01000 records: 465 ; CRC32C OK; EOF reached\n"}
+,{"stream_name":"stdout","time":281.489354475,"data":"dev scanned: 309 selected: 256\n"}
+,{"stream_name":"stdout","time":281.48936194,"data":"holdout scanned: 306 selected: 256\n"}
+,{"stream_name":"stdout","time":281.489367945,"data":"train scanned: 2432 selected: 2048\n"}
+,{"stream_name":"stdout","time":281.580139921,"data":"ID-only audit complete. Training: False. Holdout scoring: False.\n"}
+,{"stream_name":"stderr","time":287.79571549,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":287.795758689,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":288.015165288,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":288.015195295,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":288.945177405,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":289.054598983,"data":"[NbConvertApp] Writing 45482 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":292.549599401,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":293.321358411,"data":"[NbConvertApp] Writing 380700 bytes to __results__.html\n"}
+]

@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+.env.*
+**/*credential*
+**/*token*
+**/*secret*
+!**/*.py
+!**/*.md
+!**/*.json
+!**/*.toml
+!**/*.yaml
+!**/*.yml
+
+# Raw licensed WOMD data
+*.tfrecord
+*.tfrecord.gz
+**/womd/*.tfrecord*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

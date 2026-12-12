@@ -1,0 +1,71 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Note: you may need to restart the kernel to use updated packages.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794432414.208591      15 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794432414.208591      15 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794432414.208591      15 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794432432.347763      15 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794432432.347763      15 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794432432.347763      15 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Доступ подтверждён: 1024 bytes; шард 1.22 GB
+Локальный шард готов: training_tfexample.tfrecord-00000-of-01000 (1,224,401,591 bytes)
+E0000 00:00:1794432466.643015      15 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+E0000 00:00:1794432466.643015      15 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+
+E0000 00:00:1794432466.643015      15 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+Все поля: eda_outputs/feature_inventory.csv
+Слотов: 128; индекс SDC в массиве: 5; track ID: 215
+Отклонение timestamps от номинальной сетки, ms: {'min': -0.2590000000000092, 'max': 0.06099999999997774}
+Фактические времена первых/последних точек, s: [-1.000069 -0.90005  -0.800059 -0.700049 -0.60006  -0.50003  -0.40005
+ -0.30003  -0.20005  -0.10002   0.        0.09998 ] [7.599931 7.69991  7.79992  7.89991  7.999861]
+В текущем кадре нет валидных traffic-light записей.
+Форма past: (10, 16) = [time, slots]
+Observation: 47 полей; Target: (50, 2); valid: 50/50
+Проверка независимости Observation от future: OK
+Полный 5 s target: 30 из 30
+Результаты:
+  current_speeds.png: 34,304 bytes
+  ego_local.png: 39,611 bytes
+  environment_probe.json: 214 bytes
+  environment_versions.txt: 16,042 bytes
+  feature_inventory.csv: 3,863 bytes
+  run_manifest.json: 1,222 bytes
+  sample_overview.png: 49,253 bytes
+  scenario_summary.csv: 1,920 bytes
+  scene_bev.png: 103,107 bytes
+  time_grid.png: 29,807 bytes
+  time_grid_diagnostic.json: 111 bytes
+  valid_mask.png: 41,565 bytes
+  waymax_bev.png: 38,599 bytes
+  waymax_install.json: 138 bytes
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 577352 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 477509 bytes to __results__.html
+

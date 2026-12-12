@@ -1,0 +1,35 @@
+{
+  "experiment_id": "axis_diagnostic_v1",
+  "code_sha256": {
+    "src/data/womd_dataset.py": "2c79c41b0ae2b14b9359ed36a623260517a0676b088139857292b5102773a2ec",
+    "src/models/zero_shot.py": "7487704a98318dd9cec6a88d67ea9478443635f6e3d1a44f5bd389972bb5bdc8",
+    "src/models/trajectory_output.py": "608205b94739f1df97c5c2d686b9db337b08ecc83143ceb10f941fad40f2f9db",
+    "src/models/hf_zero_shot.py": "d8d70a5d5d1919452858121a81cfed5f4a7fbebfd50f2ca0ebf49e9ad931e49c",
+    "src/evaluation/axis_diagnostic.py": "28face5893672b96cc57ce9604b2bc3fb1e8dac90e54be0f0c6a108213786268"
+  },
+  "config_sha256": "80c658aa1f5c2530351ae7383b5c3322559ee909b2e4fb70a0c51635254e798b",
+  "gpu_devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "model_load_s": 153.895396616,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "peak_allocated_bytes": 5861271552,
+  "versions": {
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "bitsandbytes": "0.48.2",
+    "huggingface-hub": "0.36.0",
+    "lm-format-enforcer": "0.11.3",
+    "pydantic": "2.12.3"
+  },
+  "synthetic_tests": {
+    "run": 5,
+    "passed": true
+  },
+  "training_performed": false,
+  "womd_accessed": false,
+  "holdout_accessed": false
+}

@@ -1,0 +1,112 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Note: you may need to restart the kernel to use updated packages.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794435050.822276      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794435050.822276      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794435050.822276      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794435068.285871      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794435068.285871      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794435068.285871      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+CPU Dataset API; Python 3.13.18 ; TensorFlow 2.21.0
+Protocol: womd_ego_v1 ; target times: 0.1 … 5.0
+test_axes_and_known_rotations (__main__.ObservationTests.test_axes_and_known_rotations) ... 
+test_axes_and_known_rotations (__main__.ObservationTests.test_axes_and_known_rotations) ... ok
+
+ok
+test_current_frame_and_time_grid_ignore_future (__main__.ObservationTests.test_current_frame_and_time_grid_ignore_future) ... 
+test_current_frame_and_time_grid_ignore_future (__main__.ObservationTests.test_current_frame_and_time_grid_ignore_future) ... ok
+
+ok
+test_future_and_unverified_metadata_are_unnecessary (__main__.ObservationTests.test_future_and_unverified_metadata_are_unnecessary) ... 
+test_future_and_unverified_metadata_are_unnecessary (__main__.ObservationTests.test_future_and_unverified_metadata_are_unnecessary) ... ok
+
+ok
+test_invalid_values_are_sanitized_without_future_selection (__main__.ObservationTests.test_invalid_values_are_sanitized_without_future_selection) ... 
+test_invalid_values_are_sanitized_without_future_selection (__main__.ObservationTests.test_invalid_values_are_sanitized_without_future_selection) ... ok
+
+ok
+test_samples_do_not_alias_raw_values (__main__.ObservationTests.test_samples_do_not_alias_raw_values) ... 
+test_samples_do_not_alias_raw_values (__main__.ObservationTests.test_samples_do_not_alias_raw_values) ... ok
+
+ok
+test_sdc_masks_and_shapes_fail_fast (__main__.ObservationTests.test_sdc_masks_and_shapes_fail_fast) ... 
+test_sdc_masks_and_shapes_fail_fast (__main__.ObservationTests.test_sdc_masks_and_shapes_fail_fast) ... ok
+
+ok
+test_bad_target_timestamps_are_rejected (__main__.TargetAndLoaderTests.test_bad_target_timestamps_are_rejected) ... 
+test_bad_target_timestamps_are_rejected (__main__.TargetAndLoaderTests.test_bad_target_timestamps_are_rejected) ... ok
+
+ok
+test_contract_rejects_bad_predictions_and_horizons (__main__.TargetAndLoaderTests.test_contract_rejects_bad_predictions_and_horizons) ... 
+test_contract_rejects_bad_predictions_and_horizons (__main__.TargetAndLoaderTests.test_contract_rejects_bad_predictions_and_horizons) ... ok
+
+ok
+test_reproducible_lazy_loader_and_split_checks (__main__.TargetAndLoaderTests.test_reproducible_lazy_loader_and_split_checks) ... 
+test_reproducible_lazy_loader_and_split_checks (__main__.TargetAndLoaderTests.test_reproducible_lazy_loader_and_split_checks) ... ok
+
+ok
+test_target_horizon_masks_and_no_current_point (__main__.TargetAndLoaderTests.test_target_horizon_masks_and_no_current_point) ... 
+test_target_horizon_masks_and_no_current_point (__main__.TargetAndLoaderTests.test_target_horizon_masks_and_no_current_point) ... ok
+
+ok
+
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.035s
+
+OK
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.035s
+
+OK
+training : probe 1024 bytes OK; shard 1.22 GB
+validation : probe 1024 bytes OK; shard 0.77 GB
+training : local size and CRC32C OK
+validation : local size and CRC32C OK
+E0000 00:00:1794435110.511966      16 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+E0000 00:00:1794435110.511966      16 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+
+E0000 00:00:1794435110.511966      16 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+training : 30 samples; duplicate ID checks OK
+validation : 30 samples; duplicate ID checks OK
+Прочитанные training/validation scenario IDs не пересекаются.
+training : no-future boundary, target roundtrip, repeated loader OK
+validation : no-future boundary, target roundtrip, repeated loader OK
+WARNING:matplotlib.axes._base:Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+
+WARNING:matplotlib.axes._base:Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+WARNING:matplotlib.axes._base:Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+
+WARNING:matplotlib.axes._base:Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Dataset API checks complete. Training performed: False
+observation_target.png 78763 bytes
+protocol.json 1940 bytes
+run_manifest.json 1813 bytes
+sample_index.csv 6013 bytes
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 134995 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 491701 bytes to __results__.html
+

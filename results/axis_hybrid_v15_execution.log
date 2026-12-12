@@ -1,0 +1,293 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+DNS preflight passed
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+Pinned package installation verified
+Allocated CUDA devices: ['Tesla T4', 'Tesla T4']
+test_calibration_prompt_has_no_reference_trajectory (__main__.AxisDiagnosticTests.test_calibration_prompt_has_no_reference_trajectory) ... 
+test_calibration_prompt_has_no_reference_trajectory (__main__.AxisDiagnosticTests.test_calibration_prompt_has_no_reference_trajectory) ... ok
+
+ok
+test_correct_diagonal_and_y_signs (__main__.AxisDiagnosticTests.test_correct_diagonal_and_y_signs) ... 
+test_correct_diagonal_and_y_signs (__main__.AxisDiagnosticTests.test_correct_diagonal_and_y_signs) ... ok
+
+ok
+test_detects_swap_but_not_time_scale_error (__main__.AxisDiagnosticTests.test_detects_swap_but_not_time_scale_error) ... 
+test_detects_swap_but_not_time_scale_error (__main__.AxisDiagnosticTests.test_detects_swap_but_not_time_scale_error) ... ok
+
+ok
+test_history_and_velocity_are_consistent_without_future (__main__.AxisDiagnosticTests.test_history_and_velocity_are_consistent_without_future) ... 
+test_history_and_velocity_are_consistent_without_future (__main__.AxisDiagnosticTests.test_history_and_velocity_are_consistent_without_future) ... ok
+
+ok
+test_stationary_output_is_not_misclassified_as_axis_swap (__main__.AxisDiagnosticTests.test_stationary_output_is_not_misclassified_as_axis_swap) ... 
+test_stationary_output_is_not_misclassified_as_axis_swap (__main__.AxisDiagnosticTests.test_stationary_output_is_not_misclassified_as_axis_swap) ... ok
+
+ok
+test_all_six_histories_roundtrip_to_identical_numbers (__main__.NamedInputTests.test_all_six_histories_roundtrip_to_identical_numbers) ... 
+test_all_six_histories_roundtrip_to_identical_numbers (__main__.NamedInputTests.test_all_six_histories_roundtrip_to_identical_numbers) ... ok
+
+ok
+test_only_past_current_observation_is_accepted (__main__.NamedInputTests.test_only_past_current_observation_is_accepted) ... 
+test_only_past_current_observation_is_accepted (__main__.NamedInputTests.test_only_past_current_observation_is_accepted) ... ok
+
+ok
+test_system_and_current_motion_summary_are_unchanged (__main__.NamedInputTests.test_system_and_current_motion_summary_are_unchanged) ... 
+test_system_and_current_motion_summary_are_unchanged (__main__.NamedInputTests.test_system_and_current_motion_summary_are_unchanged) ... ERROR
+
+ERROR
+test_axis_prompt_changes_only_output_and_calibration_wording (__main__.HybridAxisTests.test_axis_prompt_changes_only_output_and_calibration_wording) ... 
+test_axis_prompt_changes_only_output_and_calibration_wording (__main__.HybridAxisTests.test_axis_prompt_changes_only_output_and_calibration_wording) ... ERROR
+
+ERROR
+test_complete_motion_is_integrated_but_partial_output_is_not_repaired (__main__.HybridAxisTests.test_complete_motion_is_integrated_but_partial_output_is_not_repaired) ... 
+test_complete_motion_is_integrated_but_partial_output_is_not_repaired (__main__.HybridAxisTests.test_complete_motion_is_integrated_but_partial_output_is_not_repaired) ... ERROR
+
+ERROR
+test_constant_velocity_is_exact_for_every_axis_case (__main__.HybridAxisTests.test_constant_velocity_is_exact_for_every_axis_case) ... 
+test_constant_velocity_is_exact_for_every_axis_case (__main__.HybridAxisTests.test_constant_velocity_is_exact_for_every_axis_case) ... ERROR
+
+ERROR
+test_generator_matches_ctrv_and_handles_stationary_curvature (__main__.HybridAxisTests.test_generator_matches_ctrv_and_handles_stationary_curvature) ... 
+test_generator_matches_ctrv_and_handles_stationary_curvature (__main__.HybridAxisTests.test_generator_matches_ctrv_and_handles_stationary_curvature) ... ERROR
+
+ERROR
+test_generator_rejects_invalid_numbers_without_clipping (__main__.HybridAxisTests.test_generator_rejects_invalid_numbers_without_clipping) ... 
+test_generator_rejects_invalid_numbers_without_clipping (__main__.HybridAxisTests.test_generator_rejects_invalid_numbers_without_clipping) ... ok
+
+ok
+test_pydantic_rejects_nonfinite_coerced_and_negative_values (__main__.HybridAxisTests.test_pydantic_rejects_nonfinite_coerced_and_negative_values) ... 
+test_pydantic_rejects_nonfinite_coerced_and_negative_values (__main__.HybridAxisTests.test_pydantic_rejects_nonfinite_coerced_and_negative_values) ... ok
+
+ok
+test_regex_requires_exact_two_field_motion_json (__main__.HybridAxisTests.test_regex_requires_exact_two_field_motion_json) ... 
+test_regex_requires_exact_two_field_motion_json (__main__.HybridAxisTests.test_regex_requires_exact_two_field_motion_json) ... ok
+
+ok
+test_token_cap_without_eos_is_invalid_even_if_parser_could_finish (__main__.HybridAxisTests.test_token_cap_without_eos_is_invalid_even_if_parser_could_finish) ... 
+test_token_cap_without_eos_is_invalid_even_if_parser_could_finish (__main__.HybridAxisTests.test_token_cap_without_eos_is_invalid_even_if_parser_could_finish) ... ERROR
+
+ERROR
+
+
+
+======================================================================
+ERROR: test_system_and_current_motion_summary_are_unchanged (__main__.NamedInputTests.test_system_and_current_motion_summary_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 57, in test_system_and_current_motion_summary_are_unchanged
+    old, _ = named_axis_messages(observation, SceneTextConfig(), 'motion_v3')
+             ^^^^^^^^^^^^^^^^^^^
+NameError: name 'named_axis_messages' is not defined. Did you mean: 'hybrid_axis_messages'?
+
+
+======================================================================
+ERROR: test_system_and_current_motion_summary_are_unchanged (__main__.NamedInputTests.test_system_and_current_motion_summary_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 57, in test_system_and_current_motion_summary_are_unchanged
+    old, _ = named_axis_messages(observation, SceneTextConfig(), 'motion_v3')
+             ^^^^^^^^^^^^^^^^^^^
+NameError: name 'named_axis_messages' is not defined. Did you mean: 'hybrid_axis_messages'?
+
+======================================================================
+ERROR: test_axis_prompt_changes_only_output_and_calibration_wording (__main__.HybridAxisTests.test_axis_prompt_changes_only_output_and_calibration_wording)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 100, in test_axis_prompt_changes_only_output_and_calibration_wording
+    previous, _ = named_input_axis_messages(observation, SceneTextConfig(), 'motion_v3')
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/1260203405.py", line 21, in named_input_axis_messages
+    messages, diagnostics = named_axis_messages(observation, scene, revision)
+                            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'named_axis_messages' is not defined. Did you mean: 'hybrid_axis_messages'?
+
+
+======================================================================
+ERROR: test_axis_prompt_changes_only_output_and_calibration_wording (__main__.HybridAxisTests.test_axis_prompt_changes_only_output_and_calibration_wording)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 100, in test_axis_prompt_changes_only_output_and_calibration_wording
+    previous, _ = named_input_axis_messages(observation, SceneTextConfig(), 'motion_v3')
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/1260203405.py", line 21, in named_input_axis_messages
+    messages, diagnostics = named_axis_messages(observation, scene, revision)
+                            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'named_axis_messages' is not defined. Did you mean: 'hybrid_axis_messages'?
+
+======================================================================
+ERROR: test_complete_motion_is_integrated_but_partial_output_is_not_repaired (__main__.HybridAxisTests.test_complete_motion_is_integrated_but_partial_output_is_not_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 126, in test_complete_motion_is_integrated_but_partial_output_is_not_repaired
+    prediction, reason = planner.parse_output(good, ProtocolConfig())
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/2213187341.py", line 119, in parse_output
+    return predict_speed_curvature(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        self._motion_observation, parsed.speed_mps, parsed.curvature_1pm, config), None
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/2213187341.py", line 63, in predict_speed_curvature
+    sinc, cosc = _rotation_integrals(omega * time_s)
+                 ^^^^^^^^^^^^^^^^^^^
+NameError: name '_rotation_integrals' is not defined
+
+
+======================================================================
+ERROR: test_complete_motion_is_integrated_but_partial_output_is_not_repaired (__main__.HybridAxisTests.test_complete_motion_is_integrated_but_partial_output_is_not_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 126, in test_complete_motion_is_integrated_but_partial_output_is_not_repaired
+    prediction, reason = planner.parse_output(good, ProtocolConfig())
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/2213187341.py", line 119, in parse_output
+    return predict_speed_curvature(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        self._motion_observation, parsed.speed_mps, parsed.curvature_1pm, config), None
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/2213187341.py", line 63, in predict_speed_curvature
+    sinc, cosc = _rotation_integrals(omega * time_s)
+                 ^^^^^^^^^^^^^^^^^^^
+NameError: name '_rotation_integrals' is not defined
+
+======================================================================
+ERROR: test_constant_velocity_is_exact_for_every_axis_case (__main__.HybridAxisTests.test_constant_velocity_is_exact_for_every_axis_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 79, in test_constant_velocity_is_exact_for_every_axis_case
+    prediction = predict_speed_curvature(observation, math.hypot(vx, vy), 0.0)
+  File "/tmp/ipykernel_23/2213187341.py", line 63, in predict_speed_curvature
+    sinc, cosc = _rotation_integrals(omega * time_s)
+                 ^^^^^^^^^^^^^^^^^^^
+NameError: name '_rotation_integrals' is not defined
+
+
+======================================================================
+ERROR: test_constant_velocity_is_exact_for_every_axis_case (__main__.HybridAxisTests.test_constant_velocity_is_exact_for_every_axis_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 79, in test_constant_velocity_is_exact_for_every_axis_case
+    prediction = predict_speed_curvature(observation, math.hypot(vx, vy), 0.0)
+  File "/tmp/ipykernel_23/2213187341.py", line 63, in predict_speed_curvature
+    sinc, cosc = _rotation_integrals(omega * time_s)
+                 ^^^^^^^^^^^^^^^^^^^
+NameError: name '_rotation_integrals' is not defined
+
+======================================================================
+ERROR: test_generator_matches_ctrv_and_handles_stationary_curvature (__main__.HybridAxisTests.test_generator_matches_ctrv_and_handles_stationary_curvature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 86, in test_generator_matches_ctrv_and_handles_stationary_curvature
+    agents = replace(observation.agents, bbox_yaw=(tuple(0.1 * t for t in observation.history_times_s),))
+             ^^^^^^^
+NameError: name 'replace' is not defined
+
+
+======================================================================
+ERROR: test_generator_matches_ctrv_and_handles_stationary_curvature (__main__.HybridAxisTests.test_generator_matches_ctrv_and_handles_stationary_curvature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 86, in test_generator_matches_ctrv_and_handles_stationary_curvature
+    agents = replace(observation.agents, bbox_yaw=(tuple(0.1 * t for t in observation.history_times_s),))
+             ^^^^^^^
+NameError: name 'replace' is not defined
+
+======================================================================
+ERROR: test_token_cap_without_eos_is_invalid_even_if_parser_could_finish (__main__.HybridAxisTests.test_token_cap_without_eos_is_invalid_even_if_parser_could_finish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 197, in test_token_cap_without_eos_is_invalid_even_if_parser_could_finish
+    record = run_hybrid_axis_case(planner, 'stationary', 0.0, 0.0)
+  File "/tmp/ipykernel_23/3627823561.py", line 59, in run_hybrid_axis_case
+    messages, _ = hybrid_axis_messages(observation, planner.scene, planner.generation.prompt_revision)
+                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/3627823561.py", line 11, in hybrid_axis_messages
+    messages, diagnostics = named_input_axis_messages(observation, scene, revision)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/1260203405.py", line 21, in named_input_axis_messages
+    messages, diagnostics = named_axis_messages(observation, scene, revision)
+                            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'named_axis_messages' is not defined. Did you mean: 'hybrid_axis_messages'?
+
+
+======================================================================
+ERROR: test_token_cap_without_eos_is_invalid_even_if_parser_could_finish (__main__.HybridAxisTests.test_token_cap_without_eos_is_invalid_even_if_parser_could_finish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2715629295.py", line 197, in test_token_cap_without_eos_is_invalid_even_if_parser_could_finish
+    record = run_hybrid_axis_case(planner, 'stationary', 0.0, 0.0)
+  File "/tmp/ipykernel_23/3627823561.py", line 59, in run_hybrid_axis_case
+    messages, _ = hybrid_axis_messages(observation, planner.scene, planner.generation.prompt_revision)
+                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/3627823561.py", line 11, in hybrid_axis_messages
+    messages, diagnostics = named_input_axis_messages(observation, scene, revision)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_23/1260203405.py", line 21, in named_input_axis_messages
+    messages, diagnostics = named_axis_messages(observation, scene, revision)
+                            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'named_axis_messages' is not defined. Did you mean: 'hybrid_axis_messages'?
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.153s
+
+FAILED (errors=6)
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.153s
+
+FAILED (errors=6)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [13]":
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+/tmp/ipykernel_23/2715629295.py in <cell line: 0>()
+    205 
+    206 checked = unittest.TextTestRunner(verbosity=2).run(suite)
+--> 207 assert checked.wasSuccessful() and not checked.skipped and checked.testsRun == EXPERIMENT.get('synthetic_tests', 5)
+    208 assert list(AXIS_CASES) == [tuple(case) for case in EXPERIMENT['cases']]
+    209 print('Synthetic inputs/scorer checks passed', flush=True)
+
+AssertionError: 
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 116911 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 661178 bytes to __results__.html

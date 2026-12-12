@@ -1,0 +1,102 @@
+{
+  "experiment_id": "data_protocol_v4",
+  "utc": "2026-11-29T16:44:52.333287+00:00",
+  "config_sha256": "72536629c79857c488663b7f271c3d2fc5306361236645a3e35eace1a0ef34f3",
+  "sources": [
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00001-of-00150",
+      "role": "dev",
+      "generation": "1760565042741592",
+      "bytes": 830862400,
+      "crc32c": "HJ/ETQ==",
+      "records": 309,
+      "complete_scan": true
+    },
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00002-of-00150",
+      "role": "holdout",
+      "generation": "1760565047102692",
+      "bytes": 824938872,
+      "crc32c": "avIXhw==",
+      "records": 306,
+      "complete_scan": true
+    },
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00001-of-01000",
+      "role": "train",
+      "generation": "1760565365367206",
+      "bytes": 1290165971,
+      "crc32c": "U46gFQ==",
+      "records": 479,
+      "complete_scan": true
+    },
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00002-of-01000",
+      "role": "train",
+      "generation": "1760565346279633",
+      "bytes": 1388954376,
+      "crc32c": "py1VnA==",
+      "records": 514,
+      "complete_scan": true
+    },
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00003-of-01000",
+      "role": "train",
+      "generation": "1760565358832748",
+      "bytes": 1287307123,
+      "crc32c": "oR/ZHw==",
+      "records": 479,
+      "complete_scan": true
+    },
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00004-of-01000",
+      "role": "train",
+      "generation": "1760565363116493",
+      "bytes": 1333606853,
+      "crc32c": "MJ0WEw==",
+      "records": 495,
+      "complete_scan": true
+    },
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00005-of-01000",
+      "role": "train",
+      "generation": "1760565340008362",
+      "bytes": 1252924703,
+      "crc32c": "cO4MmQ==",
+      "records": 465,
+      "complete_scan": true
+    }
+  ],
+  "selected_counts": {
+    "train": 2048,
+    "dev": 256,
+    "holdout": 256
+  },
+  "manifest_sha256": {
+    "train": "d6e04a2628372915247ece06a067a1e32c7b9ca8b0a7ece1d9bcb8ff779681c2",
+    "dev": "ca25d4c288b7a2750294851a5788bc76f45e8081ace2fb9e3a37e25ee91c07ad",
+    "holdout": "839f277ce35683b15169c04fde6e44ef6d8594051636ecc984ef6e09acc29cf2"
+  },
+  "scanned_id_sha256": {
+    "dev": "1d506c2cc1ab9a2757e02e2e9a793ba05428dbd11efee3adb19f27d53acd0d18",
+    "holdout": "b60cd9a02200ffd6064459f52caaed9a378923ba78844bcf93b4974d4559b982",
+    "train": "1440c74a163f95957ae0b05102aeeb7e728b3dd40c163a72783055e89e264a3a"
+  },
+  "scanned_index_sha256": "9ede0a22de2a5f6db21be7298f1ee0d2eb0112cf0e852260f5162a869240fb1e",
+  "source_audit": "results/data_protocol_v3/run_manifest.json",
+  "source_audit_sha256": "154b575b17d6cd4c9b5e3a464749fd4613cf5c905ea130bd1c06b09902a8e857",
+  "duplicate_ids": 0,
+  "training_performed": false,
+  "holdout_metrics_computed": false,
+  "holdout_target_accessed": false,
+  "womd_re_read": false,
+  "derivation": "Local deterministic reselection from the verified ID-only index; no WOMD, Target or metric evaluation",
+  "scope": "pilot, not official test; scenario-disjoint only; no verified geographic/log independence; not representative WOMD benchmark"
+}

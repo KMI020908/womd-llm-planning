@@ -1,0 +1,53 @@
+{
+  "experiment_id": "axis_compact14b_v1",
+  "status": "not executed",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 2048,
+    "max_time_s": 180.0,
+    "prefill_chunk_size": 512,
+    "enforce_output_schema": true,
+    "prompt_revision": "motion_v3"
+  },
+  "scene": {
+    "max_neighbors": 16,
+    "max_map_points": 96,
+    "max_lights": 8,
+    "radius_m": 100.0,
+    "map_cell_m": 2.0,
+    "decimal_places": 2
+  },
+  "cases": [
+    ["stationary", 0.0, 0.0],
+    ["forward_5", 5.0, 0.0],
+    ["forward_15", 15.0, 0.0],
+    ["left_5", 0.0, 5.0],
+    ["right_5", 0.0, -5.0],
+    ["diagonal_3_4", 3.0, 4.0]
+  ],
+  "tolerance_m": 0.25,
+  "attempts_per_case": 1,
+  "training_performed": false,
+  "womd_accessed": false,
+  "holdout_accessed": false,
+  "task": "synthetic noiseless constant-velocity calibration; identical named 14B input and calibration instruction; empty map/neighbors/lights; no reference trajectory in prompt",
+  "limits": "six diagnostic cases; not a planning benchmark; complete support output is linearly decoded before scoring all50 times; invalid/partial outputs are not repaired",
+  "synthetic_tests": 19,
+  "real_womd_gate": {
+    "required_valid_cases": 6,
+    "required_within_tolerance_cases": 6,
+    "tolerance_m": 0.25,
+    "action_if_failed": "do not start the real30 V5 run; report the synthetic failure first"
+  },
+  "output_format": "points: exactly20 flat numbers forming ten XY support pairs at0.5..5.0s; fixed linear decoder returns50 XY at0.1..5.0s",
+  "decoder": "LM Format Enforcer 0.11.3 RegexParser with flat JSON numbers; strict Pydantic; fixed origin-anchored piecewise-linear interpolation",
+  "input_representation": "womd_text_named_ego_v1, exactly the axis_qwen14b_v1 named history and context",
+  "change_from_qwen14b": "Only output representation and corresponding time-grid wording change. Same14B revision/tokenizer/NF4, named input, calibration, six cases, greedy decoding and input8192/output2048/time180s budgets. No CoT/training/tools/repair.",
+  "resource_preflight": {
+    "minimum_free_disk_bytes": 34359738368,
+    "weights_download_bytes_estimate": 29540134000,
+    "memory_note": "V4 measured12.29GB allocated on long real prompts; this short synthetic run must record its own actual resources"
+  }
+}

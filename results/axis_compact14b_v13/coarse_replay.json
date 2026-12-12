@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "output_token_counts": {
+    "zero": 83,
+    "signed": 100
+  },
+  "pattern_sha256": "3a917ba47868aed5902c455dc6a2e0e9c99026570e534341eff19b142a8cdd89"
+}

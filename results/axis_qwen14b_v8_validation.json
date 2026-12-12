@@ -1,0 +1,134 @@
+{
+  "summary": {
+    "attempts": 6,
+    "valid": 1,
+    "within_tolerance": 1,
+    "moving_valid": 0,
+    "moving_transform_mean_ade_m": {},
+    "axis_confusion_cases": []
+  },
+  "cases": [
+    {
+      "case": "stationary",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.0,
+          0.0
+        ],
+        "last_point": [
+          0.0,
+          0.0
+        ],
+        "expected_first": [
+          0.0,
+          0.0
+        ],
+        "expected_last": [
+          0.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 0.0,
+          "negate_x": 0.0,
+          "negate_y": 0.0,
+          "negate_both": 0.0,
+          "rotate_left_90": 0.0,
+          "rotate_right_90": 0.0,
+          "negate_swap": 0.0
+        },
+        "best_transforms": [
+          "identity",
+          "swap_xy",
+          "negate_x",
+          "negate_y",
+          "negate_both",
+          "rotate_left_90",
+          "rotate_right_90",
+          "negate_swap"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 0.0
+      },
+      "prompt_tokens": 1649,
+      "generated_tokens": 915,
+      "generation_elapsed_s": 179.079006521
+    },
+    {
+      "case": "forward_5",
+      "status": "invalid_output",
+      "scores": null,
+      "prompt_tokens": 1649,
+      "generated_tokens": 931,
+      "generation_elapsed_s": 180.19095590799998
+    },
+    {
+      "case": "forward_15",
+      "status": "invalid_output",
+      "scores": null,
+      "prompt_tokens": 1666,
+      "generated_tokens": 923,
+      "generation_elapsed_s": 180.15998569400006
+    },
+    {
+      "case": "left_5",
+      "status": "invalid_output",
+      "scores": null,
+      "prompt_tokens": 1660,
+      "generated_tokens": 922,
+      "generation_elapsed_s": 180.14519490299995
+    },
+    {
+      "case": "right_5",
+      "status": "invalid_output",
+      "scores": null,
+      "prompt_tokens": 1660,
+      "generated_tokens": 927,
+      "generation_elapsed_s": 180.19619165699987
+    },
+    {
+      "case": "diagonal_3_4",
+      "status": "invalid_output",
+      "scores": null,
+      "prompt_tokens": 1660,
+      "generated_tokens": 923,
+      "generation_elapsed_s": 180.02491643500002
+    }
+  ],
+  "gpu_devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "files": {
+    "experiment_config.json": {
+      "bytes": 2452,
+      "sha256": "79db888910e6353c3c5007ace136cff97437c52430f453b30daecfc6139f78de"
+    },
+    "named_replay.json": {
+      "bytes": 176,
+      "sha256": "0eb7dc9c1aa3e8b633544539b7ca613c0c733337a34ffb99ab4b436f8eacc071"
+    },
+    "resources.json": {
+      "bytes": 107,
+      "sha256": "c8ffd9f73b2b4858e8fba24c2b2bc163bcbbff347e0544f6e78a6346c384bdf7"
+    },
+    "responses.jsonl": {
+      "bytes": 46478,
+      "sha256": "05e0734c2dbc12a1695dcd23b7ab4d08d3484d320ea722382eec1cba493eb9a5"
+    },
+    "run_manifest.json": {
+      "bytes": 1590,
+      "sha256": "83f7e6e7434d68f5ee469731a983e9efa812b2b85c0f3ca504cc12d0e01d15a3"
+    },
+    "summary.json": {
+      "bytes": 146,
+      "sha256": "f707d3e1da55e538754f0d44848c23c198d2b970e594a63154e4522caa9b65d6"
+    }
+  },
+  "scope": "Synthetic constant-velocity calibration only; exact requests, raw parsing and reference scores checked."
+}

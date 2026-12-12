@@ -1,0 +1,22 @@
+{
+  "model_id": "Qwen/Qwen2.5-14B-Instruct",
+  "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "gated": false,
+  "license": "apache-2.0",
+  "model_type": "qwen2",
+  "layers": 48,
+  "hidden_size": 5120,
+  "context_size": 32768,
+  "weights_download_bytes": 29540134000,
+  "same_vocab_as_7b": true,
+  "same_chat_template_as_7b": true,
+  "same_special_tokens_as_7b": true,
+  "named_replay": {
+    "passed": true,
+    "output_token_counts": {
+      "zero": 904,
+      "signed": 1044
+    },
+    "pattern_sha256": "cba57d59f784e9d54d668e5c42adeb774859df70a6fede66b25565827965354a"
+  }
+}

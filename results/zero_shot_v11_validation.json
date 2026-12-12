@@ -1,0 +1,154 @@
+{
+  "selected_scenarios": 3,
+  "attempts": 9,
+  "summary": [
+    {
+      "split": "dev",
+      "model_id": "ctrv",
+      "attempted_scenarios": 3,
+      "invalid_predictions": 0,
+      "invalid_output_rate": 0.0,
+      "scenarios_without_target": 0,
+      "ade_m": 1.4082707810839439,
+      "ade_m_n": 3,
+      "fde_5s_m": 3.651017345253033,
+      "fde_5s_m_n": 3,
+      "l2_1s_m": 0.21182230825996576,
+      "l2_1s_m_n": 3,
+      "l2_3s_m": 1.5909592963129828,
+      "l2_3s_m_n": 3,
+      "l2_5s_m": 3.651017345253033,
+      "l2_5s_m_n": 3,
+      "latency_median_ms": 0.12418899996191612,
+      "latency_p95_ms": 0.13735200002429337,
+      "latency_n": 3
+    },
+    {
+      "split": "dev",
+      "model_id": "cv",
+      "attempted_scenarios": 3,
+      "invalid_predictions": 0,
+      "invalid_output_rate": 0.0,
+      "scenarios_without_target": 0,
+      "ade_m": 1.3118215842059384,
+      "ade_m_n": 3,
+      "fde_5s_m": 3.317480830488298,
+      "fde_5s_m_n": 3,
+      "l2_1s_m": 0.208825821748974,
+      "l2_1s_m_n": 3,
+      "l2_3s_m": 1.5008333321921496,
+      "l2_3s_m_n": 3,
+      "l2_5s_m": 3.317480830488298,
+      "l2_5s_m_n": 3,
+      "latency_median_ms": 0.08787399997345346,
+      "latency_p95_ms": 0.0899289999551911,
+      "latency_n": 3
+    },
+    {
+      "split": "dev",
+      "model_id": "emma_inspired_zero_shot",
+      "attempted_scenarios": 3,
+      "invalid_predictions": 0,
+      "invalid_output_rate": 0.0,
+      "scenarios_without_target": 0,
+      "ade_m": 14.716191866442337,
+      "ade_m_n": 3,
+      "fde_5s_m": 29.690146551587624,
+      "fde_5s_m_n": 3,
+      "l2_1s_m": 5.388408939147666,
+      "l2_1s_m_n": 3,
+      "l2_3s_m": 17.263569818291476,
+      "l2_3s_m_n": 3,
+      "l2_5s_m": 29.690146551587624,
+      "l2_5s_m_n": 3,
+      "latency_median_ms": 99462.79445300001,
+      "latency_p95_ms": 101287.52481799995,
+      "latency_n": 3
+    }
+  ],
+  "paired": [
+    {
+      "method_a": "cv",
+      "method_b": "ctrv",
+      "attempted_pairs": 3,
+      "valid_pairs": 3,
+      "mean_ade_a_minus_b_m": -0.09644919687800559
+    },
+    {
+      "method_a": "cv",
+      "method_b": "emma_inspired_zero_shot",
+      "attempted_pairs": 3,
+      "valid_pairs": 3,
+      "mean_ade_a_minus_b_m": -13.404370282236398
+    },
+    {
+      "method_a": "ctrv",
+      "method_b": "emma_inspired_zero_shot",
+      "attempted_pairs": 3,
+      "valid_pairs": 3,
+      "mean_ade_a_minus_b_m": -13.307921085358393
+    }
+  ],
+  "lm_diagnostics": [
+    {
+      "scenario_key": "e89ef06ad2c30927de66ec5513957baac74c4d1293c8cf9276a64326e236dc63",
+      "prompt_tokens": 7071,
+      "generated_tokens": 509,
+      "failure_reason": null,
+      "planner_elapsed_s": 91.90758022200004
+    },
+    {
+      "scenario_key": "dadd7326f5c7ce8315f8f9b0a15e90fc052cc57dff29522fe5394b440719a953",
+      "prompt_tokens": 7255,
+      "generated_tokens": 509,
+      "failure_reason": null,
+      "planner_elapsed_s": 101.266805159
+    },
+    {
+      "scenario_key": "252d45c78762e18151d3a15413c8e0bba269ca564e8267461f9f74a27eab3957",
+      "prompt_tokens": 7088,
+      "generated_tokens": 509,
+      "failure_reason": null,
+      "planner_elapsed_s": 99.44256252899993
+    }
+  ],
+  "files": {
+    "aggregate_metrics.csv": {
+      "bytes": 741,
+      "sha256": "08663164a389527418b247a8099575e0209fcee39daac216cf4bf4c8f1b70fd3"
+    },
+    "dev_manifest.jsonl": {
+      "bytes": 71329,
+      "sha256": "9c4b8dfe3f9bea0266f3a564865f7939ce0e6d0c3656f209b67b9d2d7e5948ec"
+    },
+    "evaluation_protocol.json": {
+      "bytes": 2232,
+      "sha256": "1e887249d5dcacfc6e5b8b10e44155041119c8d5d8af70415805862249ecd9ac"
+    },
+    "experiment_config.json": {
+      "bytes": 3138,
+      "sha256": "f2f5a955a8bc9cd7091e015a217a1cfda2e2a92ab873b792d8636eef25548097"
+    },
+    "paired_metrics.csv": {
+      "bytes": 208,
+      "sha256": "d89872c2220bee9d1f449a1b302a99ce98d260635cc6eff36b6f6efeccfa72d0"
+    },
+    "predictions.jsonl": {
+      "bytes": 16424,
+      "sha256": "51855f43ab589b8ad169075fb24ce2d18e0359df6fdb2abdbb5111515b5dcb5d"
+    },
+    "responses.jsonl": {
+      "bytes": 3853,
+      "sha256": "23fd73b95581b7c3ae0ff7fd83e1830939f9cd292fddd324cd3ea1730a98695c"
+    },
+    "run_manifest.json": {
+      "bytes": 2860,
+      "sha256": "16e06174ca12a31bc874740b593c62d587d0d46caf2dbab2397842f075b55cbd"
+    },
+    "scenario_metrics.csv": {
+      "bytes": 2911,
+      "sha256": "98ca50b80003eb11a46e332c9ca4cb98c1e5723d7e5f3c2f2306d704a7e65a92"
+    }
+  },
+  "limitation": "Aggregates, IDs/masks, code/config and raw-response parsing reproduced; per-scenario distances not recomputed without raw Target."
+}

@@ -1,0 +1,327 @@
+{
+  "summary": {
+    "attempts": 6,
+    "valid": 6,
+    "within_tolerance": 6,
+    "moving_valid": 5,
+    "moving_transform_mean_ade_m": {
+      "identity": 1.680877659282487e-16,
+      "swap_xy": 22.358716421118636,
+      "negate_x": 23.46,
+      "negate_y": 14.280000000000001,
+      "negate_both": 35.7,
+      "rotate_left_90": 25.243712088359747,
+      "rotate_right_90": 25.243712088359747,
+      "negate_swap": 26.686209921980304
+    },
+    "axis_confusion_cases": []
+  },
+  "cases": [
+    {
+      "case": "stationary",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.0,
+          0.0
+        ],
+        "last_point": [
+          0.0,
+          0.0
+        ],
+        "expected_first": [
+          0.0,
+          0.0
+        ],
+        "expected_last": [
+          0.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 0.0,
+          "negate_x": 0.0,
+          "negate_y": 0.0,
+          "negate_both": 0.0,
+          "rotate_left_90": 0.0,
+          "rotate_right_90": 0.0,
+          "negate_swap": 0.0
+        },
+        "best_transforms": [
+          "identity",
+          "swap_xy",
+          "negate_x",
+          "negate_y",
+          "negate_both",
+          "rotate_left_90",
+          "rotate_right_90",
+          "negate_swap"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 0.0
+      },
+      "prompt_tokens": 1654,
+      "generated_tokens": 24,
+      "generation_elapsed_s": 6.777662179999993
+    },
+    {
+      "case": "forward_5",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.5,
+          0.0
+        ],
+        "last_point": [
+          25.0,
+          0.0
+        ],
+        "expected_first": [
+          0.5,
+          0.0
+        ],
+        "expected_last": [
+          25.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 18.031222920256962,
+          "negate_x": 25.5,
+          "negate_y": 0.0,
+          "negate_both": 25.5,
+          "rotate_left_90": 18.031222920256962,
+          "rotate_right_90": 18.031222920256962,
+          "negate_swap": 18.031222920256962
+        },
+        "best_transforms": [
+          "identity",
+          "negate_y"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 25.0
+      },
+      "prompt_tokens": 1654,
+      "generated_tokens": 23,
+      "generation_elapsed_s": 6.523354334000032
+    },
+    {
+      "case": "forward_15",
+      "status": "ok",
+      "scores": {
+        "ade_m": 1.4210854715202004e-16,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          1.5,
+          0.0
+        ],
+        "last_point": [
+          75.0,
+          0.0
+        ],
+        "expected_first": [
+          1.5,
+          0.0
+        ],
+        "expected_last": [
+          75.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 1.4210854715202004e-16,
+          "swap_xy": 54.09366876077089,
+          "negate_x": 76.5,
+          "negate_y": 1.4210854715202004e-16,
+          "negate_both": 76.5,
+          "rotate_left_90": 54.09366876077089,
+          "rotate_right_90": 54.09366876077089,
+          "negate_swap": 54.09366876077089
+        },
+        "best_transforms": [
+          "identity",
+          "negate_y"
+        ],
+        "best_transform_ade_m": 1.4210854715202004e-16,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 75.0
+      },
+      "prompt_tokens": 1671,
+      "generated_tokens": 24,
+      "generation_elapsed_s": 6.813861431000078
+    },
+    {
+      "case": "left_5",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.0,
+          0.5
+        ],
+        "last_point": [
+          0.0,
+          25.0
+        ],
+        "expected_first": [
+          0.0,
+          0.5
+        ],
+        "expected_last": [
+          0.0,
+          25.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 18.031222920256962,
+          "negate_x": 0.0,
+          "negate_y": 25.5,
+          "negate_both": 25.5,
+          "rotate_left_90": 18.031222920256962,
+          "rotate_right_90": 18.031222920256962,
+          "negate_swap": 18.031222920256962
+        },
+        "best_transforms": [
+          "identity",
+          "negate_x"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 25.0
+      },
+      "prompt_tokens": 1665,
+      "generated_tokens": 23,
+      "generation_elapsed_s": 6.612188188999994
+    },
+    {
+      "case": "right_5",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.0,
+          -0.5
+        ],
+        "last_point": [
+          0.0,
+          -25.0
+        ],
+        "expected_first": [
+          0.0,
+          -0.5
+        ],
+        "expected_last": [
+          0.0,
+          -25.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 18.031222920256962,
+          "negate_x": 0.0,
+          "negate_y": 25.5,
+          "negate_both": 25.5,
+          "rotate_left_90": 18.031222920256962,
+          "rotate_right_90": 18.031222920256962,
+          "negate_swap": 18.031222920256962
+        },
+        "best_transforms": [
+          "identity",
+          "negate_x"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 25.0
+      },
+      "prompt_tokens": 1665,
+      "generated_tokens": 23,
+      "generation_elapsed_s": 6.684780250000017
+    },
+    {
+      "case": "diagonal_3_4",
+      "status": "ok",
+      "scores": {
+        "ade_m": 6.983302824892235e-16,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.30000000000000004,
+          0.4
+        ],
+        "last_point": [
+          15.0,
+          20.0
+        ],
+        "expected_first": [
+          0.3,
+          0.4
+        ],
+        "expected_last": [
+          15.0,
+          20.0
+        ],
+        "transform_ade_m": {
+          "identity": 6.983302824892235e-16,
+          "swap_xy": 3.6062445840513924,
+          "negate_x": 15.3,
+          "negate_y": 20.4,
+          "negate_both": 25.5,
+          "rotate_left_90": 18.031222920256962,
+          "rotate_right_90": 18.031222920256962,
+          "negate_swap": 25.243712088359747
+        },
+        "best_transforms": [
+          "identity"
+        ],
+        "best_transform_ade_m": 6.983302824892235e-16,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 25.0
+      },
+      "prompt_tokens": 1665,
+      "generated_tokens": 23,
+      "generation_elapsed_s": 6.7670113319999246
+    }
+  ],
+  "gpu_devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "files": {
+    "experiment_config.json": {
+      "bytes": 2554,
+      "sha256": "5e1a2ec86bc9e86b3c9711b9d55e17321ca8d0ad03b39fff8faedb68fa9a910e"
+    },
+    "hybrid_replay.json": {
+      "bytes": 173,
+      "sha256": "6cac67b3e7be0315edcd4247f2d95674bece272466d446ed85a8897f373a3849"
+    },
+    "resources.json": {
+      "bytes": 107,
+      "sha256": "cc18012f89de3fc837288d259025cc158fdddf16010857a4261743d3a6341c8a"
+    },
+    "responses.jsonl": {
+      "bytes": 46180,
+      "sha256": "91f49a95816e64e1884677d57147c455f00b18e0e5c3f49e34dbd503117a0d52"
+    },
+    "run_manifest.json": {
+      "bytes": 2018,
+      "sha256": "c94ce248bcbba8d60300175385c53446f6efc00eeb68a562b8e259f898087c6c"
+    },
+    "summary.json": {
+      "bytes": 430,
+      "sha256": "3ce87fd18902f76c4ff03f699d287544c669309ca65fc5becd6eb96a9fe2fed5"
+    }
+  },
+  "scope": "Synthetic constant-velocity calibration only; exact requests, raw parsing and reference scores checked."
+}

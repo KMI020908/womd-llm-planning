@@ -1,0 +1,49 @@
+{
+  "selected_counts": {
+    "dev": 256,
+    "holdout": 256,
+    "train": 2048
+  },
+  "manifest_sha256": {
+    "dev": "275edd06b4f59addbab9051059aa9ef56da2c86f1143e2cc5e8bb1e42d00cb37",
+    "holdout": "e3042053bfff7676a459b658230f161f4bc77d992e5b469ddd0f1dc0a8248938",
+    "train": "36ea738db5ed497bd07260ca493a70402d7ab79efcf9a9cc10ba2227bf2f570e"
+  },
+  "scanned_counts": {
+    "dev": 309,
+    "holdout": 306,
+    "train": 2432
+  },
+  "download_bytes": 8208760298,
+  "files": {
+    "config.json": {
+      "bytes": 7993,
+      "sha256": "92701d912b514eccf4202a52ba429bd27bcba81b47873209d238c4be6a123c69"
+    },
+    "dev_manifest.jsonl": {
+      "bytes": 71329,
+      "sha256": "9c4b8dfe3f9bea0266f3a564865f7939ce0e6d0c3656f209b67b9d2d7e5948ec"
+    },
+    "holdout_manifest.jsonl": {
+      "bytes": 71333,
+      "sha256": "633ce9bf2f7d0526dee3d47f9aba799adc816881ce6ef15bfa9ce2b413095ecd"
+    },
+    "run_manifest.json": {
+      "bytes": 3631,
+      "sha256": "154b575b17d6cd4c9b5e3a464749fd4613cf5c905ea130bd1c06b09902a8e857"
+    },
+    "scanned_index.jsonl": {
+      "bytes": 886544,
+      "sha256": "9ede0a22de2a5f6db21be7298f1ee0d2eb0112cf0e852260f5162a869240fb1e"
+    },
+    "source_module.py": {
+      "bytes": 5203,
+      "sha256": "6947e9b74171699176f6559cd493dc9e72a6ae59d6e1ddc1b1b13d4175097f3c"
+    },
+    "train_manifest.jsonl": {
+      "bytes": 558647,
+      "sha256": "617155300bec0c3e6a369d2f714a687216acd9d7eff6c0b22d61fa0ddccf35e5"
+    }
+  },
+  "full_pool_selection_independently_reproduced": true
+}

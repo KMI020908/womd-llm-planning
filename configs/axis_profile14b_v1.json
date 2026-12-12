@@ -1,0 +1,179 @@
+{
+  "experiment_id": "axis_profile14b_v1",
+  "status": "not executed",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 2048,
+    "max_time_s": 180.0,
+    "prefill_chunk_size": 512,
+    "enforce_output_schema": true,
+    "prompt_revision": "motion_v3"
+  },
+  "scene": {
+    "max_neighbors": 16,
+    "max_map_points": 96,
+    "max_lights": 8,
+    "radius_m": 100.0,
+    "map_cell_m": 2.0,
+    "decimal_places": 2
+  },
+  "cases": [
+    [
+      "stationary",
+      0.0,
+      0.0,
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "forward_5",
+      5.0,
+      0.0,
+      [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "brake_to_stop",
+      8.0,
+      0.0,
+      [
+        8.0,
+        6.0,
+        4.0,
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "accelerate",
+      2.0,
+      0.0,
+      [
+        2.0,
+        4.0,
+        6.0,
+        8.0,
+        10.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "turn_then_straight",
+      8.0,
+      0.0,
+      [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      [
+        -0.02,
+        -0.02,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "lane_change",
+      10.0,
+      0.0,
+      [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      [
+        0.01,
+        0.01,
+        -0.01,
+        -0.01,
+        0.0
+      ]
+    ]
+  ],
+  "tolerance_m": 0.25,
+  "attempts_per_case": 1,
+  "training_performed": false,
+  "womd_accessed": false,
+  "holdout_accessed": false,
+  "task": "synthetic calibration with four time-varying cases; named 14B input; LLM emits five speed/curvature pairs; deterministic piecewise-CTRV generator produces all XY",
+  "limits": "six diagnostic cases; four varying; not a planning benchmark; invalid/partial outputs are not repaired; no CV/CTRV fallback",
+  "synthetic_tests": 18,
+  "real_womd_gate": {
+    "required_valid_cases": 6,
+    "required_within_tolerance_cases": 6,
+    "required_non_degenerate_varying_cases": 4,
+    "tolerance_m": 0.25,
+    "action_if_failed": "do not start the real30 V8 run; report the synthetic failure first"
+  },
+  "output_format": "one strict JSON object with key profile and exactly ten numbers [v1..v5,k1..k5], speeds nonnegative, fixed times 1..5 s",
+  "decoder": "LMFE RegexParser and strict Pydantic; deterministic piecewise-constant CTRV integration on the common 50 x 0.1s grid",
+  "initial_direction": "normalized current measured velocity; if its norm is zero, current body heading; no future data",
+  "input_representation": "womd_text_named_ego_v1, exactly the axis compact14b named history and context",
+  "change_from_compact14b": "Only LLM output and deterministic decoder change: two motion parameters replace twenty XY numbers. Same14B revision/tokenizer/NF4, named input, six cases, greedy decoding and input8192/output2048/time180s budgets. No CoT/training/tools/repair/fallback.",
+  "resource_preflight": {
+    "minimum_free_disk_bytes": 34359738368,
+    "weights_download_bytes_estimate": 29540134000,
+    "memory_note": "Use the same verified Qwen14B NF4 placement; record actual resources for this run"
+  },
+  "change_from_hybrid14b": "Only LLM output arity and decoder change: five pairs replace two constants. Same14B revision/tokenizer/NF4, named input, model/generation budgets and six-case scorer. No CoT/training/tools/repair/fallback.",
+  "profile": {
+    "times_s": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "values_per_point": 2,
+    "order": "v1..v5,k1..k5",
+    "output_key": "profile",
+    "decoder": "piecewise_constant_ctrv_0.1s",
+    "nondegenerate_speed_range_mps": 0.1,
+    "nondegenerate_curvature_range_1pm": 0.0001
+  }
+}

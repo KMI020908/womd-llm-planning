@@ -1,0 +1,1447 @@
+[
+  {
+    "stream_name": "stderr",
+    "time": 7.333688801,
+    "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.333744549,
+    "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.333751077,
+    "data": "0.00s - to python to disable frozen modules.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.333755707,
+    "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.885660671,
+    "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.885690832,
+    "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.885694635,
+    "data": "0.00s - to python to disable frozen modules.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.88569704,
+    "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 9.10010477,
+    "data": "DNS preflight passed\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.303214706,
+    "data": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.303248551,
+    "data": "gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.303254699,
+    "data": "gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.303258969,
+    "data": "gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.303263623,
+    "data": "diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505383985,
+    "data": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505423188,
+    "data": "gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505428459,
+    "data": "gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505432683,
+    "data": "gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505436658,
+    "data": "diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505440856,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505444514,
+    "data": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505448743,
+    "data": "gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505452781,
+    "data": "gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505457298,
+    "data": "gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.505479706,
+    "data": "diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 25.564517269,
+    "data": "Pinned package installation verified\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 64.605537452,
+    "data": "Python 3.13.16 ; torch 2.11.0+cu130 ; CUDA 13.0\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 64.605701499,
+    "data": "GPU: Tesla T4\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.906868883,
+    "data": "test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.907787961,
+    "data": "test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.907806796,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.907811629,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.908594663,
+    "data": "test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.909649281,
+    "data": "test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.909666634,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.909671898,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.910533292,
+    "data": "test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.912946586,
+    "data": "test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.912963331,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.912968622,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.913737026,
+    "data": "test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.916349381,
+    "data": "test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.916371141,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.916376378,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.917175435,
+    "data": "test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.918627017,
+    "data": "test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.918649609,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.918655029,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.919439031,
+    "data": "test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.920724025,
+    "data": "test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.92074666,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.920752092,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.921542849,
+    "data": "test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.923017699,
+    "data": "test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.923033371,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.923037473,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.923797569,
+    "data": "test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.926818471,
+    "data": "test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.926834117,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.926838096,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.927715079,
+    "data": "test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.928570472,
+    "data": "test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.928585935,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.928590507,
+    "data": "ok\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.929403613,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.929422033,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.92942637,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930244782,
+    "data": "----------------------------------------------------------------------\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930260115,
+    "data": "Ran 9 tests in 0.024s\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.93026444,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930267783,
+    "data": "OK\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930271568,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930275029,
+    "data": "----------------------------------------------------------------------\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930278755,
+    "data": "Ran 9 tests in 0.024s\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930282048,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.930285116,
+    "data": "OK\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 64.937034608,
+    "data": "Selected common dev scenarios: 3\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 65.333807539,
+    "data": "Pinned sources and 1 KB probe OK\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.771627393,
+    "data": "Exact scenario IDs loaded; shared Observation/Target ready for all methods\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 82.69945991,
+    "data": "`torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 82.699494291,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 82.699499492,
+    "data": "`torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 166.696595667,
+    "data": "/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 166.696649455,
+    "data": "  torch._check_is_size(blocksize)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 166.696656084,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 166.696661493,
+    "data": "/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 166.696667471,
+    "data": "  torch._check_is_size(blocksize)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 206.121431209,
+    "data": "The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 206.121499949,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 206.121506468,
+    "data": "The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 207.448826887,
+    "data": "/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 207.448874603,
+    "data": "  torch._check_is_size(blocksize)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 207.448891416,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 207.448897152,
+    "data": "/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 207.448902743,
+    "data": "  torch._check_is_size(blocksize)\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 207.613102552,
+    "data": "cv e89ef06ad2c3 ok ADE: 3.458594198042257\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 207.613138862,
+    "data": "ctrv e89ef06ad2c3 ok ADE: 3.7471298808421545\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.603893154,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604622808,
+    "data": "  File \"<string>\", line 1, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60464539,
+    "data": "    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=3600)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604649944,
+    "data": "                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604654095,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604673193,
+    "data": "    raise_for_execution_errors(nb, output_path)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604678327,
+    "data": "    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604684247,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604689478,
+    "data": "    raise error\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604756394,
+    "data": "papermill.exceptions.PapermillExecutionError: \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604775362,
+    "data": "---------------------------------------------------------------------------\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604781198,
+    "data": "Exception encountered at \"In [15]\":\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604786389,
+    "data": "---------------------------------------------------------------------------\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604791135,
+    "data": "RuntimeError                              Traceback (most recent call last)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604806656,
+    "data": "/tmp/ipykernel_22/2178336263.py in <cell line: 0>()\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604811314,
+    "data": "     13 for sample in SAMPLES:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604815898,
+    "data": "     14     for method in EXPERIMENT['methods']:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604828061,
+    "data": "---> 15         row, prediction = evaluate_once(sample, method, planners[method])\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.6048327,
+    "data": "     16         rows.append(row)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604836204,
+    "data": "     17         predictions.append({'scenario_key': sample.context.scenario_key, 'model_id': method,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604840117,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604843666,
+    "data": "/tmp/ipykernel_22/2586810043.py in evaluate_once(sample, model_id, planner)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604847267,
+    "data": "     13     elapsed_ms = None\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604851106,
+    "data": "     14     try:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604854678,
+    "data": "---> 15         prediction = planner(sample.observation, ProtocolConfig())\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604858328,
+    "data": "     16         elapsed_ms = (time.perf_counter() - start) * 1000\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604893407,
+    "data": "     17         scores = score_prediction(prediction, sample.target)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604897841,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604901038,
+    "data": "/tmp/ipykernel_22/1614015796.py in __call__(self, observation, config)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604904419,
+    "data": "     83         generation_start = time.perf_counter()\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604907891,
+    "data": "     84         with torch.inference_mode():\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604911214,
+    "data": "---> 85             output = self.model.generate(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604915315,
+    "data": "     86                 **inputs, do_sample=False, num_beams=1, max_new_tokens=generation.max_new_tokens,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604919345,
+    "data": "     87                 max_time=generation.max_time_s, use_cache=True,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604922931,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604926301,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py in decorate_context(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604946174,
+    "data": "    122         # pyrefly: ignore [bad-context-manager]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604950464,
+    "data": "    123         with ctx_factory():\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604958628,
+    "data": "--> 124             return func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604962547,
+    "data": "    125 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604965787,
+    "data": "    126     return decorate_context\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604969019,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604973143,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py in generate(self, inputs, generation_config, logits_processor, stopping_criteria, prefix_allowed_tokens_fn, synced_gpus, assistant_model, streamer, negative_prompt_ids, negative_prompt_attention_mask, use_model_defaults, custom_generate, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60497742,
+    "data": "   2562 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.604982724,
+    "data": "   2563         # 9. Call generation mode\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605138403,
+    "data": "-> 2564         result = decoding_method(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605146442,
+    "data": "   2565             self,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605151092,
+    "data": "   2566             input_ids,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605155846,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605160394,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py in _sample(self, input_ids, logits_processor, stopping_criteria, generation_config, synced_gpus, streamer, **model_kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605172622,
+    "data": "   2782 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605177607,
+    "data": "   2783             if is_prefill:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605182369,
+    "data": "-> 2784                 outputs = self(**model_inputs, return_dict=True)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605187131,
+    "data": "   2785                 is_prefill = False\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605191545,
+    "data": "   2786             else:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605196174,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605200721,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605205817,
+    "data": "   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605210609,
+    "data": "   1778         else:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605215035,
+    "data": "-> 1779             return self._call_impl(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605219562,
+    "data": "   1780 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605223794,
+    "data": "   1781     # torchrec tests the code consistency with the following code\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605228649,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605232621,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605237619,
+    "data": "   1788                 or _global_backward_pre_hooks or _global_backward_hooks\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60524238,
+    "data": "   1789                 or _global_forward_hooks or _global_forward_pre_hooks):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605246881,
+    "data": "-> 1790             return forward_call(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605251317,
+    "data": "   1791 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605255701,
+    "data": "   1792         result = None\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605259783,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605263932,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py in wrapper(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605268985,
+    "data": "    916         if return_dict_passed is not None:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60527366,
+    "data": "    917             return_dict = return_dict_passed\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605278454,
+    "data": "--> 918         output = func(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605282681,
+    "data": "    919         if not return_dict and not isinstance(output, tuple):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60528749,
+    "data": "    920             output = output.to_tuple()\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605291985,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605296391,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py in forward(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, labels, use_cache, cache_position, logits_to_keep, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605301662,
+    "data": "    447         \"Hey, are you conscious? Can you talk to me?\\nI'm not conscious, but I can talk to you.\"\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605306732,
+    "data": "    448         ```\"\"\"\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605311467,
+    "data": "--> 449         outputs: BaseModelOutputWithPast = self.model(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60531759,
+    "data": "    450             input_ids=input_ids,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605326557,
+    "data": "    451             attention_mask=attention_mask,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605331392,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605335789,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605340709,
+    "data": "   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60534498,
+    "data": "   1778         else:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605349269,
+    "data": "-> 1779             return self._call_impl(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605353777,
+    "data": "   1780 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605358261,
+    "data": "   1781     # torchrec tests the code consistency with the following code\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60536226,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605366549,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605371298,
+    "data": "   1788                 or _global_backward_pre_hooks or _global_backward_hooks\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605376204,
+    "data": "   1789                 or _global_forward_hooks or _global_forward_pre_hooks):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605380452,
+    "data": "-> 1790             return forward_call(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605385002,
+    "data": "   1791 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60538935,
+    "data": "   1792         result = None\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605393932,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605398378,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py in wrapper(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60540279,
+    "data": "   1062 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605406472,
+    "data": "   1063         try:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605410877,
+    "data": "-> 1064             outputs = func(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605415465,
+    "data": "   1065         except TypeError as original_exception:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605420123,
+    "data": "   1066             # If we get a TypeError, it's possible that the model is not receiving the recordable kwargs correctly.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605424906,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605428805,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py in forward(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, use_cache, cache_position, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605434296,
+    "data": "    382 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605438499,
+    "data": "    383         for decoder_layer in self.layers[: self.config.num_hidden_layers]:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605443413,
+    "data": "--> 384             hidden_states = decoder_layer(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605447579,
+    "data": "    385                 hidden_states,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605452539,
+    "data": "    386                 attention_mask=causal_mask_mapping[decoder_layer.attention_type],\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605457161,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60546139,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py in __call__(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605465703,
+    "data": "     92 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605473729,
+    "data": "     93             return self._gradient_checkpointing_func(partial(super().__call__, **kwargs), *args)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605478424,
+    "data": "---> 94         return super().__call__(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605483013,
+    "data": "     95 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60548729,
+    "data": "     96 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605491355,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605497714,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605502156,
+    "data": "   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605506067,
+    "data": "   1778         else:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605509983,
+    "data": "-> 1779             return self._call_impl(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605514153,
+    "data": "   1780 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605518044,
+    "data": "   1781     # torchrec tests the code consistency with the following code\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605521678,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605525702,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605530478,
+    "data": "   1788                 or _global_backward_pre_hooks or _global_backward_hooks\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605534631,
+    "data": "   1789                 or _global_forward_hooks or _global_forward_pre_hooks):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605538986,
+    "data": "-> 1790             return forward_call(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605544139,
+    "data": "   1791 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605548092,
+    "data": "   1792         result = None\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605553545,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605557377,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py in wrapped_func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605561577,
+    "data": "    170                 warnings.warn(message, FutureWarning, stacklevel=2)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605566063,
+    "data": "    171 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605569675,
+    "data": "--> 172             return func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605573717,
+    "data": "    173 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605577498,
+    "data": "    174         return wrapped_func\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605582016,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605586049,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py in forward(self, hidden_states, attention_mask, position_ids, past_key_values, use_cache, cache_position, position_embeddings, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605590552,
+    "data": "    232         hidden_states = self.input_layernorm(hidden_states)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605594702,
+    "data": "    233         # Self Attention\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605598793,
+    "data": "--> 234         hidden_states, _ = self.self_attn(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605602501,
+    "data": "    235             hidden_states=hidden_states,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605606307,
+    "data": "    236             attention_mask=attention_mask,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605610337,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605613787,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605622129,
+    "data": "   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605626847,
+    "data": "   1778         else:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605631052,
+    "data": "-> 1779             return self._call_impl(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605634889,
+    "data": "   1780 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605638491,
+    "data": "   1781     # torchrec tests the code consistency with the following code\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605642112,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605645703,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605649547,
+    "data": "   1788                 or _global_backward_pre_hooks or _global_backward_hooks\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605653579,
+    "data": "   1789                 or _global_forward_hooks or _global_forward_pre_hooks):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605658137,
+    "data": "-> 1790             return forward_call(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605662287,
+    "data": "   1791 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605666032,
+    "data": "   1792         result = None\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605669624,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605673607,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py in wrapped_func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60567783,
+    "data": "    170                 warnings.warn(message, FutureWarning, stacklevel=2)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605681892,
+    "data": "    171 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605685788,
+    "data": "--> 172             return func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605689561,
+    "data": "    173 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60569356,
+    "data": "    174         return wrapped_func\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60569743,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605701221,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py in forward(self, hidden_states, position_embeddings, attention_mask, past_key_values, cache_position, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605705776,
+    "data": "    167             attention_interface = ALL_ATTENTION_FUNCTIONS[self.config._attn_implementation]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605709444,
+    "data": "    168 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605712998,
+    "data": "--> 169         attn_output, attn_weights = attention_interface(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605717358,
+    "data": "    170             self,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.60572115,
+    "data": "    171             query_states,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605725447,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605729352,
+    "data": "/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py in sdpa_attention_forward(module, query, key, value, attention_mask, dropout, scaling, is_causal, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605733946,
+    "data": "     94             attention_mask = torch.logical_not(attention_mask.bool()).to(query.device)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605738197,
+    "data": "     95 \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605742807,
+    "data": "---> 96     attn_output = torch.nn.functional.scaled_dot_product_attention(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605747132,
+    "data": "     97         query,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605755395,
+    "data": "     98         key,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605759512,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605763481,
+    "data": "RuntimeError: NVML_SUCCESS == DriverAPI::get()->nvmlDeviceGetHandleByPciBusId_v2_( pci_id, &nvml_device) INTERNAL ASSERT FAILED at \"/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1150, please report a bug to PyTorch. \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 211.605768366,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 213.769961389,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 213.769999849,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 213.930658503,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 213.930702988,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 214.674482548,
+    "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 214.780095849,
+    "data": "[NbConvertApp] Writing 307361 bytes to __notebook__.ipynb\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 217.241862183,
+    "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 218.08016969,
+    "data": "[NbConvertApp] Writing 823859 bytes to __results__.html\n"
+  }
+]

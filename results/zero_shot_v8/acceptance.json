@@ -1,0 +1,13 @@
+{
+  "scope": "controlled first30 dev gate, not final holdout",
+  "validity_passed": false,
+  "valid_predictions": 26,
+  "required_valid_predictions": 30,
+  "ade_ratio_to_ctrv": 0.916716896052819,
+  "fde_5s_ratio_to_ctrv": 0.9577095231296567,
+  "ade_max_ratio": 1.25,
+  "fde_5s_max_ratio": 1.25,
+  "ade_passed": true,
+  "fde_5s_passed": true,
+  "passed": false
+}

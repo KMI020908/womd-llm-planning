@@ -1,0 +1,30 @@
+{
+  "config.json": {
+    "bytes": 1087,
+    "sha256": "3e388bf2f5191115d101bb2ccaba2700ea6124fa4f942145bf20db9b28e101df"
+  },
+  "dev_manifest.jsonl": {
+    "bytes": 71335,
+    "sha256": "24c105c3ab2f1de4aa5177e60609e9f110332fdf19e8ac7c08126b97b53fe0d4"
+  },
+  "holdout_manifest.jsonl": {
+    "bytes": 71335,
+    "sha256": "ca7195199c26d112ae8f4470f31c924a5f7f0e86bccec35cc96c1c86a6e115b6"
+  },
+  "run_manifest.json": {
+    "bytes": 3788,
+    "sha256": "20cb80d05fee8d986082564a5a405c8507113178634cf3324f242f6830275749"
+  },
+  "scanned_index.jsonl": {
+    "bytes": 886544,
+    "sha256": "9ede0a22de2a5f6db21be7298f1ee0d2eb0112cf0e852260f5162a869240fb1e"
+  },
+  "source_module.py": {
+    "bytes": 5092,
+    "sha256": "1ffbe99e2780627ed169abf5e127d4beb80c53925d8423c17fb7005a4baf1e53"
+  },
+  "train_manifest.jsonl": {
+    "bytes": 558651,
+    "sha256": "132a90e12534a7538afe0a28704c57ccc5cffb39d8278f4de237c312fddac7c9"
+  }
+}

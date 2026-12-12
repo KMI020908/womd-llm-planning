@@ -1,0 +1,20 @@
+{
+  "id": 144996499,
+  "ref": "mki080902/womd-04-emma-inspired-zero-shot",
+  "title": "WOMD 04 EMMA-inspired zero-shot",
+  "author": "Mikhail",
+  "slug": "womd-04-emma-inspired-zero-shot",
+  "last_run_time": "2026-11-11T14:39:04.147107100Z",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "category_ids": [
+    "gpu"
+  ],
+  "enable_tpu": false,
+  "current_version_number": 9,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}

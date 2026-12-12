@@ -1,0 +1,78 @@
+{
+  "experiment_id": "emma_inspired_zero_shot_v3",
+  "utc": "2026-11-15T16:45:33.204768+00:00",
+  "mode": "three_dev_scenario_smoke",
+  "attempted_scenarios_per_method": 3,
+  "ordered_scenario_keys": [
+    "e89ef06ad2c30927de66ec5513957baac74c4d1293c8cf9276a64326e236dc63",
+    "dadd7326f5c7ce8315f8f9b0a15e90fc052cc57dff29522fe5394b440719a953",
+    "252d45c78762e18151d3a15413c8e0bba269ca564e8267461f9f74a27eab3957"
+  ],
+  "model": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1024,
+    "max_time_s": 180.0,
+    "prefill_chunk_size": 512,
+    "enforce_output_schema": true,
+    "prompt_revision": "motion_v3"
+  },
+  "config_sha256": "818a760f834a620eb43ddcf582157f4ca7e86312aca7e5ae4314bc9c436849b1",
+  "code_sha256": {
+    "src/data/womd_dataset.py": "2c79c41b0ae2b14b9359ed36a623260517a0676b088139857292b5102773a2ec",
+    "src/data/split_protocol.py": "6947e9b74171699176f6559cd493dc9e72a6ae59d6e1ddc1b1b13d4175097f3c",
+    "src/models/kinematic.py": "4ad88fc423e402fd8593192e6fad47608199c34de81c1a10c80e01e1d2b8cd06",
+    "src/models/zero_shot.py": "7487704a98318dd9cec6a88d67ea9478443635f6e3d1a44f5bd389972bb5bdc8",
+    "src/models/trajectory_output.py": "608205b94739f1df97c5c2d686b9db337b08ecc83143ceb10f941fad40f2f9db",
+    "src/models/zero_shot_audit.py": "f67f7762c611bf14f5eb0bfe99175cb130aeee8baf87dd87619f4ac46c969dbf",
+    "src/models/hf_zero_shot.py": "d8d70a5d5d1919452858121a81cfed5f4a7fbebfd50f2ca0ebf49e9ad931e49c",
+    "src/data/evaluation_manifest.py": "174cac62b422bbafa406111b49ff1dd3774c06e1e2340eae74f2ea902a1e99ce",
+    "src/evaluation/open_loop.py": "375c16ae34f10bf53db2439c8f80efe0313bfdfdce07c62dd09a9b688b4a742b",
+    "src/evaluation/zero_shot.py": "a6b62a83d07ac7f90950502f66931e03e5fef73fa8092bb4930b4ed011958cbe"
+  },
+  "sources": [
+    {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00001-of-00150",
+      "role": "dev",
+      "generation": "1760565042741592",
+      "bytes": 830862400,
+      "crc32c": "HJ/ETQ==",
+      "records": 309,
+      "complete_scan": true
+    }
+  ],
+  "synthetic_tests": {
+    "run": 14,
+    "passed": true
+  },
+  "model_load_s": 130.748502154,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "gpu_devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "gpu_device_count": 2,
+  "gpu_total_memory_bytes": 15636037632,
+  "gpu_peak_allocated_bytes": 6411806208,
+  "gpu_peak_reserved_bytes": 7203717120,
+  "versions": {
+    "tensorflow": "2.21.0",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "bitsandbytes": "0.48.2",
+    "huggingface-hub": "0.36.0",
+    "google-cloud-storage": "3.17.1",
+    "google-crc32c": "1.9.0",
+    "lm-format-enforcer": "0.11.3",
+    "pydantic": "2.12.3"
+  },
+  "training_performed": false,
+  "holdout_accessed": false,
+  "closed_loop_performed": false,
+  "scope": "interface/resource smoke only; not full dev evaluation or official test"
+}

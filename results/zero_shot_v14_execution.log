@@ -1,0 +1,313 @@
+10.966	stderr	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.966	stderr	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.966	stderr	0.00s - to python to disable frozen modules.
+10.966	stderr	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.647	stderr	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.647	stderr	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.647	stderr	0.00s - to python to disable frozen modules.
+11.647	stderr	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+13.129	stdout	DNS preflight passed
+36.305	stderr	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.305	stderr	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.305	stderr	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.305	stderr	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+36.305	stderr	google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+36.305	stderr	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.507	stderr	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.508	stderr	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.508	stderr	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.508	stderr	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+36.508	stderr	google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+36.508	stderr	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.508	stderr	
+36.508	stderr	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.508	stderr	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.508	stderr	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.508	stderr	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+36.508	stderr	google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+36.508	stderr	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+36.613	stdout	Pinned package installation verified
+96.378	stdout	Allocated CUDA devices: ['Tesla T4', 'Tesla T4']
+96.383	stdout	Python 3.13.16 ; torch 2.11.0+cu130 ; CUDA 13.0
+96.383	stdout	GPU: Tesla T4
+96.880	stderr	test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... 
+96.880	stderr	test_bad_output_never_repaired_or_replaced_by_cv (__main__.ZeroShotTests.test_bad_output_never_repaired_or_replaced_by_cv) ... ok
+96.880	stderr	
+96.880	stderr	ok
+96.883	stderr	test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... 
+96.883	stderr	test_each_planner_called_once_and_programming_errors_surface (__main__.ZeroShotTests.test_each_planner_called_once_and_programming_errors_surface) ... ok
+96.883	stderr	
+96.883	stderr	ok
+96.883	stderr	test_ego_audit_detects_wrong_velocity_and_ignores_future (__main__.ZeroShotTests.test_ego_audit_detects_wrong_velocity_and_ignores_future) ... 
+96.886	stderr	test_ego_audit_detects_wrong_velocity_and_ignores_future (__main__.ZeroShotTests.test_ego_audit_detects_wrong_velocity_and_ignores_future) ... ok
+96.886	stderr	
+96.886	stderr	ok
+96.889	stderr	test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... 
+96.889	stderr	test_future_identity_and_route_do_not_change_prompt (__main__.ZeroShotTests.test_future_identity_and_route_do_not_change_prompt) ... ok
+96.889	stderr	
+96.889	stderr	ok
+96.890	stderr	test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... 
+96.892	stderr	test_invalid_states_are_null_and_prompt_is_deterministic (__main__.ZeroShotTests.test_invalid_states_are_null_and_prompt_is_deterministic) ... ok
+96.892	stderr	
+96.892	stderr	ok
+96.894	stderr	test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... 
+96.895	stderr	test_manifest_and_selected_record_identity_are_verified (__main__.ZeroShotTests.test_manifest_and_selected_record_identity_are_verified) ... ok
+96.895	stderr	
+96.895	stderr	ok
+96.897	stderr	test_motion_prompt_uses_observation_without_future_or_baseline (__main__.ZeroShotTests.test_motion_prompt_uses_observation_without_future_or_baseline) ... 
+96.898	stderr	test_motion_prompt_uses_observation_without_future_or_baseline (__main__.ZeroShotTests.test_motion_prompt_uses_observation_without_future_or_baseline) ... ok
+96.898	stderr	
+96.898	stderr	ok
+96.899	stderr	test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... 
+96.900	stderr	test_prompt_crops_are_explicit_and_never_require_future (__main__.ZeroShotTests.test_prompt_crops_are_explicit_and_never_require_future) ... ok
+96.900	stderr	
+96.900	stderr	ok
+96.902	stderr	test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... 
+96.903	stderr	test_prompt_overflow_is_failure_without_truncation_or_generation (__main__.ZeroShotTests.test_prompt_overflow_is_failure_without_truncation_or_generation) ... ok
+96.903	stderr	
+96.903	stderr	ok
+96.906	stderr	test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... 
+96.907	stderr	test_same_scenarios_and_masks_even_when_lm_fails (__main__.ZeroShotTests.test_same_scenarios_and_masks_even_when_lm_fails) ... ok
+96.907	stderr	
+96.907	stderr	ok
+96.908	stderr	test_structured_output_prompt_uses_flat_alternating_coordinates (__main__.ZeroShotTests.test_structured_output_prompt_uses_flat_alternating_coordinates) ... 
+96.909	stderr	test_structured_output_prompt_uses_flat_alternating_coordinates (__main__.ZeroShotTests.test_structured_output_prompt_uses_flat_alternating_coordinates) ... ok
+96.909	stderr	
+96.909	stderr	ok
+96.910	stderr	test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... 
+96.911	stderr	test_valid_trajectory_roundtrip_no_current_point (__main__.ZeroShotTests.test_valid_trajectory_roundtrip_no_current_point) ... ok
+96.911	stderr	
+96.911	stderr	ok
+96.912	stderr	test_pydantic_contract_rejects_old_wrong_horizons_and_coercion (__main__.StructuredOutputTests.test_pydantic_contract_rejects_old_wrong_horizons_and_coercion) ... 
+97.132	stderr	test_pydantic_contract_rejects_old_wrong_horizons_and_coercion (__main__.StructuredOutputTests.test_pydantic_contract_rejects_old_wrong_horizons_and_coercion) ... ok
+97.132	stderr	
+97.132	stderr	ok
+97.133	stderr	test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output (__main__.StructuredOutputTests.test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output) ... 
+97.200	stderr	test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output (__main__.StructuredOutputTests.test_ready_schema_enforcer_accepts_only_complete_flat_fifty_point_output) ... ok
+97.200	stderr	
+97.200	stderr	ok
+97.216	stderr	test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time (__main__.NamedAxisTests.test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time) ... 
+101.639	stderr	test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time (__main__.NamedAxisTests.test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time) ... ok
+101.639	stderr	
+101.639	stderr	ok
+101.640	stderr	test_named_prompt_preserves_observation_and_calibration (__main__.NamedAxisTests.test_named_prompt_preserves_observation_and_calibration) ... 
+101.641	stderr	test_named_prompt_preserves_observation_and_calibration (__main__.NamedAxisTests.test_named_prompt_preserves_observation_and_calibration) ... ok
+101.641	stderr	
+101.641	stderr	ok
+101.645	stderr	test_pydantic_rejects_time_order_types_and_extra_fields (__main__.NamedAxisTests.test_pydantic_rejects_time_order_types_and_extra_fields) ... 
+101.645	stderr	test_pydantic_rejects_time_order_types_and_extra_fields (__main__.NamedAxisTests.test_pydantic_rejects_time_order_types_and_extra_fields) ... ok
+101.645	stderr	
+101.645	stderr	ok
+101.646	stderr	test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points (__main__.NamedAxisTests.test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points) ... 
+101.658	stderr	test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points (__main__.NamedAxisTests.test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points) ... ok
+101.658	stderr	
+101.658	stderr	ok
+101.662	stderr	test_complete_output_is_required_without_repair (__main__.NamedWomdTests.test_complete_output_is_required_without_repair) ... 
+101.663	stderr	test_complete_output_is_required_without_repair (__main__.NamedWomdTests.test_complete_output_is_required_without_repair) ... ok
+101.663	stderr	
+101.663	stderr	ok
+101.668	stderr	test_future_mutation_cannot_change_named_request (__main__.NamedWomdTests.test_future_mutation_cannot_change_named_request) ... 
+101.669	stderr	test_future_mutation_cannot_change_named_request (__main__.NamedWomdTests.test_future_mutation_cannot_change_named_request) ... ok
+101.669	stderr	
+101.669	stderr	ok
+101.671	stderr	test_real_request_preserves_context_without_calibration (__main__.NamedWomdTests.test_real_request_preserves_context_without_calibration) ... 
+101.672	stderr	test_real_request_preserves_context_without_calibration (__main__.NamedWomdTests.test_real_request_preserves_context_without_calibration) ... ok
+101.672	stderr	
+101.672	stderr	ok
+101.673	stderr	
+101.673	stderr	
+101.673	stderr	
+101.674	stderr	----------------------------------------------------------------------
+101.674	stderr	Ran 21 tests in 4.794s
+101.674	stderr	
+101.674	stderr	OK
+101.674	stderr	
+101.674	stderr	----------------------------------------------------------------------
+101.674	stderr	Ran 21 tests in 4.794s
+101.674	stderr	
+101.674	stderr	OK
+101.680	stdout	Selected common dev scenarios: 30
+102.432	stdout	Pinned sources and 1 KB probe OK
+137.203	stdout	Input audit: [{"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 20.14, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 20.170089241250274, "neighbors_in_radius": 5, "neighbors_kept": 5, "map_points_in_radius": 4256, "map_cells_in_radius": 2142, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "ef6aa38bc0ef7609fff615f34f37d715d459eabb85f746242b9812573c5af40c", "scenario_key": "a499fe73b1de9a399f2cb49d4c47743a0c2aa12a144bf20e0a7f50af802fc71c"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 9.220048806812251, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 8.660092378260178, "neighbors_in_radius": 22, "neighbors_kept": 16, "map_points_in_radius": 5200, "map_cells_in_radius": 2631, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "3e2201c615eb2deca9138356e3ae0e5dc8177cf7af2d482a019d2d9ed83fda90", "scenario_key": "045546d6f8c0bd1bc9aed3d21686c79c85f1c9aaae1f66eac4c63096d92b34ba"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 16.82000297265134, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 17.35018443706003, "neighbors_in_radius": 32, "neighbors_kept": 16, "map_points_in_radius": 8694, "map_cells_in_radius": 4407, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "2966c32b595de693ea3094e11413583db4be1f04c4060b31a18b6f732962aa74", "scenario_key": "2869b9b8777c40a89d64c6d8a40801568dd2b9263d53ad8ff536576823d32223"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 9.510425857972923, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 9.42256865191228, "neighbors_in_radius": 49, "neighbors_kept": 16, "map_points_in_radius": 4815, "map_cells_in_radius": 2584, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "e42096d9f79435c166ea0c7d5ad3a13b4970ce3e481890ce3b34e944e33d334b", "scenario_key": "45ea6042b5ea6f72b49d63e44caff85a94ea87bb6b0c037b3c27ee5921fb7926"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 16, "neighbors_kept": 16, "map_points_in_radius": 11301, "map_cells_in_radius": 5795, "map_points_kept": 96, "light_slots_in_radius": 16, "light_slots_kept": 8, "scene_sha256": "29a8fd503dfea9a706489b6a58cb8963a67bea1e918a55966f50eb2c406512f9", "scenario_key": "e74d2e9e5ebe874a189a8af6911164e16eca233c7926a0b6129d32d6d489e650"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 7.890057034014393, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 8.162211710069766, "neighbors_in_radius": 60, "neighbors_kept": 16, "map_points_in_radius": 10749, "map_cells_in_radius": 5554, "map_points_kept": 96, "light_slots_in_radius": 9, "light_slots_kept": 8, "scene_sha256": "cae891c91478711fa5d0a8e8ade101168f36ee079de9c202670d2676ff452d50", "scenario_key": "555361464e84d23bcc78cf2854eb0093fd5a2d81519c173c8c85222fce35c595"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 23, "neighbors_kept": 16, "map_points_in_radius": 7059, "map_cells_in_radius": 3625, "map_points_kept": 96, "light_slots_in_radius": 7, "light_slots_kept": 7, "scene_sha256": "46a7ffd4d3dbe334abe4f366a4635e2a1d84069d5ef64796fb17cc654ec7d4d5", "scenario_key": "81760a5388ec93d0f409cac8d38db4d7d9189d3d77c0e2a3261c098ff1d8b24e"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 16.23002772640885, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 15.940112923062998, "neighbors_in_radius": 5, "neighbors_kept": 5, "map_points_in_radius": 6164, "map_cells_in_radius": 3165, "map_points_kept": 96, "light_slots_in_radius": 5, "light_slots_kept": 5, "scene_sha256": "43e29a9c2cea32684b3c10509980039775f88325ff4e237cd416b76fef7da8ce", "scenario_key": "e1a2a190c787a8ef4b75e5c6574488b0cf6bb893c51ea1e831c4d88a197c3c65"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 30, "neighbors_kept": 16, "map_points_in_radius": 14107, "map_cells_in_radius": 7245, "map_points_kept": 96, "light_slots_in_radius": 16, "light_slots_kept": 8, "scene_sha256": "666b5221c105c3f1dbe03969f25d1bb622443beb5a5ef006941a7adc366d2384", "scenario_key": "a019e11f38fcf00a95528e21a467c324f8def3d89fe7ebba107e1ba8a41bb533"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 45, "neighbors_kept": 16, "map_points_in_radius": 10863, "map_cells_in_radius": 5630, "map_points_kept": 96, "light_slots_in_radius": 16, "light_slots_kept": 8, "scene_sha256": "244d4686b1ba7f3d4608f9a4bef951dc445fa2e6fbd60afec71138f807b77b37", "scenario_key": "f2df527af2cc36cbf3d83330bb73e728a0ec23ceaf46cdde9240b2e7beff392c"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 9.210021715501002, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 9.550047120302601, "neighbors_in_radius": 16, "neighbors_kept": 16, "map_points_in_radius": 7499, "map_cells_in_radius": 3866, "map_points_kept": 96, "light_slots_in_radius": 6, "light_slots_kept": 6, "scene_sha256": "480f74fdcda369ee5225caa144b89caaababca61f1f23bd10407d971a5c10f5f", "scenario_key": "7190fb7cb031641ef82cf49f9bec9ced3c7d9598729f56b53aa4f0e819946fd8"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.5003998401278722, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.5000999900019995, "neighbors_in_radius": 47, "neighbors_kept": 16, "map_points_in_radius": 2421, "map_cells_in_radius": 1240, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "0fe871e4865607129fc7384df22896d667b728dd1badde7b3358d7b40a7525c0", "scenario_key": "252d45c78762e18151d3a15413c8e0bba269ca564e8267461f9f74a27eab3957"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 17.950025069620377, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 17.960100222437514, "neighbors_in_radius": 16, "neighbors_kept": 16, "map_points_in_radius": 7628, "map_cells_in_radius": 3897, "map_points_kept": 96, "light_slots_in_radius": 6, "light_slots_kept": 6, "scene_sha256": "e66cbe7581f90fe87d3f139c5afab00b3f492da0164340e8dbc1a37ab8228541", "scenario_key": "9463b6def291471019a536efea9b860c38efbee5911d47f66710f2a47ddb4a97"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 1.03, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 1.41, "neighbors_in_radius": 28, "neighbors_kept": 16, "map_points_in_radius": 5497, "map_cells_in_radius": 2790, "map_points_kept": 96, "light_slots_in_radius": 5, "light_slots_kept": 5, "scene_sha256": "e7df2d287a98cf4b5407f934b834467a4e1253e6edbe8fcaff44aed1a6a95dc1", "scenario_key": "ef9b52fe2380b37b31b176caf6f55dd3cc5b5dca53a52916e6bba7bed6cbfc99"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 27, "neighbors_kept": 16, "map_points_in_radius": 7833, "map_cells_in_radius": 4148, "map_points_kept": 96, "light_slots_in_radius": 9, "light_slots_kept": 8, "scene_sha256": "3379efb01eb0e518b2918573f2fb83ce3df821eebd770a0d029fc8c532b79fd8", "scenario_key": "209bb6957d13fb5360b13bd76d0cf9149e38c819aaad7324fc396b5e9236d010"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 15.510029013512515, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 14.860272541242303, "neighbors_in_radius": 45, "neighbors_kept": 16, "map_points_in_radius": 9906, "map_cells_in_radius": 5098, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "24d0d56e9a4d772ac56493c42579c30a3a33d72ff835261e2625023210c089b4", "scenario_key": "e89ef06ad2c30927de66ec5513957baac74c4d1293c8cf9276a64326e236dc63"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 60, "neighbors_kept": 16, "map_points_in_radius": 6629, "map_cells_in_radius": 3446, "map_points_kept": 96, "light_slots_in_radius": 12, "light_slots_kept": 8, "scene_sha256": "9dc65390eb37a4eb5fc18d67b2a2aa12579f1c188b75189221b3e0f087f3cc0a", "scenario_key": "d67595b1712dc0beea7be375b37c9e9ce635621f6a2aab5d438f2187e0e3d253"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 52, "neighbors_kept": 16, "map_points_in_radius": 12557, "map_cells_in_radius": 6541, "map_points_kept": 96, "light_slots_in_radius": 13, "light_slots_kept": 8, "scene_sha256": "fcc274bebce3d89dd65c40f6d175996073ea8e37f03ccde36be0267bb29d4ac5", "scenario_key": "0df2298cb31b7a3e77e204c9b5edf9f6d0feb0dd916eb339b648e359ff4b8a3f"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.7400675644831356, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 1.54, "neighbors_in_radius": 19, "neighbors_kept": 16, "map_points_in_radius": 4107, "map_cells_in_radius": 2186, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "1c318b2ee5350bf81b048cedfbb705fefd26b00d35f7d1f44312a9d52f9e181c", "scenario_key": "6107a09ba3ad75af2db2ea7f38bef5c40b17e25dfafb382f5bfe1ab3875a04f1"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.74, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 1.03, "neighbors_in_radius": 26, "neighbors_kept": 16, "map_points_in_radius": 9536, "map_cells_in_radius": 4899, "map_points_kept": 96, "light_slots_in_radius": 14, "light_slots_kept": 8, "scene_sha256": "db3fb5df8d50688a602ae794adc52f212e33c14760efc1f09bffd005c30e8712", "scenario_key": "386282ebe42a5f216b0afea8f92c810a63a79c927dda7e2c7ece699850003223"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.02, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.01, "neighbors_in_radius": 123, "neighbors_kept": 16, "map_points_in_radius": 6012, "map_cells_in_radius": 3199, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "5f601bd1a71cb7df26ccfcb1f1c28ef2e69f92ceb210edc1457bde8129c75a16", "scenario_key": "dadd7326f5c7ce8315f8f9b0a15e90fc052cc57dff29522fe5394b440719a953"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 17.090046810936474, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 17.480102974525064, "neighbors_in_radius": 38, "neighbors_kept": 16, "map_points_in_radius": 6493, "map_cells_in_radius": 3274, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "cc486ad13f0375083394333fdbe51158aae1ba98337458e0d8cc2ae3145b8fd5", "scenario_key": "8b0d28ea96f393bbf45fc11702e76622ff2dda2ee24f9b20763e5820bc4cd82e"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.0, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.0, "neighbors_in_radius": 67, "neighbors_kept": 16, "map_points_in_radius": 8652, "map_cells_in_radius": 4406, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "72ea884d6f0171d3626e6321f01eeec7009e756a20c5968dede2fd0d97c6a7a0", "scenario_key": "9e6b6b767a2136251bb744ca9a0e65bc3b8f61af9e242dc6546e4cb8cff9680f"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.01, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.11, "neighbors_in_radius": 37, "neighbors_kept": 16, "map_points_in_radius": 6973, "map_cells_in_radius": 3641, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "5c27acec5bba154662b76ceaaeac7b7da10d13c279d8192769569c62f2b46eee", "scenario_key": "743b623fb05321daa5f3655849014b53c9b09c8df7eb057ea36160c9f796efa9"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 5.222154727696221, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 5.290945095160221, "neighbors_in_radius": 40, "neighbors_kept": 16, "map_points_in_radius": 4242, "map_cells_in_radius": 2257, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "adf8e15f29c81f0f7acc064c2801a9962cd3d8a7613fa6f2524a6f18fcd2f660", "scenario_key": "45cb537fad3e2c605b63472baf219196f5370e0b503f9cd575e551f6822e1013"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 7.650006535944921, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 6.800007352937201, "neighbors_in_radius": 69, "neighbors_kept": 16, "map_points_in_radius": 13079, "map_cells_in_radius": 6789, "map_points_kept": 96, "light_slots_in_radius": 13, "light_slots_kept": 8, "scene_sha256": "0c3238ec62be735960c95ad81066950afed61c3a6cac6df65858659e0d1d182f", "scenario_key": "3b424faceb4efc9dd9f250c976ba47761344834a6598e7ca3dae652aa12385b9"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 0.01, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 0.01, "neighbors_in_radius": 34, "neighbors_kept": 16, "map_points_in_radius": 6389, "map_cells_in_radius": 3360, "map_points_kept": 96, "light_slots_in_radius": 10, "light_slots_kept": 8, "scene_sha256": "0837e717e731925d0ce915160a2a6047985d111c9a01ce59baa6dd7be8bfe965", "scenario_key": "87cd0ebb0483df4fd530e0d7f39d087d8d99e21b0d2f0d3cfa73178aff718927"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 3.6808966298987533, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 3.749026540316833, "neighbors_in_radius": 51, "neighbors_kept": 16, "map_points_in_radius": 9814, "map_cells_in_radius": 5524, "map_points_kept": 96, "light_slots_in_radius": 16, "light_slots_kept": 8, "scene_sha256": "347564c16f9fd1f74094fbd6c9f8dec021006b653c14d3a19fb33b34016a12e5", "scenario_key": "1c65da345c3e11d62ebeb0dc55b3a7a68d024308ba057bb56d00411945b3f072"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 19.410064399687087, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 19.67009150970071, "neighbors_in_radius": 16, "neighbors_kept": 16, "map_points_in_radius": 5002, "map_cells_in_radius": 2569, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "4f2acc106137bdc3005f167339b04ced794523e476915c4b82ad277575cea688", "scenario_key": "37a6638280b19a638165125b13bd7875723eb366fd9218ad29245497a6ecfcab"}, {"checks_passed": true, "ego_history_states_checked": 11, "current_speed_mps": 4.166389324103066, "observed_history_duration_s": 1.0, "observed_history_displacement_m": 3.8794071712054152, "neighbors_in_radius": 19, "neighbors_kept": 16, "map_points_in_radius": 3960, "map_cells_in_radius": 2222, "map_points_kept": 96, "light_slots_in_radius": 0, "light_slots_kept": 0, "scene_sha256": "26624692fd8c2dd2091542967460f884b3cbeccc0426063934def63e5cae25de", "scenario_key": "6abf8ef9c04fa196fc2bef99ee9e4a4a0d115088256aa29433685fa997f0b800"}]
+137.204	stdout	Exact scenario IDs loaded; shared Observation/Target ready for all methods
+172.941	stdout	Numeric tokenizer replay: {"positive": {"passed": true, "output_tokens": 605}, "negative": {"passed": true, "output_tokens": 605}, "mixed": {"passed": true, "output_tokens": 544}, "exponents": {"passed": true, "output_tokens": 754}}
+173.602	stderr	`torch_dtype` is deprecated! Use `dtype` instead!
+173.602	stderr	
+173.602	stderr	`torch_dtype` is deprecated! Use `dtype` instead!
+322.923	stderr	/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+322.925	stderr	  torch._check_is_size(blocksize)
+322.925	stderr	
+322.925	stderr	/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+322.925	stderr	  torch._check_is_size(blocksize)
+438.107	stderr	The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+438.107	stderr	
+438.107	stderr	The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+440.488	stderr	/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+440.488	stderr	  torch._check_is_size(blocksize)
+440.488	stderr	
+440.488	stderr	/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+440.488	stderr	  torch._check_is_size(blocksize)
+440.605	stdout	cv e89ef06ad2c3 ok ADE: 3.458594198042257
+440.622	stdout	ctrv e89ef06ad2c3 ok ADE: 3.7471298808421545
+682.263	stdout	emma_inspired_zero_shot e89ef06ad2c3 invalid_output ADE: None
+682.264	stdout	cv dadd7326f5c7 ok ADE: 0.10695489977487624
+682.264	stdout	ctrv dadd7326f5c7 ok ADE: 0.1069543900513429
+924.145	stdout	emma_inspired_zero_shot dadd7326f5c7 invalid_output ADE: None
+924.146	stdout	cv 252d45c78762 ok ADE: 0.3699156548006819
+924.147	stdout	ctrv 252d45c78762 ok ADE: 0.3707280723583345
+1165.961	stdout	emma_inspired_zero_shot 252d45c78762 invalid_output ADE: None
+1165.962	stdout	cv 8b0d28ea96f3 ok ADE: 3.0261934395983787
+1165.971	stdout	ctrv 8b0d28ea96f3 ok ADE: 3.0607412140141412
+1407.757	stdout	emma_inspired_zero_shot 8b0d28ea96f3 invalid_output ADE: None
+1407.758	stdout	cv e74d2e9e5ebe ok ADE: 0.0009489926799911305
+1407.759	stdout	ctrv e74d2e9e5ebe ok ADE: 0.0009490360284279438
+1649.633	stdout	emma_inspired_zero_shot e74d2e9e5ebe invalid_output ADE: None
+1649.634	stdout	cv ef9b52fe2380 ok ADE: 1.0210965450092722
+1649.653	stdout	ctrv ef9b52fe2380 ok ADE: 1.0211009159163513
+1891.557	stdout	emma_inspired_zero_shot ef9b52fe2380 invalid_output ADE: None
+1891.558	stdout	cv a019e11f38fc ok ADE: 0.0018339918981736902
+1891.559	stdout	ctrv a019e11f38fc ok ADE: 0.0018339894059712363
+2133.579	stdout	emma_inspired_zero_shot a019e11f38fc invalid_output ADE: None
+2133.580	stdout	cv f2df527af2cc ok ADE: 0.0002817924656711854
+2133.581	stdout	ctrv f2df527af2cc ok ADE: 0.0002817924656711854
+2375.411	stdout	emma_inspired_zero_shot f2df527af2cc invalid_output ADE: None
+2375.412	stdout	cv 2869b9b8777c ok ADE: 4.765939287662717
+2375.413	stdout	ctrv 2869b9b8777c ok ADE: 4.807253355421024
+2617.105	stdout	emma_inspired_zero_shot 2869b9b8777c invalid_output ADE: None
+2617.106	stdout	cv 6107a09ba3ad ok ADE: 0.8759175425353906
+2617.107	stdout	ctrv 6107a09ba3ad ok ADE: 0.8732757206612176
+2859.669	stdout	emma_inspired_zero_shot 6107a09ba3ad invalid_output ADE: None
+2859.670	stdout	cv 45cb537fad3e ok ADE: 0.9688940739978009
+2859.673	stdout	ctrv 45cb537fad3e ok ADE: 1.1288682746348226
+3101.259	stdout	emma_inspired_zero_shot 45cb537fad3e invalid_output ADE: None
+3101.260	stdout	cv 7190fb7cb031 ok ADE: 2.237364414650726
+3101.261	stdout	ctrv 7190fb7cb031 ok ADE: 2.239925499433258
+3343.194	stdout	emma_inspired_zero_shot 7190fb7cb031 invalid_output ADE: None
+3343.194	stdout	cv 743b623fb053 ok ADE: 2.1579043540397733
+3343.195	stdout	ctrv 743b623fb053 ok ADE: 2.1579043915998484
+3584.783	stdout	emma_inspired_zero_shot 743b623fb053 invalid_output ADE: None
+3584.784	stdout	cv 45ea6042b5ea ok ADE: 1.431653819768823
+3584.793	stdout	ctrv 45ea6042b5ea ok ADE: 1.2204649619357537
+3826.650	stdout	emma_inspired_zero_shot 45ea6042b5ea invalid_output ADE: None
+3826.651	stdout	cv 81760a5388ec ok ADE: 0.0015096394201635813
+3826.651	stdout	ctrv 81760a5388ec ok ADE: 0.0015096395783931607
+4068.392	stdout	emma_inspired_zero_shot 81760a5388ec invalid_output ADE: None
+4068.393	stdout	cv e1a2a190c787 ok ADE: 1.4927015683502987
+4068.394	stdout	ctrv e1a2a190c787 ok ADE: 1.5023772466697756
+4310.209	stdout	emma_inspired_zero_shot e1a2a190c787 invalid_output ADE: None
+4310.210	stdout	cv d67595b1712d ok ADE: 0.0015867277400485522
+4310.221	stdout	ctrv d67595b1712d ok ADE: 0.001586727674236727
+4552.063	stdout	emma_inspired_zero_shot d67595b1712d invalid_output ADE: None
+4552.064	stdout	cv 386282ebe42a ok ADE: 1.2843052899911536
+4552.065	stdout	ctrv 386282ebe42a ok ADE: 1.2843067385919589
+4552.134	stdout	emma_inspired_zero_shot 386282ebe42a invalid_output ADE: None
+4552.135	stdout	cv 0df2298cb31b ok ADE: 0.9898476417201252
+4552.136	stdout	ctrv 0df2298cb31b ok ADE: 0.9898477646793371
+4793.946	stdout	emma_inspired_zero_shot 0df2298cb31b invalid_output ADE: None
+4793.947	stdout	cv a499fe73b1de ok ADE: 0.20583848697011736
+4793.949	stdout	ctrv a499fe73b1de ok ADE: 0.21975169485947293
+5035.591	stdout	emma_inspired_zero_shot a499fe73b1de invalid_output ADE: None
+5035.592	stdout	cv 37a6638280b1 ok ADE: 2.4691612323953853
+5035.593	stdout	ctrv 37a6638280b1 ok ADE: 2.4806491747360737
+5278.325	stdout	emma_inspired_zero_shot 37a6638280b1 invalid_output ADE: None
+5278.326	stdout	cv 9e6b6b767a21 ok ADE: 0.0022869084545062974
+5278.327	stdout	ctrv 9e6b6b767a21 ok ADE: 0.0022869038065619555
+5519.961	stdout	emma_inspired_zero_shot 9e6b6b767a21 invalid_output ADE: None
+5519.962	stdout	cv 3b424faceb4e ok ADE: 6.055791950322612
+5519.981	stdout	ctrv 3b424faceb4e ok ADE: 6.054489712839906
+5520.056	stdout	emma_inspired_zero_shot 3b424faceb4e invalid_output ADE: None
+5520.057	stdout	cv 87cd0ebb0483 ok ADE: 0.011996101795222475
+5520.076	stdout	ctrv 87cd0ebb0483 ok ADE: 0.011996016336467498
+5520.116	stdout	emma_inspired_zero_shot 87cd0ebb0483 invalid_output ADE: None
+5520.116	stdout	cv 1c65da345c3e ok ADE: 7.447280114048461
+5520.123	stdout	ctrv 1c65da345c3e ok ADE: 2.439432524666495
+5520.195	stdout	emma_inspired_zero_shot 1c65da345c3e invalid_output ADE: None
+5520.196	stdout	cv 6abf8ef9c04f ok ADE: 9.836923961899924
+5520.198	stdout	ctrv 6abf8ef9c04f ok ADE: 5.189593881966986
+5761.738	stdout	emma_inspired_zero_shot 6abf8ef9c04f invalid_output ADE: None
+5761.739	stdout	cv 209bb6957d13 ok ADE: 0.0009315403221308057
+5761.740	stdout	ctrv 209bb6957d13 ok ADE: 0.0009315393391033594
+6003.552	stdout	emma_inspired_zero_shot 209bb6957d13 invalid_output ADE: None
+6003.553	stdout	cv 045546d6f8c0 ok ADE: 1.6930925431208066
+6003.554	stdout	ctrv 045546d6f8c0 ok ADE: 1.6929250016324573
+6245.472	stdout	emma_inspired_zero_shot 045546d6f8c0 invalid_output ADE: None
+6245.473	stdout	cv 555361464e84 ok ADE: 3.7509135813379917
+6245.474	stdout	ctrv 555361464e84 ok ADE: 4.323362639368509
+6487.292	stdout	emma_inspired_zero_shot 555361464e84 invalid_output ADE: None
+6487.293	stdout	cv 9463b6def291 ok ADE: 0.027195172418520704
+6487.293	stdout	ctrv 9463b6def291 ok ADE: 0.17987519543902006
+6728.873	stdout	emma_inspired_zero_shot 9463b6def291 invalid_output ADE: None
+6728.874	stdout	[
+6728.874	stdout	  {
+6728.874	stdout	    "split": "dev",
+6728.874	stdout	    "model_id": "ctrv",
+6728.874	stdout	    "attempted_scenarios": 30,
+6728.874	stdout	    "invalid_predictions": 0,
+6728.874	stdout	    "invalid_output_rate": 0.0,
+6728.874	stdout	    "scenarios_without_target": 0,
+6728.874	stdout	    "ade_m": 1.5704111298984358,
+6728.874	stdout	    "ade_m_n": 30,
+6728.874	stdout	    "fde_5s_m": 4.664948384696154,
+6728.874	stdout	    "fde_5s_m_n": 30,
+6728.874	stdout	    "l2_1s_m": 0.19796566209236566,
+6728.874	stdout	    "l2_1s_m_n": 30,
+6728.874	stdout	    "l2_3s_m": 1.6201843536508895,
+6728.874	stdout	    "l2_3s_m_n": 30,
+6728.874	stdout	    "l2_5s_m": 4.664948384696154,
+6728.874	stdout	    "l2_5s_m_n": 30,
+6728.874	stdout	    "latency_median_ms": 0.20272350002414896,
+6728.874	stdout	    "latency_p95_ms": 0.27791100001195446,
+6728.874	stdout	    "latency_n": 30
+6728.874	stdout	  },
+6728.874	stdout	  {
+6728.874	stdout	    "split": "dev",
+6728.874	stdout	    "model_id": "cv",
+6728.874	stdout	    "attempted_scenarios": 30,
+6728.874	stdout	    "invalid_predictions": 0,
+6728.874	stdout	    "invalid_output_rate": 0.0,
+6728.874	stdout	    "scenarios_without_target": 0,
+6728.874	stdout	    "ade_m": 1.8564951822410667,
+6728.874	stdout	    "ade_m_n": 30,
+6728.874	stdout	    "fde_5s_m": 5.260958595859335,
+6728.874	stdout	    "fde_5s_m_n": 30,
+6728.874	stdout	    "l2_1s_m": 0.2503762915768268,
+6728.874	stdout	    "l2_1s_m_n": 30,
+6728.874	stdout	    "l2_3s_m": 1.9986802810694118,
+6728.874	stdout	    "l2_3s_m_n": 30,
+6728.874	stdout	    "l2_5s_m": 5.260958595859335,
+6728.874	stdout	    "l2_5s_m_n": 30,
+6728.874	stdout	    "latency_median_ms": 0.09928000008585514,
+6728.874	stdout	    "latency_p95_ms": 0.12114999935874948,
+6728.874	stdout	    "latency_n": 30
+6728.874	stdout	  },
+6728.874	stdout	  {
+6728.874	stdout	    "split": "dev",
+6728.874	stdout	    "model_id": "emma_inspired_zero_shot",
+6728.874	stdout	    "attempted_scenarios": 30,
+6728.874	stdout	    "invalid_predictions": 30,
+6728.874	stdout	    "invalid_output_rate": 1.0,
+6728.874	stdout	    "scenarios_without_target": 0,
+6728.874	stdout	    "ade_m": null,
+6728.874	stdout	    "ade_m_n": 0,
+6728.874	stdout	    "fde_5s_m": null,
+6728.874	stdout	    "fde_5s_m_n": 0,
+6728.874	stdout	    "l2_1s_m": null,
+6728.874	stdout	    "l2_1s_m_n": 0,
+6728.874	stdout	    "l2_3s_m": null,
+6728.874	stdout	    "l2_3s_m_n": 0,
+6728.874	stdout	    "l2_5s_m": null,
+6728.874	stdout	    "l2_5s_m_n": 0,
+6728.874	stdout	    "latency_median_ms": 241801.43122400023,
+6728.874	stdout	    "latency_p95_ms": 242563.53736099982,
+6728.874	stdout	    "latency_n": 30
+6728.874	stdout	  }
+6728.874	stdout	]
+6728.947	stdout	Dev evaluation complete; training=False; holdout=False; closed_loop=False
+6736.056	stderr	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+6736.056	stderr	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+6736.389	stderr	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+6736.389	stderr	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+6737.358	stderr	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+6737.490	stderr	[NbConvertApp] Writing 405186 bytes to __notebook__.ipynb
+6740.116	stderr	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+6741.364	stderr	[NbConvertApp] Writing 1052829 bytes to __results__.html

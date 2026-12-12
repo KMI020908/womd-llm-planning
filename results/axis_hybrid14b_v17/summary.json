@@ -1,0 +1,17 @@
+{
+  "attempts": 6,
+  "valid": 6,
+  "within_tolerance": 6,
+  "moving_valid": 5,
+  "moving_transform_mean_ade_m": {
+    "identity": 1.680877659282487e-16,
+    "swap_xy": 22.358716421118636,
+    "negate_x": 23.46,
+    "negate_y": 14.280000000000001,
+    "negate_both": 35.7,
+    "rotate_left_90": 25.243712088359747,
+    "rotate_right_90": 25.243712088359747,
+    "negate_swap": 26.686209921980304
+  },
+  "axis_confusion_cases": []
+}

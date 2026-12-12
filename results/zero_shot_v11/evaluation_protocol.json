@@ -1,0 +1,41 @@
+{
+  "protocol_id": "shared_evaluation_v1",
+  "observation_protocol": "womd_ego_v1",
+  "status": "scenario IDs verified; common-method evaluation not executed",
+  "methods": [
+    "cv",
+    "ctrv",
+    "emma_inspired_zero_shot"
+  ],
+  "roles": {
+    "dev": {
+      "manifest": "results/data_protocol_v3/dev_manifest.jsonl",
+      "sample_count": 256,
+      "ordered_locator_sha256": "275edd06b4f59addbab9051059aa9ef56da2c86f1143e2cc5e8bb1e42d00cb37",
+      "file_sha256": "9c4b8dfe3f9bea0266f3a564865f7939ce0e6d0c3656f209b67b9d2d7e5948ec"
+    },
+    "holdout": {
+      "manifest": "results/data_protocol_v3/holdout_manifest.jsonl",
+      "sample_count": 256,
+      "ordered_locator_sha256": "e3042053bfff7676a459b658230f161f4bc77d992e5b469ddd0f1dc0a8248938",
+      "file_sha256": "633ce9bf2f7d0526dee3d47f9aba799adc816881ce6ef15bfa9ce2b413095ecd"
+    }
+  },
+  "history_steps": 11,
+  "future_steps": 50,
+  "dt_s": 0.1,
+  "comparison_rules": [
+    "All methods attempt exactly the same ordered scenario IDs within each evaluation role.",
+    "Use identical target masks, horizon, time grid, coordinate frame and metric definitions.",
+    "Closed-loop uses the same controller, dynamics, rollout duration and background policy.",
+    "Retain invalid predictions, parse errors, timeouts and failed rollouts in attempted-scenario denominators; report coverage and failure rates.",
+    "Geometric metrics can have different valid-output coverage; report it explicitly and paired comparisons on declared common valid subsets, never conceal failed attempts.",
+    "If a source or shared preprocessing makes a scenario unusable, record the reason and apply the same versioned decision to all methods before evaluation.",
+    "Freeze checkpoint/model version, prompt, preprocessing, parser and decoding before holdout evaluation.",
+    "Use dev for interface/prompt development; report that adaptation. No labeled trajectory demonstrations in the initial zero-shot prompt.",
+    "Do not reuse the old first-30 diagnostic aggregates as the comparator for these new manifests."
+  ],
+  "training_required": false,
+  "train_manifest_used": false,
+  "scope": "pilot; not official test; scenario-disjoint; geographic/log independence not verified"
+}

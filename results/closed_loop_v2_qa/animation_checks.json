@@ -1,0 +1,70 @@
+{
+  "cv": {
+    "gif_sha256": "db83ac047b5e159dcd54479ebaa5e64bb3b93451b292aa980766d1cb5e517c2e",
+    "frames": 11,
+    "size": [
+      600,
+      600
+    ],
+    "durations_ms": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "frame_sha256": [
+      "dd9427c9989932efb21f2daab24b1f83039289e2e4e1d6754423f3152489885d",
+      "162d849f12e71ec3e32e5cd0f4a0f71a7f234297440c8fc4f8e8001530fae33b",
+      "eff2b1caa576649d17b8ec319ac0551973713daddc8179c7f0274419121dea05",
+      "07a6c77f640df4b84e6eefa64db7e8f1687400d5092612769e9b57fa1d80aac7",
+      "494bb8db86fb3b92be27d15add19522596532e30c4df0b55e990c261e880b144",
+      "62c38c26cfa87d84ccff34c24e4fbd7e91b07d9eb87bba96fb27076787aadf31",
+      "a922717f637a95d26fbfe0f1da1452813f50ec2a2abb6d76a5eec4d911b64a68",
+      "b67df9e657a58372e926d31d72f05c8c77b641d33cd1f85711a94fda64ad0f88",
+      "a4f97c35c4a5d95c92c0ac22841c490a390708c243f462a48ce0e28ead43e7f6",
+      "12e1492594b2c19abeb19f8564f770c9ff67d4ffbb8ec98d6c68aa49cd688652",
+      "3fab958360f82001bf5ed16d6183e1fdec93e8f319480f9874e2d81d8674f741"
+    ]
+  },
+  "ctrv": {
+    "gif_sha256": "a2ac1759691e38da6def89aead695bb0a6095f67bea2686eee0a3a2491ab282e",
+    "frames": 11,
+    "size": [
+      600,
+      600
+    ],
+    "durations_ms": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "frame_sha256": [
+      "6a3add3f3c86ae8f94a95504b436e373a52124ef2af9750c1fac3a8f4dc5446c",
+      "966e0da806c26d38a78099ee757a9bad420a703959ddadf514299b762ae7d1c7",
+      "f07886bb7f3c627bdf2b32075e6b682247779304772cfd1cc4ef8b7a38c1f8ab",
+      "81f4a48b0dc4838d9ae044770f1b9e2fa2def52ef7c2e6d2038d7944ee749878",
+      "c51fe215c6e6d1dc00972fdfcf3f3831e6ceea4412cd199b469c3fe59b1b3978",
+      "b70a755e9849ab83d3bc58b3d204c5abacf80b4082bdace3862c27b2846d00a9",
+      "394e27bb736284c26702a474e05683f44a181d70b62276087457ff0405d3277a",
+      "0a58a0c065d5f440b64baf714e291f21a0e8a763d29fed23c896ee1d7ae15b30",
+      "3bf635c73d5192d0f50def1c9de373b4b2765819c86bf5a19cd2b584af1cc02a",
+      "bd5907ff42a5ac4c70698f3c53122e0e5dc0a980a12d1f46d5ae43b8d7e5aa36",
+      "0702aaf7562ade00c06534ce6c73876b940b1c0fc482e94be6b089e889552f9b"
+    ]
+  }
+}

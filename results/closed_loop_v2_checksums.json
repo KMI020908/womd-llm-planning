@@ -1,0 +1,46 @@
+{
+  "aggregate_metrics.csv": {
+    "bytes": 1250,
+    "sha256": "004d14f3eb4e9f6e137062ffe236f93681e4b1730a022a9103c31fa58e3898ec"
+  },
+  "closed_loop_paths.png": {
+    "bytes": 58218,
+    "sha256": "efd532d137f65e9ea1edabda35b96c44c4e29cb35da4fcbb55fdf5497f462b31"
+  },
+  "ctrv_final_bev.png": {
+    "bytes": 55753,
+    "sha256": "8703fe90bec0fd7f1c2c70ae0d4414128301564926db64585916ef23dab86970"
+  },
+  "ctrv_rollout.gif": {
+    "bytes": 444056,
+    "sha256": "a2ac1759691e38da6def89aead695bb0a6095f67bea2686eee0a3a2491ab282e"
+  },
+  "cv_final_bev.png": {
+    "bytes": 54790,
+    "sha256": "238e7dad432c178eaaf3c33f3dde41401cacbb2f9cd85979e50f2994fbdfdb85"
+  },
+  "cv_rollout.gif": {
+    "bytes": 452540,
+    "sha256": "db83ac047b5e159dcd54479ebaa5e64bb3b93451b292aa980766d1cb5e517c2e"
+  },
+  "episode_metrics.csv": {
+    "bytes": 29751,
+    "sha256": "dc528588c49e911df0ccd55d188f921860ae0cbf6fb5dfdb8ea725c1f7a6b59f"
+  },
+  "experiment_config.json": {
+    "bytes": 2805,
+    "sha256": "59b1fdd147c7730bb6a7c3b237e966afac9c18f3be8e30c326479888682f1e5d"
+  },
+  "failure_log.csv": {
+    "bytes": 524,
+    "sha256": "b9da6b83d6b8f7e3df81a7a46054674168167f7bd7c674ccc84064d5aad7f301"
+  },
+  "run_manifest.json": {
+    "bytes": 2743,
+    "sha256": "693048b0643424e721b33f939ec4f3f1c6850d3851a47924def3f5097c266fd1"
+  },
+  "step_metrics.csv": {
+    "bytes": 1565324,
+    "sha256": "6903fc878c493234a62519a2d74782982f1966c7652c954e01db77bbae2f90d8"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "protocol_id": "shared_evaluation_v2",
+  "observation_protocol": "womd_ego_v1",
+  "status": "seed 67 scenario IDs locally reselected and verified; common-method evaluation not executed",
+  "data_protocol": "configs/data_protocol_v4.json",
+  "selection_seed": 67,
+  "methods": [
+    "cv",
+    "ctrv",
+    "emma_inspired_zero_shot"
+  ],
+  "roles": {
+    "dev": {
+      "manifest": "results/data_protocol_v4/dev_manifest.jsonl",
+      "sample_count": 256,
+      "ordered_locator_sha256": "ca25d4c288b7a2750294851a5788bc76f45e8081ace2fb9e3a37e25ee91c07ad",
+      "file_sha256": "24c105c3ab2f1de4aa5177e60609e9f110332fdf19e8ac7c08126b97b53fe0d4"
+    },
+    "holdout": {
+      "manifest": "results/data_protocol_v4/holdout_manifest.jsonl",
+      "sample_count": 256,
+      "ordered_locator_sha256": "839f277ce35683b15169c04fde6e44ef6d8594051636ecc984ef6e09acc29cf2",
+      "file_sha256": "ca7195199c26d112ae8f4470f31c924a5f7f0e86bccec35cc96c1c86a6e115b6"
+    }
+  },
+  "history_steps": 11,
+  "future_steps": 50,
+  "dt_s": 0.1,
+  "comparison_rules": [
+    "All methods attempt exactly the same ordered scenario IDs within each evaluation role.",
+    "Use identical target masks, horizon, time grid, coordinate frame and metric definitions.",
+    "Closed-loop uses the same controller, dynamics, rollout duration and background policy.",
+    "Retain invalid predictions, parse errors, timeouts and failed rollouts in attempted-scenario denominators; report coverage and failure rates.",
+    "Geometric metrics can have different valid-output coverage; report it explicitly and paired comparisons on declared common valid subsets, never conceal failed attempts.",
+    "If a source or shared preprocessing makes a scenario unusable, record the reason and apply the same versioned decision to all methods before evaluation.",
+    "Freeze checkpoint/model version, prompt, preprocessing, parser and decoding before holdout evaluation.",
+    "Use dev for interface/prompt development; report that adaptation. No labeled trajectory demonstrations in the initial zero-shot prompt.",
+    "Do not reuse the old first-30 diagnostic aggregates as the comparator for these new manifests.",
+    "Observation and Target use the fixed nominal 10 Hz grids; raw WOMD timestamp_micros metadata is advisory for all methods and never filters a scenario."
+  ],
+  "training_required": false,
+  "train_manifest_used": false,
+  "scope": "pilot; not official test; scenario-disjoint; geographic/log independence not verified"
+}

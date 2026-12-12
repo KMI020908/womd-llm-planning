@@ -1,0 +1,71 @@
+{
+  "experiment_id": "axis_qwen14b_v1",
+  "status": "not executed",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 2048,
+    "max_time_s": 180.0,
+    "prefill_chunk_size": 512,
+    "enforce_output_schema": true,
+    "prompt_revision": "motion_v3"
+  },
+  "scene": {
+    "max_neighbors": 16,
+    "max_map_points": 96,
+    "max_lights": 8,
+    "radius_m": 100.0,
+    "map_cell_m": 2.0,
+    "decimal_places": 2
+  },
+  "cases": [
+    [
+      "stationary",
+      0.0,
+      0.0
+    ],
+    [
+      "forward_5",
+      5.0,
+      0.0
+    ],
+    [
+      "forward_15",
+      15.0,
+      0.0
+    ],
+    [
+      "left_5",
+      0.0,
+      5.0
+    ],
+    [
+      "right_5",
+      0.0,
+      -5.0
+    ],
+    [
+      "diagonal_3_4",
+      3.0,
+      4.0
+    ]
+  ],
+  "tolerance_m": 0.25,
+  "attempts_per_case": 1,
+  "training_performed": false,
+  "womd_accessed": false,
+  "holdout_accessed": false,
+  "task": "synthetic noiseless constant-velocity calibration; same V3 prompt plus fixed calibration instruction; empty map/neighbors/lights; no reference trajectory in prompt",
+  "limits": "six diagnostic cases; not a planning benchmark; a single-axis case cannot distinguish all sign/swap transforms; aggregate across moving cases; do not repair outputs",
+  "synthetic_tests": 12,
+  "output_format": "points: exactly 50 objects with t/x/y; fixed ordered timestamps 0.1..5.0, finite coordinates",
+  "decoder": "LM Format Enforcer 0.11.3 RegexParser with fixed keys/times and JSON numbers; Pydantic strict validation",
+  "input_representation": "womd_text_named_ego_v1: each ego-history row is a record with t/x/y/z/vx/vy/body_yaw/velocity_yaw/length/width/height; original rounding, all fields, columns, times, context retained",
+  "change_from_7b": "Only the pretrained model checkpoint changes from Qwen2.5-7B-Instruct to Qwen2.5-14B-Instruct (native pinned tokenizer included). Same exact input/system messages, named t/x/y output, regex/parser, six cases, NF4, greedy and all budgets. No CoT/training/repair.",
+  "resource_preflight": {
+    "minimum_free_disk_bytes": 34359738368,
+    "weights_download_bytes_estimate": 29540134000,
+    "memory_note": "Estimated NF4 footprint about10-12GB at these short prompts, not yet measured. Same GPU0-only placement; assert actual twoT4 allocation and record resource inventory before weights."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "notebook": "02_open_loop_baselines.ipynb",
+  "utc": "2026-11-11T22:47:05.650293+00:00",
+  "experiment_id": "cv_ctrv_open_loop_v0",
+  "protocol": "womd_ego_v1",
+  "sources": {
+    "training": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00000-of-01000",
+      "bytes": 1224401591,
+      "generation": "1760565341108458",
+      "crc32c": "6QqYWQ=="
+    },
+    "validation": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00000-of-00150",
+      "bytes": 770274492,
+      "generation": "1760565041233848",
+      "crc32c": "oXhqXQ=="
+    }
+  },
+  "code_sha256": {
+    "src/data/womd_dataset.py": "2c79c41b0ae2b14b9359ed36a623260517a0676b088139857292b5102773a2ec",
+    "src/models/kinematic.py": "4ad88fc423e402fd8593192e6fad47608199c34de81c1a10c80e01e1d2b8cd06",
+    "src/evaluation/open_loop.py": "375c16ae34f10bf53db2439c8f80efe0313bfdfdce07c62dd09a9b688b4a742b"
+  },
+  "read_per_split": {
+    "training": 30,
+    "validation": 30
+  },
+  "ordered_id_sha256": {
+    "training": "145393e3f699b1d962ce17b178fec43442a4f0b774ad45a0bce49c124cc532c4",
+    "validation": "7436115ab3b5c41cf948a0a64dd23444dc94150f1aecee3de909c04fce98c758"
+  },
+  "python": "3.13.18",
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.0",
+    "tensorflow": "2.21.0",
+    "google-cloud-storage": "3.17.1",
+    "google-crc32c": "1.9.0"
+  },
+  "synthetic_tests": {
+    "run": 20,
+    "passed": true
+  },
+  "paired_attempts_checked": true,
+  "observed_split_overlap": 0,
+  "evaluation_pipeline_wall_s": 8.337857134999922,
+  "ctrv_insufficient_history_fallbacks": 0,
+  "training_performed": false,
+  "closed_loop_performed": false,
+  "limitation": "same first 30 training and first 30 validation records as Dataset API v3; diagnostic, non-random; no final test or holdout"
+}

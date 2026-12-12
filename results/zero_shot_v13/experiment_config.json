@@ -1,0 +1,68 @@
+{
+  "experiment_id": "emma_inspired_zero_shot_v3",
+  "status": "not executed on WOMD/GPU",
+  "evaluation_protocol": "shared_evaluation_v1",
+  "evaluation_role": "dev",
+  "smoke_scenarios": 3,
+  "model": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1024,
+    "max_time_s": 180.0,
+    "prefill_chunk_size": 512,
+    "enforce_output_schema": true,
+    "prompt_revision": "motion_v3"
+  },
+  "scene": {
+    "max_neighbors": 16,
+    "max_map_points": 96,
+    "max_lights": 8,
+    "radius_m": 100.0,
+    "map_cell_m": 2.0,
+    "decimal_places": 2
+  },
+  "methods": [
+    "cv",
+    "ctrv",
+    "emma_inspired_zero_shot"
+  ],
+  "output": "50 ego-local XY points at 10 Hz, 0.1..5 s",
+  "quantization": "NF4 4-bit, double quantization, float16 compute; approximate frozen weights",
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 17,
+    "attempts_per_scenario_method": 1,
+    "repair": false,
+    "fallback": false
+  },
+  "warmup": "one unrelated text generation, not a trajectory demonstration; excluded from timing",
+  "latency_scope": "one planner call including serialization/tokenization/generation/decoding; excludes model loading, data IO, scoring; not directly comparable to old repeated CPU benchmark",
+  "selection": "first 3 records of the pre-fixed dev manifest, selected before model output; all methods same IDs; not a benchmark",
+  "data_failure_policy": "abort complete run before publishing aggregate metrics; never silently remove a scenario",
+  "generation_time_limit": "max_time is a soft Hugging Face limit, not a hard process deadline; report overruns",
+  "holdout_access": false,
+  "training_performed": false,
+  "runtime_packages_proposed_not_verified": {
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "bitsandbytes": "0.48.2",
+    "huggingface-hub": "0.36.0",
+    "lm-format-enforcer": "0.11.3",
+    "pydantic": "2.12.3"
+  },
+  "torch": "use GPU Kaggle runtime torch; assert CUDA before model download and record exact version",
+  "limitations": [
+    "no camera data or verified navigation intent",
+    "Qwen weights are not EMMA weights",
+    "no driving fine-tuning",
+    "bounded subsampling/rounding of numeric scene; report dropped counts",
+    "no assumption that pretrained model excludes public WOMD from its pretraining data",
+    "single GPU; memory and speed not yet measured",
+    "initial direct trajectory generation without R1-R4 or OpenEMMA speed/curvature stages"
+  ],
+  "runtime_amendment": "After v8 CUDA allocator/NVML failure on long-prompt prefill: Transformers built-in chunked prefill=512 with full KV cache and logits_to_keep=1; same model/prompt/scenarios. No successful LM forecasts before amendment.",
+  "expected_synthetic_tests": 14,
+  "change_from_v2": "Prompt-only revision: clarify current-frame origin versus stationarity, velocity units, future time grid and repeated current motion summary. Scene serialization, schema, model/revision, quantization, IDs, generation budgets unchanged. Add pre-weight input audit and numeric tokenizer replay. No training, examples or retries."
+}

@@ -1,0 +1,108 @@
+"""Lazy GPU-only Hugging Face inference with frozen weights and bounded generation."""
+from dataclasses import dataclass
+import hashlib
+import time
+
+from src.data.womd_dataset import Observation, Prediction, ProtocolConfig
+from src.models.zero_shot import SceneTextConfig, invalid_prediction, parse_trajectory, planning_messages
+
+
+@dataclass(frozen=True)
+class GenerationConfig:
+    """Pinned model and generation budget; defaults are project choices, not EMMA."""
+
+    model_id: str = "Qwen/Qwen2.5-7B-Instruct"
+    revision: str = "a09a35458c702b33eeacc393d103063234e8bc28"
+    max_input_tokens: int = 8192
+    max_new_tokens: int = 1024
+    max_time_s: float = 180.0
+    prefill_chunk_size: int = 512
+
+    def __post_init__(self) -> None:
+        if len(self.revision) != 40 or any(c not in "0123456789abcdef" for c in self.revision):
+            raise ValueError("An exact model revision is required")
+        if any(type(v) is not int or v <= 0 for v in
+               (self.max_input_tokens, self.max_new_tokens, self.prefill_chunk_size)):
+            raise ValueError("Token budgets must be positive integers")
+        if not 0 < self.max_time_s < float('inf'):
+            raise ValueError("Invalid generation time budget")
+
+
+class FrozenTextPlanner:
+    """Load once; generate once per attempt, returning failures without retries."""
+
+    def __init__(self, generation: GenerationConfig = GenerationConfig(),
+                 scene: SceneTextConfig = SceneTextConfig()) -> None:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+        if not torch.cuda.is_available():
+            raise RuntimeError("A CUDA GPU is required; do not silently run this model on CPU")
+        self.torch, self.generation, self.scene = torch, generation, scene
+        self.tokenizer = AutoTokenizer.from_pretrained(generation.model_id, revision=generation.revision,
+                                                       trust_remote_code=False)
+        quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                          bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            generation.model_id, revision=generation.revision, trust_remote_code=False,
+            quantization_config=quantization, device_map={"": 0}, torch_dtype=torch.float16,
+            attn_implementation="sdpa")
+        self.model.eval()
+        self.model.requires_grad_(False)
+        if self.model.config._commit_hash != generation.revision:
+            raise RuntimeError("Loaded model revision differs from configured revision")
+        context_size = self.model.config.max_position_embeddings
+        if generation.max_input_tokens + generation.max_new_tokens > context_size:
+            raise ValueError("Configured generation exceeds model context")
+        self.last_metadata = {}
+
+    def warmup(self) -> None:
+        """Prime kernels using unrelated text, without any trajectory example."""
+        text = self.tokenizer.apply_chat_template([{"role": "user", "content": "Say ready."}],
+                                                  tokenize=False, add_generation_prompt=True)
+        inputs = self.tokenizer(text, return_tensors="pt").to("cuda:0")
+        with self.torch.inference_mode():
+            self.model.generate(**inputs, max_new_tokens=8, do_sample=False,
+                                pad_token_id=self.tokenizer.eos_token_id)
+        self.torch.cuda.synchronize()
+
+    def __call__(self, observation: Observation, config: ProtocolConfig = ProtocolConfig()) -> Prediction:
+        if config.future_steps != 50:
+            raise ValueError("This prompt fixes the common fifty-step horizon")
+        torch, generation = self.torch, self.generation
+        torch.cuda.synchronize()
+        start = time.perf_counter()
+        self.last_metadata = {}
+        messages, diagnostics = planning_messages(observation, self.scene)
+        rendered = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        inputs = self.tokenizer(rendered, return_tensors="pt", truncation=False)
+        input_tokens = inputs.input_ids.shape[1]
+        self.last_metadata = {**diagnostics, "prompt_tokens": input_tokens,
+                              "prompt_sha256": hashlib.sha256(rendered.encode()).hexdigest(),
+                              "prefill_chunk_size": generation.prefill_chunk_size,
+                              "generated_tokens": 0, "raw_response": "", "failure_reason": None}
+        if input_tokens > generation.max_input_tokens:
+            self.last_metadata.update(failure_reason="prompt_overflow", planner_elapsed_s=time.perf_counter() - start)
+            return invalid_prediction(config)
+        inputs = inputs.to("cuda:0")
+        generation_start = time.perf_counter()
+        with torch.inference_mode():
+            output = self.model.generate(
+                **inputs, do_sample=False, num_beams=1, max_new_tokens=generation.max_new_tokens,
+                max_time=generation.max_time_s, use_cache=True,
+                prefill_chunk_size=generation.prefill_chunk_size, logits_to_keep=1,
+                pad_token_id=self.tokenizer.eos_token_id, eos_token_id=self.tokenizer.eos_token_id)
+        tokens = output[0, input_tokens:]
+        text = self.tokenizer.decode(tokens, skip_special_tokens=True)
+        torch.cuda.synchronize()
+        elapsed = time.perf_counter() - start
+        generation_elapsed = time.perf_counter() - generation_start
+        prediction, reason = parse_trajectory(text, config)
+        hit_limit = len(tokens) >= generation.max_new_tokens and int(tokens[-1]) != self.tokenizer.eos_token_id
+        if hit_limit:
+            prediction, reason = invalid_prediction(config), "output_token_limit"
+        elif prediction.status != "ok" and generation_elapsed >= generation.max_time_s:
+            reason = "generation_time_budget"
+        self.last_metadata.update(raw_response=text, generated_tokens=len(tokens), failure_reason=reason,
+                                  planner_elapsed_s=elapsed, generation_elapsed_s=generation_elapsed, time_budget_exceeded=generation_elapsed >= generation.max_time_s)
+        return prediction

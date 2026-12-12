@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-11-15",
+  "notebook": "mki080902/womd-04-emma-inspired-zero-shot",
+  "version": 12,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_gpu": true,
+  "enable_internet": true,
+  "enable_tpu": false,
+  "is_private": true,
+  "gpu_quota": {
+    "time_used": "1658.750295700s",
+    "time_reserved": "0s",
+    "total_time_allowed": "108000s",
+    "minimum_time_allowed": "108000s",
+    "has_ever_run": true
+  },
+  "quota_refresh_time": "2026-11-21T00:00:00Z",
+  "remaining_seconds": 106341.2497043,
+  "comparison": "machine_shape matches verified version 9 NvidiaTeslaT4; prior version 11 confirmed Tesla T4 at execution",
+  "gpu_count_verification": "Stopped version 12 has no runtime device inventory; notebook-info API reports accelerator type but not device count",
+  "launch_performed": false
+}

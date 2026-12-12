@@ -1,0 +1,18 @@
+{
+  "observation_target.png": {
+    "bytes": 78763,
+    "sha256": "875331a6aba5971ae138d795e1e6e9874921cb95b73d6233afb740274186f7fb"
+  },
+  "protocol.json": {
+    "bytes": 1940,
+    "sha256": "2a07924c116805db5ece56a897d42f582f7106cd2f030f82be8adda404b388de"
+  },
+  "run_manifest.json": {
+    "bytes": 1813,
+    "sha256": "bfdc00211fc2286c992ce46ba7342abe80bc0e74f35f68bba957c4a0f33706ca"
+  },
+  "sample_index.csv": {
+    "bytes": 6013,
+    "sha256": "713d2bc4ea4701ff2de6667a402e575b9df02cd80724fb074998e316887fda09"
+  }
+}

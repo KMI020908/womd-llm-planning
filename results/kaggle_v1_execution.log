@@ -1,0 +1,82 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Note: you may need to restart the kernel to use updated packages.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794431632.694022      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794431632.694022      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794431632.694022      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794431648.428744      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794431648.428744      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794431648.428744      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [3]":
+---------------------------------------------------------------------------
+BackendError                              Traceback (most recent call last)
+/usr/local/lib/python3.13/dist-packages/kaggle_secrets.py in get_gcloud_credential(self)
+     77         try:
+---> 78             return self.get_secret("__gcloud_sdk_auth__")
+     79         except BackendError as backend_error:
+
+/usr/local/lib/python3.13/dist-packages/kaggle_secrets.py in get_secret(self, label)
+     63         }
+---> 64         response_json = self.web_client.make_post_request(request_body, self.GET_USER_SECRET_BY_LABEL_ENDPOINT)
+     65         if 'secret' not in response_json:
+
+/usr/local/lib/python3.13/dist-packages/kaggle_web_client.py in make_post_request(self, data, endpoint, timeout)
+     48                 if not response_json.get('wasSuccessful') or 'result' not in response_json:
+---> 49                     raise BackendError(
+     50                         f'Unexpected response from the service. Response: {response_json}.')
+
+BackendError: Unexpected response from the service. Response: {'errors': ['No user secrets exist for kernel id 144475259 and label __gcloud_sdk_auth__.'], 'error': {'code': 5}, 'wasSuccessful': False}.
+
+During handling of the above exception, another exception occurred:
+
+NotFoundError                             Traceback (most recent call last)
+/tmp/ipykernel_16/3826728557.py in <cell line: 0>()
+      3 
+      4 user_secrets = UserSecretsClient()
+----> 5 credential = user_secrets.get_gcloud_credential()
+      6 # Для обращения к известному bucket проект не используется как billing project.
+      7 # Явное значение избегает автоопределения через metadata server.
+
+/usr/local/lib/python3.13/dist-packages/kaggle_secrets.py in get_gcloud_credential(self)
+     80             message = str(backend_error.args)
+     81             if message.find('No user secrets exist') != -1:
+---> 82               raise NotFoundError('Google Cloud SDK credential not found.')
+     83             else:
+     84               raise
+
+NotFoundError: Google Cloud SDK credential not found.
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 58795 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 439883 bytes to __results__.html
+

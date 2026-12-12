@@ -1,0 +1,34 @@
+{
+  "aggregate_metrics.csv": {
+    "bytes": 849,
+    "sha256": "ce961a98e8fc31e203e10fe0d00874312b7349b48d70ce7f5cb49a8368333595"
+  },
+  "experiment_config.json": {
+    "bytes": 2457,
+    "sha256": "2a9a9df5673ff16ae3f24730a9ab002b941e38c886f427abedcf623df32b98b6"
+  },
+  "metric_summary.png": {
+    "bytes": 38462,
+    "sha256": "c39942896f44c6eaaabe481e23cee68a03f9ab69ee050faafb996daccdaabf47"
+  },
+  "open_loop_examples.png": {
+    "bytes": 69132,
+    "sha256": "56ad0d7c931ce455340a9c1d7e0872f96c8d1a733ae4fd29432b967e64b0b03d"
+  },
+  "paired_ade.csv": {
+    "bytes": 5810,
+    "sha256": "abe576e0327a7ea722031ec299685600fbb0ec9dc16d56e5fce1e154414352c0"
+  },
+  "results_summary.md": {
+    "bytes": 1040,
+    "sha256": "fc53d1196863beb3f093afe1b5fac03ff77da7e9af8ee6edc32973ae2c58ccca"
+  },
+  "run_manifest.json": {
+    "bytes": 1957,
+    "sha256": "8045c36cbeae659a8391b621e1f729881b4f35e2a09ba7a4d67ed7536a3be49c"
+  },
+  "scenario_metrics.csv": {
+    "bytes": 34164,
+    "sha256": "743a69a6572c249f1c4b74897344e460d881bd6b3e8166019bd6ed45629d19f8"
+  }
+}

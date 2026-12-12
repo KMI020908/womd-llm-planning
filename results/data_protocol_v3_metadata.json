@@ -1,0 +1,17 @@
+{
+  "id": 144985828,
+  "ref": "mki080902/womd-04-data-protocol-holdout-audit",
+  "title": "WOMD 04 Data protocol holdout audit",
+  "author": "Mikhail",
+  "slug": "womd-04-data-protocol-holdout-audit",
+  "last_run_time": "2026-11-11T12:02:45.300867100Z",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "enable_tpu": false,
+  "current_version_number": 3,
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "machine_shape": "None"
+}

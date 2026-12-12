@@ -1,0 +1,41 @@
+{
+  "notebook": "00_womd_access_eda.ipynb",
+  "utc": "2026-11-11T21:28:08.834475+00:00",
+  "dataset": "WOMD v1.3.1",
+  "split": "training",
+  "source": {
+    "bucket": "waymo_open_dataset_motion_v_1_3_1",
+    "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00000-of-01000",
+    "bytes": 1224401591,
+    "generation": "1760565341108458",
+    "crc32c": "6QqYWQ=="
+  },
+  "selection": "first N records of one shard; non-random diagnostic sample",
+  "requested_scenarios": 30,
+  "read_scenarios": 30,
+  "seed": 42,
+  "python": "3.13.18",
+  "versions_after_run": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.0",
+    "tensorflow": "2.21.0",
+    "jax": "0.11.1",
+    "waymo-waymax": "0.1.0",
+    "google-cloud-storage": "3.17.1",
+    "google-crc32c": "1.9.0"
+  },
+  "waymax": {
+    "enabled": true,
+    "status": "loader and raw/Waymax alignment checks passed",
+    "commit": "a64dfec9be8576b60d9cecc94f406d9812d4a7d0"
+  },
+  "checks": [
+    "file size and CRC32C",
+    "one valid current SDC in first scene",
+    "nominal time grid with timestamp jitter diagnostic",
+    "coordinate roundtrip",
+    "observation unchanged by future mutation"
+  ],
+  "training_performed": false
+}

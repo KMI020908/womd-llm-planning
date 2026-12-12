@@ -1,0 +1,266 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+  Installing build dependencies ... [?25l[?25hdone
+  Getting requirements to build wheel ... [?25l[?25hdone
+  Preparing metadata (pyproject.toml) ... [?25l[?25hdone
+  Building wheel for waymo-waymax (pyproject.toml) ... [?25l[?25hdone
+Note: you may need to restart the kernel to use updated packages.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794475089.065490      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794475089.065490      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794475089.065490      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794475104.006953      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794475104.006953      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794475104.006953      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+CPU Waymax closed-loop; Python 3.13.18 ; TensorFlow 2.21.0
+Waymax commit: a64dfec9be8576b60d9cecc94f406d9812d4a7d0 ; devices: [CpuDevice(id=0)]
+test_axes_and_known_rotations (__main__.ObservationTests.test_axes_and_known_rotations) ... 
+test_axes_and_known_rotations (__main__.ObservationTests.test_axes_and_known_rotations) ... ok
+
+ok
+test_current_frame_and_time_grid_ignore_future (__main__.ObservationTests.test_current_frame_and_time_grid_ignore_future) ... 
+test_current_frame_and_time_grid_ignore_future (__main__.ObservationTests.test_current_frame_and_time_grid_ignore_future) ... ok
+
+ok
+test_future_and_unverified_metadata_are_unnecessary (__main__.ObservationTests.test_future_and_unverified_metadata_are_unnecessary) ... 
+test_future_and_unverified_metadata_are_unnecessary (__main__.ObservationTests.test_future_and_unverified_metadata_are_unnecessary) ... ok
+
+ok
+test_invalid_values_are_sanitized_without_future_selection (__main__.ObservationTests.test_invalid_values_are_sanitized_without_future_selection) ... 
+test_invalid_values_are_sanitized_without_future_selection (__main__.ObservationTests.test_invalid_values_are_sanitized_without_future_selection) ... ok
+
+ok
+test_samples_do_not_alias_raw_values (__main__.ObservationTests.test_samples_do_not_alias_raw_values) ... 
+test_samples_do_not_alias_raw_values (__main__.ObservationTests.test_samples_do_not_alias_raw_values) ... ok
+
+ok
+test_sdc_masks_and_shapes_fail_fast (__main__.ObservationTests.test_sdc_masks_and_shapes_fail_fast) ... 
+test_sdc_masks_and_shapes_fail_fast (__main__.ObservationTests.test_sdc_masks_and_shapes_fail_fast) ... ok
+
+ok
+test_bad_target_timestamps_are_rejected (__main__.TargetAndLoaderTests.test_bad_target_timestamps_are_rejected) ... 
+test_bad_target_timestamps_are_rejected (__main__.TargetAndLoaderTests.test_bad_target_timestamps_are_rejected) ... ok
+
+ok
+test_contract_rejects_bad_predictions_and_horizons (__main__.TargetAndLoaderTests.test_contract_rejects_bad_predictions_and_horizons) ... 
+test_contract_rejects_bad_predictions_and_horizons (__main__.TargetAndLoaderTests.test_contract_rejects_bad_predictions_and_horizons) ... ok
+
+ok
+test_reproducible_lazy_loader_and_split_checks (__main__.TargetAndLoaderTests.test_reproducible_lazy_loader_and_split_checks) ... 
+test_reproducible_lazy_loader_and_split_checks (__main__.TargetAndLoaderTests.test_reproducible_lazy_loader_and_split_checks) ... ok
+
+ok
+test_target_horizon_masks_and_no_current_point (__main__.TargetAndLoaderTests.test_target_horizon_masks_and_no_current_point) ... 
+test_target_horizon_masks_and_no_current_point (__main__.TargetAndLoaderTests.test_target_horizon_masks_and_no_current_point) ... ok
+
+ok
+test_ctrv_circle_positive_and_negative_turn (__main__.KinematicTests.test_ctrv_circle_positive_and_negative_turn) ... 
+test_ctrv_circle_positive_and_negative_turn (__main__.KinematicTests.test_ctrv_circle_positive_and_negative_turn) ... ok
+
+ok
+test_cv_linear_and_reverse_with_lateral_velocity (__main__.KinematicTests.test_cv_linear_and_reverse_with_lateral_velocity) ... 
+test_cv_linear_and_reverse_with_lateral_velocity (__main__.KinematicTests.test_cv_linear_and_reverse_with_lateral_velocity) ... ok
+
+ok
+test_future_cannot_change_either_prediction (__main__.KinematicTests.test_future_cannot_change_either_prediction) ... 
+test_future_cannot_change_either_prediction (__main__.KinematicTests.test_future_cannot_change_either_prediction) ... ok
+
+ok
+test_wrap_and_missing_history (__main__.KinematicTests.test_wrap_and_missing_history) ... 
+test_wrap_and_missing_history (__main__.KinematicTests.test_wrap_and_missing_history) ... ok
+
+ok
+test_zero_tiny_turn_and_stationary (__main__.KinematicTests.test_zero_tiny_turn_and_stationary) ... 
+test_zero_tiny_turn_and_stationary (__main__.KinematicTests.test_zero_tiny_turn_and_stationary) ... ok
+
+ok
+test_evaluator_retains_contract_failure_and_surfaces_programming_errors (__main__.MetricTests.test_evaluator_retains_contract_failure_and_surfaces_programming_errors) ... 
+test_evaluator_retains_contract_failure_and_surfaces_programming_errors (__main__.MetricTests.test_evaluator_retains_contract_failure_and_surfaces_programming_errors) ... ok
+
+ok
+test_invalid_and_empty_target_are_not_zero_error (__main__.MetricTests.test_invalid_and_empty_target_are_not_zero_error) ... 
+test_invalid_and_empty_target_are_not_zero_error (__main__.MetricTests.test_invalid_and_empty_target_are_not_zero_error) ... ok
+
+ok
+test_pairing_requires_identical_attempts (__main__.MetricTests.test_pairing_requires_identical_attempts) ... 
+test_pairing_requires_identical_attempts (__main__.MetricTests.test_pairing_requires_identical_attempts) ... ok
+
+ok
+test_scenario_weighting_and_failure_denominators (__main__.MetricTests.test_scenario_weighting_and_failure_denominators) ... 
+test_scenario_weighting_and_failure_denominators (__main__.MetricTests.test_scenario_weighting_and_failure_denominators) ... ok
+
+ok
+test_three_four_five_error_and_masked_fixed_endpoint (__main__.MetricTests.test_three_four_five_error_and_masked_fixed_endpoint) ... 
+test_three_four_five_error_and_masked_fixed_endpoint (__main__.MetricTests.test_three_four_five_error_and_masked_fixed_endpoint) ... ok
+
+ok
+test_circle_curvature_and_sign (__main__.ControllerTests.test_circle_curvature_and_sign) ... 
+test_circle_curvature_and_sign (__main__.ControllerTests.test_circle_curvature_and_sign) ... ok
+
+ok
+test_limits_stop_and_braking_cannot_reverse (__main__.ControllerTests.test_limits_stop_and_braking_cannot_reverse) ... 
+test_limits_stop_and_braking_cannot_reverse (__main__.ControllerTests.test_limits_stop_and_braking_cannot_reverse) ... ok
+
+ok
+test_replan_schedule_and_config (__main__.ControllerTests.test_replan_schedule_and_config) ... 
+test_replan_schedule_and_config (__main__.ControllerTests.test_replan_schedule_and_config) ... ok
+
+ok
+test_reverse_and_invalid_predictions_are_explicit_failures (__main__.ControllerTests.test_reverse_and_invalid_predictions_are_explicit_failures) ... 
+test_reverse_and_invalid_predictions_are_explicit_failures (__main__.ControllerTests.test_reverse_and_invalid_predictions_are_explicit_failures) ... ok
+
+ok
+test_straight_and_global_frame_tracking (__main__.ControllerTests.test_straight_and_global_frame_tracking) ... 
+test_straight_and_global_frame_tracking (__main__.ControllerTests.test_straight_and_global_frame_tracking) ... ok
+
+ok
+test_future_tail_changes_cannot_affect_current_input (__main__.CausalObservationTests.test_future_tail_changes_cannot_affect_current_input) ... 
+test_future_tail_changes_cannot_affect_current_input (__main__.CausalObservationTests.test_future_tail_changes_cannot_affect_current_input) ... ok
+
+ok
+test_invalid_and_unseen_slots_stay_masked (__main__.CausalObservationTests.test_invalid_and_unseen_slots_stay_masked) ... 
+test_invalid_and_unseen_slots_stay_masked (__main__.CausalObservationTests.test_invalid_and_unseen_slots_stay_masked) ... ok
+
+ok
+test_reset_axes_without_log_trajectory_or_route (__main__.CausalObservationTests.test_reset_axes_without_log_trajectory_or_route) ... 
+test_reset_axes_without_log_trajectory_or_route (__main__.CausalObservationTests.test_reset_axes_without_log_trajectory_or_route) ... ok
+
+ok
+test_simulated_history_not_original_ego_log_is_used (__main__.CausalObservationTests.test_simulated_history_not_original_ego_log_is_used) ... 
+test_simulated_history_not_original_ego_log_is_used (__main__.CausalObservationTests.test_simulated_history_not_original_ego_log_is_used) ... ok
+
+ok
+test_failures_and_events_have_explicit_denominators (__main__.ClosedLoopMetricTests.test_failures_and_events_have_explicit_denominators) ... 
+test_failures_and_events_have_explicit_denominators (__main__.ClosedLoopMetricTests.test_failures_and_events_have_explicit_denominators) ... ok
+
+ok
+test_missing_coverage_and_partial_rollouts_are_not_full_successes (__main__.ClosedLoopMetricTests.test_missing_coverage_and_partial_rollouts_are_not_full_successes) ... 
+test_missing_coverage_and_partial_rollouts_are_not_full_successes (__main__.ClosedLoopMetricTests.test_missing_coverage_and_partial_rollouts_are_not_full_successes) ... ok
+
+ok
+
+
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.109s
+
+OK
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.109s
+
+OK
+training : pinned generation; probe 1024 bytes OK
+validation : pinned generation; probe 1024 bytes OK
+training : local size and CRC32C OK
+validation : local size and CRC32C OK
+E0000 00:00:1794475142.645421      16 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+E0000 00:00:1794475142.645421      16 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+
+E0000 00:00:1794475142.645421      16 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+/usr/local/lib/python3.13/dist-packages/jax/_src/ops/scatter.py:105: FutureWarning: scatter inputs have incompatible types: cannot safely cast value from dtype=int32 to dtype=bool with jax_numpy_dtype_promotion=standard. In future JAX releases this will result in an error.
+  warnings.warn(
+
+/usr/local/lib/python3.13/dist-packages/jax/_src/ops/scatter.py:105: FutureWarning: scatter inputs have incompatible types: cannot safely cast value from dtype=int32 to dtype=bool with jax_numpy_dtype_promotion=standard. In future JAX releases this will result in an error.
+  warnings.warn(
+Waymax preflight: raw/reset alignment, causal dimensions, future-ego invariance, bicycle step, background replay OK
+Preflight + JIT warmup, s: 9.13
+training 1 / 30 paired episodes processed
+training 2 / 30 paired episodes processed
+training 3 / 30 paired episodes processed
+training 4 / 30 paired episodes processed
+training 5 / 30 paired episodes processed
+training 6 / 30 paired episodes processed
+training 7 / 30 paired episodes processed
+training 8 / 30 paired episodes processed
+training 9 / 30 paired episodes processed
+training 10 / 30 paired episodes processed
+training 11 / 30 paired episodes processed
+training 12 / 30 paired episodes processed
+training 13 / 30 paired episodes processed
+training 14 / 30 paired episodes processed
+training 15 / 30 paired episodes processed
+training 16 / 30 paired episodes processed
+training 17 / 30 paired episodes processed
+training 18 / 30 paired episodes processed
+training 19 / 30 paired episodes processed
+training 20 / 30 paired episodes processed
+training 21 / 30 paired episodes processed
+training 22 / 30 paired episodes processed
+training 23 / 30 paired episodes processed
+training 24 / 30 paired episodes processed
+training 25 / 30 paired episodes processed
+training 26 / 30 paired episodes processed
+training 27 / 30 paired episodes processed
+training 28 / 30 paired episodes processed
+training 29 / 30 paired episodes processed
+training 30 / 30 paired episodes processed
+validation 1 / 30 paired episodes processed
+validation 2 / 30 paired episodes processed
+validation 3 / 30 paired episodes processed
+validation 4 / 30 paired episodes processed
+validation 5 / 30 paired episodes processed
+validation 6 / 30 paired episodes processed
+validation 7 / 30 paired episodes processed
+validation 8 / 30 paired episodes processed
+validation 9 / 30 paired episodes processed
+validation 10 / 30 paired episodes processed
+validation 11 / 30 paired episodes processed
+validation 12 / 30 paired episodes processed
+validation 13 / 30 paired episodes processed
+validation 14 / 30 paired episodes processed
+validation 15 / 30 paired episodes processed
+validation 16 / 30 paired episodes processed
+validation 17 / 30 paired episodes processed
+validation 18 / 30 paired episodes processed
+validation 19 / 30 paired episodes processed
+validation 20 / 30 paired episodes processed
+validation 21 / 30 paired episodes processed
+validation 22 / 30 paired episodes processed
+validation 23 / 30 paired episodes processed
+validation 24 / 30 paired episodes processed
+validation 25 / 30 paired episodes processed
+validation 26 / 30 paired episodes processed
+validation 27 / 30 paired episodes processed
+validation 28 / 30 paired episodes processed
+validation 29 / 30 paired episodes processed
+validation 30 / 30 paired episodes processed
+Rollout pipeline wall time, s: 239.89
+CV : simulated rollout, first validation scenario
+CTRV : simulated rollout, first validation scenario
+Closed-loop run complete. Training performed: False
+aggregate_metrics.csv 1250 bytes
+closed_loop_paths.png 58218 bytes
+ctrv_final_bev.png 55753 bytes
+ctrv_rollout.gif 444056 bytes
+cv_final_bev.png 54790 bytes
+cv_rollout.gif 452540 bytes
+episode_metrics.csv 29751 bytes
+experiment_config.json 2805 bytes
+failure_log.csv 524 bytes
+run_manifest.json 2743 bytes
+step_metrics.csv 1565324 bytes
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 1388316 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 777549 bytes to __results__.html
+

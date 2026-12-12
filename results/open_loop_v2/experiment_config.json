@@ -1,0 +1,58 @@
+{
+  "experiment_id": "cv_ctrv_open_loop_v0",
+  "protocol": "womd_ego_v1",
+  "future_steps": 50,
+  "history_seconds": 1.0,
+  "nominal_dt_s": 0.1,
+  "n_per_split": 30,
+  "sources": {
+    "training": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00000-of-01000",
+      "bytes": 1224401591,
+      "generation": "1760565341108458",
+      "crc32c": "6QqYWQ=="
+    },
+    "validation": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00000-of-00150",
+      "bytes": 770274492,
+      "generation": "1760565041233848",
+      "crc32c": "oXhqXQ=="
+    }
+  },
+  "expected_ordered_id_sha256": {
+    "training": "145393e3f699b1d962ce17b178fec43442a4f0b774ad45a0bce49c124cc532c4",
+    "validation": "7436115ab3b5c41cf948a0a64dd23444dc94150f1aecee3de909c04fce98c758"
+  },
+  "selection": "same first 30 training and first 30 validation records as Dataset API v3; diagnostic, non-random; no final test or holdout",
+  "cv": "current measured velocity vector, constant direction and speed",
+  "ctrv": {
+    "turn_rate": "OLS slope of unwrapped valid ego bbox_yaw over nominal -1..0 s",
+    "velocity": "rotate current velocity at estimated body-yaw rate; preserve initial velocity/body-yaw offset",
+    "insufficient_history": "fewer than two valid points -> rate zero, report CV fallback",
+    "rate_clipping": false,
+    "hyperparameters_tuned": false
+  },
+  "metrics": {
+    "ade": "mean valid point distance within each scenario, then equal-weight mean over scenarios",
+    "fixed_times_s": [
+      1,
+      3,
+      5
+    ],
+    "fde": "distance exactly at 5 s; missing endpoint gives null, never last-valid substitution",
+    "invalid_output": "retain attempted scenario in invalid-rate denominator; null geometric metrics, publish denominators"
+  },
+  "latency": {
+    "warmup_calls_per_sample_model": 1,
+    "timed_calls_per_sample_model": 5,
+    "scenario_statistic": "median of 5 calls",
+    "summary_p95": "nearest-rank p95 across scenario medians",
+    "scope": "planner call only; excludes IO, preprocessing, metrics and diagnostics",
+    "order": "alternate model order by scenario record index"
+  },
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "training_performed": false,
+  "closed_loop_performed": false
+}

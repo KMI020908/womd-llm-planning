@@ -1,0 +1,4 @@
+method_a,method_b,attempted_pairs,valid_pairs,mean_ade_a_minus_b_m
+cv,ctrv,30,30,0.2860840523426309
+cv,emma_inspired_zero_shot,30,0,
+ctrv,emma_inspired_zero_shot,30,0,

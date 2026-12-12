@@ -1,0 +1,68 @@
+{
+  "notebook": "03_waymax_closed_loop.ipynb",
+  "utc": "2026-11-12T09:23:11.876109+00:00",
+  "experiment_id": "cv_ctrv_waymax_closed_loop_v1",
+  "waymax_commit": "a64dfec9be8576b60d9cecc94f406d9812d4a7d0",
+  "code_sha256": {
+    "src/data/womd_dataset.py": "2c79c41b0ae2b14b9359ed36a623260517a0676b088139857292b5102773a2ec",
+    "src/models/kinematic.py": "4ad88fc423e402fd8593192e6fad47608199c34de81c1a10c80e01e1d2b8cd06",
+    "src/data/waymax_observation.py": "7b56170490e661b496955b4e46c99f39b4a647f1a5401411879aaa81be0179ae",
+    "src/evaluation/controller.py": "e9948be3d09fa6889d0c4c7d875fefcd83607713b5ad8b0f1a49107b1d09876b",
+    "src/evaluation/closed_loop_metrics.py": "6dd5ec63900a6b34532ad1ae7904ad2fdc787bf676f54b31f3617f20e005b7e6",
+    "src/evaluation/waymax_rollout.py": "4b0f455f425670c0f174834cc55f3ca88d91000e66b1a58f4e04ae2b201ddf98"
+  },
+  "sources": {
+    "training": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00000-of-01000",
+      "bytes": 1224401591,
+      "generation": "1760565341108458",
+      "crc32c": "6QqYWQ=="
+    },
+    "validation": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00000-of-00150",
+      "bytes": 770274492,
+      "generation": "1760565041233848",
+      "crc32c": "oXhqXQ=="
+    }
+  },
+  "ordered_id_sha256": {
+    "training": "145393e3f699b1d962ce17b178fec43442a4f0b774ad45a0bce49c124cc532c4",
+    "validation": "7436115ab3b5c41cf948a0a64dd23444dc94150f1aecee3de909c04fce98c758"
+  },
+  "python": "3.13.18",
+  "jax_devices": [
+    "cpu:0"
+  ],
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.0",
+    "tensorflow": "2.21.0",
+    "jax": "0.11.1",
+    "jaxlib": "0.11.1",
+    "waymo-waymax": "0.1.0",
+    "google-cloud-storage": "3.17.1",
+    "google-crc32c": "1.9.0"
+  },
+  "synthetic_tests": {
+    "run": 31,
+    "passed": true
+  },
+  "real_preflight": {
+    "reset_matches_raw_past_current": true,
+    "future_dimension_invariant": true,
+    "future_ego_log_action_invariant": true,
+    "bicycle_step_checked": true,
+    "background_replay_checked": true
+  },
+  "attempted_episodes": 120,
+  "completed_episodes": 120,
+  "preflight_and_jit_warmup_s": 9.12553630399998,
+  "rollout_pipeline_wall_s": 239.89089251400003,
+  "training_performed": false,
+  "background_reactive": false,
+  "selection": "same first 30 training and first 30 validation records as Dataset API v3; diagnostic, non-random; no final test or holdout",
+  "latency_scope": "per-episode median planner calls at replans; excludes observation, controller, JAX step, metrics, render; wall time includes these"
+}

@@ -1,0 +1,8 @@
+{
+  "attempts": 6,
+  "valid": 1,
+  "within_tolerance": 1,
+  "moving_valid": 0,
+  "moving_transform_mean_ade_m": {},
+  "axis_confusion_cases": []
+}

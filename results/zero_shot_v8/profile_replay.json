@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "output_token_counts": {
+    "constant": 43,
+    "varying": 49
+  },
+  "pattern_sha256": "784ae9575ffe9b6435116a8145164c1c7943d9d56c2105ce632c0f14015f4652"
+}

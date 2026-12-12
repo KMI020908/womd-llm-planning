@@ -1,0 +1,77 @@
+{
+  "experiment_id": "cv_ctrv_waymax_closed_loop_v1",
+  "waymax_commit": "a64dfec9be8576b60d9cecc94f406d9812d4a7d0",
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "sources": {
+    "training": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/training/training_tfexample.tfrecord-00000-of-01000",
+      "bytes": 1224401591,
+      "generation": "1760565341108458",
+      "crc32c": "6QqYWQ=="
+    },
+    "validation": {
+      "bucket": "waymo_open_dataset_motion_v_1_3_1",
+      "object": "uncompressed/tf_example/validation/validation_tfexample.tfrecord-00000-of-00150",
+      "bytes": 770274492,
+      "generation": "1760565041233848",
+      "crc32c": "oXhqXQ=="
+    }
+  },
+  "expected_ordered_id_sha256": {
+    "training": "145393e3f699b1d962ce17b178fec43442a4f0b774ad45a0bce49c124cc532c4",
+    "validation": "7436115ab3b5c41cf948a0a64dd23444dc94150f1aecee3de909c04fce98c758"
+  },
+  "n_per_split": 30,
+  "protocol": "womd_ego_v1",
+  "future_steps": 50,
+  "rollout": {
+    "num_steps": 50,
+    "replan_steps": 5
+  },
+  "controller": {
+    "dt": 0.1,
+    "lookahead_seconds": 0.5,
+    "min_lookahead_m": 2.0,
+    "speed_gain": 1.0,
+    "max_accel": 2.0,
+    "max_brake": 4.0,
+    "max_curvature": 0.2,
+    "reverse_tolerance_mps": 0.1
+  },
+  "dynamics": {
+    "class": "InvertibleBicycleModel",
+    "dt": 0.1,
+    "max_accel": 6.0,
+    "max_steering": 0.3,
+    "normalize_actions": false
+  },
+  "ego_history": "eleven simulated states ending now; never logged future ego",
+  "background": "non-reactive logged XY/yaw/velocity; new logged agents may appear",
+  "geometry": "undo full-log size averaging; raw sizes in initialized history; hold ego current sizes/z; update background sizes/z from log at the current simulation time",
+  "lights": "only logged signals through the current simulation time",
+  "metrics": [
+    "overlap",
+    "offroad",
+    "log_divergence",
+    "kinematic_infeasibility",
+    "tracking_error",
+    "completion",
+    "planner_latency"
+  ],
+  "excluded_metrics": {
+    "wrongway": "Waymax metric requires unverified sdc_paths",
+    "route_progression": "no verified inference route"
+  },
+  "kinematic_metric": {
+    "max_acc": 10.4,
+    "max_steering": 0.3,
+    "dt": 0.1
+  },
+  "selection": "same first 30 training and first 30 validation records as Dataset API v3; diagnostic, non-random; no final test or holdout",
+  "stop_on_event": false,
+  "reverse_policy": "forward-only controller; current reverse motion below -0.1 m/s is a recorded episode failure, never silently dropped",
+  "training_performed": false,
+  "controller_tuned_on_future": false,
+  "animation": "first validation scenario, both methods, 0.5 s frame interval; simulated history only"
+}

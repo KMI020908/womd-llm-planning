@@ -1,0 +1,287 @@
+"""Build the standalone, dev-only frozen LM smoke experiment for Kaggle."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import zlib
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULES = ('src/data/womd_dataset.py', 'src/data/split_protocol.py', 'src/models/kinematic.py',
+           'src/models/zero_shot.py', 'src/models/hf_zero_shot.py', 'src/data/evaluation_manifest.py',
+           'src/evaluation/open_loop.py', 'src/evaluation/zero_shot.py')
+
+
+def build_notebook() -> None:
+    """Embed immutable dev manifest, code and offline checks; do not embed holdout IDs."""
+    experiment = json.loads((ROOT / 'configs/zero_shot_v1.json').read_text())
+    evaluation = json.loads((ROOT / 'configs/evaluation_v1.json').read_text())
+    sources = json.loads((ROOT / 'results/data_protocol_v3/run_manifest.json').read_text())['sources']
+    sources = [s for s in sources if s['role'] == 'dev']
+    dev_payload = (ROOT / evaluation['roles']['dev']['manifest']).read_bytes()
+    hashes = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in MODULES}
+    cells = []
+
+    def add(kind: str, source: str, hidden: bool = False) -> None:
+        cell = {'cell_type': kind, 'id': f'zero-shot-{len(cells):02d}', 'metadata': {},
+                'source': source.strip('\n').splitlines(keepends=True)}
+        if kind == 'code':
+            cell.update(execution_count=None, outputs=[])
+            if hidden:
+                cell['metadata']['jupyter'] = {'source_hidden': True}
+        cells.append(cell)
+
+    add('markdown', '''
+# 04 · EMMA-inspired zero-shot: первый запуск
+
+**not executed на WOMD/GPU.** Готовая Qwen2.5-7B-Instruct, фиксированная revision,
+4-bit inference без обучения. Структурированные данные вместо камер, без route intent.
+Выход — те же 50 ego-local точек, что у CV/CTRV. Это адаптация, не оригинальная EMMA.
+В оригинальной статье модель дообучалась; zero-shot качество здесь не известно заранее.
+
+GPU + Internet. Сначала самостоятельно подключите Google Cloud credentials к этому
+новому notebook и сообщите Codex «готово». После подтверждения Codex запустит Run All.
+Первый запуск скачает validation-шард (~0.83 GB) и веса модели (~15 GB, до quantization).
+Сырые данные и кеш модели находятся в `/tmp`; outputs — приватные метрики/предсказания.
+
+Только первые **3 ID закреплённого dev manifest**, одинаковые у CV/CTRV/LM. Это smoke-run,
+не оценка на всех 256 dev и не итоговый benchmark. Holdout не читается. Его метрик нет.
+''')
+    add('code', '''
+import subprocess
+import sys
+import importlib.metadata as bootstrap_metadata
+
+# Resolve external hosts before spending minutes retrying pip in an offline session.
+dns_probe = "import socket; [socket.getaddrinfo(h, 443) for h in ('pypi.org', 'files.pythonhosted.org', 'huggingface.co', 'storage.googleapis.com')]"
+try:
+    network_check = subprocess.run([sys.executable, '-c', dns_probe],
+                                   capture_output=True, timeout=15)
+except subprocess.TimeoutExpired:
+    raise RuntimeError('DNS/Internet check timed out. Enable Internet in Kaggle Session options and start a fresh session.') from None
+if network_check.returncode != 0:
+    raise RuntimeError('DNS/Internet is unavailable. Enable Internet in Kaggle Session options and start a fresh session; this is not a missing package version.')
+print('DNS preflight passed', flush=True)
+PACKAGE_PINS = {'google-cloud-storage': '3.17.1', 'google-crc32c': '1.9.0',
+                'transformers': '4.57.1', 'accelerate': '1.11.0',
+                'bitsandbytes': '0.48.2', 'huggingface-hub': '0.36.0'}
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q',
+                '--disable-pip-version-check', '--retries', '1', '--timeout', '20',
+                *[f'{name}=={version}' for name, version in PACKAGE_PINS.items()]],
+               check=True, timeout=1200)
+for package_name, package_version in PACKAGE_PINS.items():
+    assert bootstrap_metadata.version(package_name) == package_version, package_name
+print('Pinned package installation verified', flush=True)
+''')
+    add('code', '''
+import os
+os.environ['HF_HOME'] = '/tmp/womd_hf_cache'
+os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
+os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
+import base64
+from copy import deepcopy
+from dataclasses import asdict, replace
+from datetime import datetime, timezone
+import hashlib
+import importlib.metadata as metadata
+import json
+import math
+from pathlib import Path
+import platform
+import shutil
+import statistics
+import tempfile
+import time
+import unittest
+import zlib
+import google_crc32c
+from google.cloud import storage
+import tensorflow as tf
+# TensorFlow reads records on CPU; do not reserve GPU memory needed by the LM.
+tf.config.set_visible_devices([], 'GPU')
+import torch
+assert torch.cuda.is_available(), 'Select a Kaggle GPU runtime with CUDA PyTorch before continuing'
+OUT = Path('/kaggle/working/zero_shot_outputs')
+OUT.mkdir(parents=True, exist_ok=True)
+torch.manual_seed(17)
+torch.cuda.manual_seed_all(17)
+print('Python', platform.python_version(), '; torch', torch.__version__, '; CUDA', torch.version.cuda)
+print('GPU:', torch.cuda.get_device_name(0))
+''')
+    add('code', 'EXPERIMENT = json.loads(' + repr(json.dumps(experiment, ensure_ascii=False)) + ')\n'
+        + 'EVALUATION = json.loads(' + repr(json.dumps(evaluation, ensure_ascii=False)) + ')\n'
+        + 'SOURCE_INFO = json.loads(' + repr(json.dumps(sources)) + ')\n'
+        + 'CODE_SHA256 = ' + repr(hashes) + '\n'
+        + 'DEV_PAYLOAD = zlib.decompress(base64.b64decode(' + repr(base64.b64encode(zlib.compress(dev_payload)).decode()) + '))\n')
+    for path in MODULES:
+        source = '\n'.join(line for line in (ROOT / path).read_text().splitlines()
+                           if not line.startswith('from src.')) + '\n'
+        add('code', source, hidden=True)
+    add('markdown', '''
+## Проверки и общий набор сценариев
+
+Фиксируем весь dev manifest по SHA256, затем берём его первые три ID без отбора по
+ошибкам/движению/валидности future. Сначала автономные тесты границы future, parser,
+общих attempts и точных record ID. Неудачные ответы LM остаются в invalid rate.
+Ошибка чтения/построения данных останавливает запуск целиком, без сокращения выборки.
+''')
+    old_tests = (ROOT / 'tests/test_womd_dataset.py').read_text()
+    fixture = old_tests[old_tests.index('def example_features'):old_tests.index('class ObservationTests')]
+    tests = (ROOT / 'tests/test_zero_shot.py').read_text()
+    suite = tests[tests.index('class ZeroShotTests'):tests.index('class ZeroShotNotebookTests')]
+    add('code', fixture + '\n' + suite + '''
+checked = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ZeroShotTests))
+assert checked.wasSuccessful()
+assert EXPERIMENT['evaluation_role'] == 'dev' and not EXPERIMENT['holdout_access']
+ALL_DEV = read_evaluation_manifest(DEV_PAYLOAD, EVALUATION['roles']['dev'])
+SELECTED = ALL_DEV[:EXPERIMENT['smoke_scenarios']]
+assert len(SELECTED) == 3
+EXPECTED_KEYS = [r.scenario_key for r in SELECTED]
+assert set(EXPERIMENT['methods']) == set(EVALUATION['methods'])
+print('Selected common dev scenarios:', len(SELECTED))
+''', hidden=True)
+    add('markdown', '''
+## Доступ к WOMD
+
+Авторизованный Storage SDK: metadata должны совпасть с уже проверенными generation,
+размером и CRC32C. Затем 1 KB probe. Локальный шард проверяется полностью и удаляется
+после чтения. Авторизация SDK не заменяется установкой библиотек.
+''')
+    previous = json.loads((ROOT / 'notebooks/01_dataset_api.ipynb').read_text())
+    auth = next(''.join(c['source']) for c in previous['cells']
+                if 'from kaggle_secrets import UserSecretsClient' in ''.join(c['source']))
+    add('code', auth[:auth.index('source_info = {}')] + '''
+for src in SOURCE_INFO:
+    metadata_blob = storage_client.bucket(src['bucket']).get_blob(src['object'], generation=int(src['generation']))
+    assert metadata_blob is not None
+    assert (int(metadata_blob.size), str(metadata_blob.generation), metadata_blob.crc32c) == (src['bytes'], src['generation'], src['crc32c'])
+    blob = storage_client.bucket(src['bucket']).blob(src['object'], generation=int(src['generation']))
+    assert len(blob.download_as_bytes(start=0, end=1023)) == 1024
+print('Pinned sources and 1 KB probe OK')
+''')
+    add('code', '''
+def file_crc32c(path: Path) -> str:
+    checksum = google_crc32c.Checksum()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(8 * 1024**2), b''):
+            checksum.update(chunk)
+    return base64.b64encode(checksum.digest()).decode('ascii')
+
+# A bounded three-scenario smoke can be materialized before loading the LM.
+# All data checks finish first; a bad source/target aborts every method together.
+samples_by_key = {}
+for src in SOURCE_INFO:
+    selected_source = [r for r in SELECTED if r.source_object == src['object']]
+    if not selected_source:
+        continue
+    with tempfile.TemporaryDirectory(prefix='womd_zero_shot_', dir='/tmp') as directory:
+        assert shutil.disk_usage(directory).free > src['bytes'] + 512 * 1024**2
+        path = Path(directory) / 'source.tfrecord'
+        blob = storage_client.bucket(src['bucket']).blob(src['object'], generation=int(src['generation']))
+        blob.download_to_filename(str(path), checksum='crc32c')
+        assert path.stat().st_size == src['bytes'] and file_crc32c(path) == src['crc32c']
+        raw_records = iter_tfrecord_features(str(path), max(r.record_index for r in selected_source) + 1)
+        for sample in samples_from_selected_records(raw_records, selected_source, src['object'], src['generation'], 'dev'):
+            assert sample.context.scenario_key not in samples_by_key
+            samples_by_key[sample.context.scenario_key] = sample
+        raw_records.close()
+assert set(samples_by_key) == set(EXPECTED_KEYS)
+SAMPLES = [samples_by_key[key] for key in EXPECTED_KEYS]
+print('Exact scenario IDs loaded; shared Observation/Target ready for all methods')
+''')
+    add('markdown', '''
+## Замороженная модель и первые прогнозы
+
+Qwen2.5 не является EMMA и не обучена нами на вождении. Берём фиксированную revision;
+веса NF4 approximate/frozen, greedy decoding, один ответ на сценарий. Никаких retries,
+исправления JSON, интерполяции или CV fallback. Переполнение prompt — invalid output,
+без незаметного усечения. `max_time` — мягкий лимит генерации, не жёсткий deadline.
+Реальные версии GPU/CUDA/пакетов, память, токены и время сохраняются после запуска.
+''')
+    add('code', '''
+assert shutil.disk_usage('/tmp').free > 18 * 1024**3, 'Need at least 18 GiB for model download/cache'
+model_load_start = time.perf_counter()
+lm = FrozenTextPlanner(GenerationConfig(**EXPERIMENT['model']), SceneTextConfig(**EXPERIMENT['scene']))
+model_load_s = time.perf_counter() - model_load_start
+assert not lm.model.training and not any(p.requires_grad for p in lm.model.parameters())
+lm.warmup()
+for sample in SAMPLES:
+    predict_cv(sample.observation)
+    predict_ctrv(sample.observation)
+planners = {'cv': predict_cv, 'ctrv': predict_ctrv, 'emma_inspired_zero_shot': lm}
+torch.cuda.reset_peak_memory_stats()
+rows, responses, predictions = [], [], []
+for sample in SAMPLES:
+    for method in EXPERIMENT['methods']:
+        try:
+            row, prediction = evaluate_once(sample, method, planners[method])
+        except RuntimeError:
+            if method == 'emma_inspired_zero_shot':
+                print('LM failure diagnostics:', {k: lm.last_metadata.get(k) for k in
+                      ['prompt_tokens', 'prefill_chunk_size', 'neighbors_kept', 'map_points_kept']}, flush=True)
+            raise
+        rows.append(row)
+        predictions.append({'scenario_key': sample.context.scenario_key, 'model_id': method,
+                            'status': prediction.status, 'waypoints': prediction.waypoints})
+        if method == 'emma_inspired_zero_shot':
+            responses.append({'scenario_key': sample.context.scenario_key, **lm.last_metadata})
+        print(method, sample.context.scenario_key[:12], prediction.status, 'ADE:', row['ade_m'])
+assert_common_attempts(rows, EXPECTED_KEYS, EXPERIMENT['methods'])
+summary = summarize_rows(rows)
+paired = paired_method_rows(rows, EXPECTED_KEYS, EXPERIMENT['methods'])
+print(json.dumps(summary, indent=2))
+''')
+    add('markdown', '''
+## Сохранение и границы вывода
+
+Девять общих попыток — проверка интерфейса, формата ответа и стоимости, не benchmark.
+Меньшая ADE среди валидных ответов не означает преимущество при большом invalid rate.
+Таймер одного planner call включает сериализацию/tokenization/generation/decode,
+не включает IO/загрузку модели/метрики; время прежнего CPU benchmark устроено иначе.
+Holdout и closed-loop на этом smoke-этапе не запускаются. Prompt и протокол можно
+дорабатывать на dev, каждую ревизию фиксировать до окончательного сравнения.
+''')
+    add('code', '''
+import csv
+
+def write_csv(name: str, values: list[dict]) -> None:
+    with (OUT / name).open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(values[0]))
+        writer.writeheader()
+        writer.writerows(values)
+
+write_csv('scenario_metrics.csv', rows)
+write_csv('aggregate_metrics.csv', summary)
+write_csv('paired_metrics.csv', paired)
+for name, records in [('responses.jsonl', responses), ('predictions.jsonl', predictions)]:
+    (OUT / name).write_text('\\n'.join(json.dumps(r, allow_nan=False) for r in records) + '\\n')
+(OUT / 'experiment_config.json').write_text(json.dumps(EXPERIMENT, ensure_ascii=False, indent=2))
+(OUT / 'evaluation_protocol.json').write_text(json.dumps(EVALUATION, ensure_ascii=False, indent=2))
+(OUT / 'dev_manifest.jsonl').write_bytes(DEV_PAYLOAD)
+manifest = {
+    'experiment_id': EXPERIMENT['experiment_id'], 'utc': datetime.now(timezone.utc).isoformat(),
+    'mode': 'three_dev_scenario_smoke', 'attempted_scenarios_per_method': len(SAMPLES),
+    'ordered_scenario_keys': EXPECTED_KEYS, 'model': EXPERIMENT['model'],
+    'config_sha256': hashlib.sha256(json.dumps(EXPERIMENT, sort_keys=True).encode()).hexdigest(),
+    'code_sha256': CODE_SHA256, 'sources': SOURCE_INFO,
+    'synthetic_tests': {'run': checked.testsRun, 'passed': checked.wasSuccessful()},
+    'model_load_s': model_load_s, 'python': platform.python_version(), 'torch': torch.__version__,
+    'cuda': torch.version.cuda, 'gpu': torch.cuda.get_device_name(0),
+    'gpu_total_memory_bytes': torch.cuda.get_device_properties(0).total_memory,
+    'gpu_peak_allocated_bytes': torch.cuda.max_memory_allocated(),
+    'gpu_peak_reserved_bytes': torch.cuda.max_memory_reserved(),
+    'versions': {name: metadata.version(name) for name in
+                 ['tensorflow', 'transformers', 'accelerate', 'bitsandbytes', 'huggingface-hub', 'google-cloud-storage', 'google-crc32c']},
+    'training_performed': False, 'holdout_accessed': False, 'closed_loop_performed': False,
+    'scope': 'interface/resource smoke only; not full dev evaluation or official test',
+}
+(OUT / 'run_manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+print('Smoke complete; training=False; holdout=False; closed_loop=False')
+''')
+    nb = {'cells': cells, 'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
+          'language_info': {'name': 'python'}, 'kaggle': {'accelerator': 'gpu', 'isInternetEnabled': True,
+          'language': 'python', 'sourceType': 'notebook'}}, 'nbformat': 4, 'nbformat_minor': 5}
+    (ROOT / 'notebooks/04_emma_zero_shot.ipynb').write_text(json.dumps(nb, ensure_ascii=False, indent=1) + '\n')
+
+
+if __name__ == '__main__':
+    build_notebook()

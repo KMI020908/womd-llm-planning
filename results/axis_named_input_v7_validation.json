@@ -1,0 +1,329 @@
+{
+  "summary": {
+    "attempts": 6,
+    "valid": 6,
+    "within_tolerance": 2,
+    "moving_valid": 5,
+    "moving_transform_mean_ade_m": {
+      "identity": 98.35040000000001,
+      "swap_xy": 112.1924648599432,
+      "negate_x": 119.7868324859224,
+      "negate_y": 99.5296,
+      "negate_both": 122.91213802015741,
+      "rotate_left_90": 113.658142750009,
+      "rotate_right_90": 109.33668666579217,
+      "negate_swap": 112.26178382085716
+    },
+    "axis_confusion_cases": []
+  },
+  "cases": [
+    {
+      "case": "stationary",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.0,
+          0.0
+        ],
+        "last_point": [
+          0.0,
+          0.0
+        ],
+        "expected_first": [
+          0.0,
+          0.0
+        ],
+        "expected_last": [
+          0.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 0.0,
+          "negate_x": 0.0,
+          "negate_y": 0.0,
+          "negate_both": 0.0,
+          "rotate_left_90": 0.0,
+          "rotate_right_90": 0.0,
+          "negate_swap": 0.0
+        },
+        "best_transforms": [
+          "identity",
+          "swap_xy",
+          "negate_x",
+          "negate_y",
+          "negate_both",
+          "rotate_left_90",
+          "rotate_right_90",
+          "negate_swap"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 0.0
+      },
+      "prompt_tokens": 1649,
+      "generated_tokens": 905,
+      "generation_elapsed_s": 72.72309600299997
+    },
+    {
+      "case": "forward_5",
+      "status": "ok",
+      "scores": {
+        "ade_m": 0.0,
+        "fde_5s_m": 0.0,
+        "first_point": [
+          0.5,
+          0.0
+        ],
+        "last_point": [
+          25.0,
+          0.0
+        ],
+        "expected_first": [
+          0.5,
+          0.0
+        ],
+        "expected_last": [
+          25.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 0.0,
+          "swap_xy": 18.031222920256962,
+          "negate_x": 25.5,
+          "negate_y": 0.0,
+          "negate_both": 25.5,
+          "rotate_left_90": 18.031222920256962,
+          "rotate_right_90": 18.031222920256962,
+          "negate_swap": 18.031222920256962
+        },
+        "best_transforms": [
+          "identity",
+          "negate_y"
+        ],
+        "best_transform_ade_m": 0.0,
+        "within_tolerance": true,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 25.0
+      },
+      "prompt_tokens": 1649,
+      "generated_tokens": 936,
+      "generation_elapsed_s": 78.54588306300002
+    },
+    {
+      "case": "forward_15",
+      "status": "ok",
+      "scores": {
+        "ade_m": 344.25,
+        "fde_5s_m": 675.0,
+        "first_point": [
+          15.0,
+          0.0
+        ],
+        "last_point": [
+          750.0,
+          0.0
+        ],
+        "expected_first": [
+          1.5,
+          0.0
+        ],
+        "expected_last": [
+          75.0,
+          0.0
+        ],
+        "transform_ade_m": {
+          "identity": 344.25,
+          "swap_xy": 384.40774250787405,
+          "negate_x": 420.75,
+          "negate_y": 344.25,
+          "negate_both": 420.75,
+          "rotate_left_90": 384.40774250787405,
+          "rotate_right_90": 384.40774250787405,
+          "negate_swap": 384.40774250787405
+        },
+        "best_transforms": [
+          "identity",
+          "negate_y"
+        ],
+        "best_transform_ade_m": 344.25,
+        "within_tolerance": false,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 750.0
+      },
+      "prompt_tokens": 1666,
+      "generated_tokens": 999,
+      "generation_elapsed_s": 84.35308027200006
+    },
+    {
+      "case": "left_5",
+      "status": "ok",
+      "scores": {
+        "ade_m": 114.75,
+        "fde_5s_m": 225.0,
+        "first_point": [
+          0.0,
+          5.0
+        ],
+        "last_point": [
+          0.0,
+          250.0
+        ],
+        "expected_first": [
+          0.0,
+          0.5
+        ],
+        "expected_last": [
+          0.0,
+          25.0
+        ],
+        "transform_ade_m": {
+          "identity": 114.75,
+          "swap_xy": 128.13591416929137,
+          "negate_x": 114.75,
+          "negate_y": 140.25,
+          "negate_both": 140.25,
+          "rotate_left_90": 128.13591416929137,
+          "rotate_right_90": 128.13591416929137,
+          "negate_swap": 128.13591416929137
+        },
+        "best_transforms": [
+          "identity",
+          "negate_x"
+        ],
+        "best_transform_ade_m": 114.75,
+        "within_tolerance": false,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 250.0
+      },
+      "prompt_tokens": 1660,
+      "generated_tokens": 985,
+      "generation_elapsed_s": 83.07037301699995
+    },
+    {
+      "case": "right_5",
+      "status": "ok",
+      "scores": {
+        "ade_m": 12.75,
+        "fde_5s_m": 25.0,
+        "first_point": [
+          0.0,
+          0.0
+        ],
+        "last_point": [
+          0.0,
+          0.0
+        ],
+        "expected_first": [
+          0.0,
+          -0.5
+        ],
+        "expected_last": [
+          0.0,
+          -25.0
+        ],
+        "transform_ade_m": {
+          "identity": 12.75,
+          "swap_xy": 12.75,
+          "negate_x": 12.75,
+          "negate_y": 12.75,
+          "negate_both": 12.75,
+          "rotate_left_90": 12.75,
+          "rotate_right_90": 12.75,
+          "negate_swap": 12.75
+        },
+        "best_transforms": [
+          "identity",
+          "swap_xy",
+          "negate_x",
+          "negate_y",
+          "negate_both",
+          "rotate_left_90",
+          "rotate_right_90",
+          "negate_swap"
+        ],
+        "best_transform_ade_m": 12.75,
+        "within_tolerance": false,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 0.0
+      },
+      "prompt_tokens": 1660,
+      "generated_tokens": 905,
+      "generation_elapsed_s": 75.74414849099992
+    },
+    {
+      "case": "diagonal_3_4",
+      "status": "ok",
+      "scores": {
+        "ade_m": 20.002,
+        "fde_5s_m": 39.6,
+        "first_point": [
+          0.3,
+          -0.1
+        ],
+        "last_point": [
+          15.0,
+          -19.6
+        ],
+        "expected_first": [
+          0.3,
+          0.4
+        ],
+        "expected_last": [
+          15.0,
+          20.0
+        ],
+        "transform_ade_m": {
+          "identity": 20.002,
+          "swap_xy": 17.637444702293568,
+          "negate_x": 25.184162429611973,
+          "negate_y": 0.39799999999999996,
+          "negate_both": 15.31069010078699,
+          "rotate_left_90": 24.965834152622705,
+          "rotate_right_90": 3.358553731538436,
+          "negate_swap": 17.984039506863432
+        },
+        "best_transforms": [
+          "negate_y"
+        ],
+        "best_transform_ade_m": 0.39799999999999996,
+        "within_tolerance": false,
+        "axis_confusion_evidence": false,
+        "max_distance_from_origin_m": 24.681166909204276
+      },
+      "prompt_tokens": 1660,
+      "generated_tokens": 947,
+      "generation_elapsed_s": 79.44383154299999
+    }
+  ],
+  "gpu_devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "files": {
+    "experiment_config.json": {
+      "bytes": 2110,
+      "sha256": "a4304dcdc165f585c271cc657503047ba41c6a3e29c59de34e67fcdb759bac1a"
+    },
+    "named_replay.json": {
+      "bytes": 176,
+      "sha256": "0eb7dc9c1aa3e8b633544539b7ca613c0c733337a34ffb99ab4b436f8eacc071"
+    },
+    "responses.jsonl": {
+      "bytes": 53073,
+      "sha256": "72de03aef99208dcd4808b25d6332af0b6db7a48f3680a5a59f03631a2060439"
+    },
+    "run_manifest.json": {
+      "bytes": 1452,
+      "sha256": "c8e19c6f51329ac78123ca8cce94c7d13cbe3006c15a27950e3553458c09ea07"
+    },
+    "summary.json": {
+      "bytes": 438,
+      "sha256": "78c84b8718a1065d784aae881d62996f607071f689ab39f1f72d1559deb22dbe"
+    }
+  },
+  "scope": "Synthetic constant-velocity calibration only; exact requests, raw parsing and reference scores checked."
+}

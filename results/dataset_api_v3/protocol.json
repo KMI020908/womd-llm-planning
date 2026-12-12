@@ -1,0 +1,130 @@
+{
+  "version": "womd_ego_v1",
+  "history_times_s": [
+    -1.0,
+    -0.9,
+    -0.8,
+    -0.7,
+    -0.6,
+    -0.5,
+    -0.4,
+    -0.3,
+    -0.2,
+    -0.1,
+    0.0
+  ],
+  "target_times_s": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1,
+    3.2,
+    3.3,
+    3.4,
+    3.5,
+    3.6,
+    3.7,
+    3.8,
+    3.9,
+    4.0,
+    4.1,
+    4.2,
+    4.3,
+    4.4,
+    4.5,
+    4.6,
+    4.7,
+    4.8,
+    4.9,
+    5.0
+  ],
+  "coordinate_frame": "current ego: x forward, y left, z relative to ego",
+  "units": {
+    "position": "m",
+    "velocity": "m/s",
+    "angle": "rad",
+    "time": "s"
+  },
+  "structures": {
+    "Observation": [
+      "ego_index",
+      "agents",
+      "roadgraph",
+      "lights",
+      "history_times_s"
+    ],
+    "AgentHistory": [
+      "xyz",
+      "velocity_xy",
+      "bbox_yaw",
+      "velocity_yaw",
+      "size_lwh",
+      "valid",
+      "object_type"
+    ],
+    "Roadgraph": [
+      "xyz",
+      "direction",
+      "element_id",
+      "element_type",
+      "valid"
+    ],
+    "TrafficLights": [
+      "xyz",
+      "lane_id",
+      "state",
+      "valid"
+    ],
+    "Target": [
+      "waypoints",
+      "valid",
+      "times_s"
+    ],
+    "Prediction": [
+      "waypoints",
+      "valid",
+      "times_s",
+      "status"
+    ],
+    "SampleContext": [
+      "scenario_key",
+      "split",
+      "record_index",
+      "frame"
+    ]
+  },
+  "missing_values": "zero coordinates plus False mask; invalid map/light IDs -1",
+  "prediction_status": [
+    "ok (full horizon)",
+    "invalid_output (all points invalid)"
+  ],
+  "route": "excluded pending inference-availability review",
+  "split_policy": "official training/validation; first N records per first shard; no official test/holdout yet"
+}

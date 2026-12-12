@@ -1,0 +1,18 @@
+{
+  "experiment_config.json": {
+    "bytes": 1366,
+    "sha256": "9b817a87be76b785a677708840d3e1b3f59778b00c0784d3d6e23929b7847440"
+  },
+  "responses.jsonl": {
+    "bytes": 37768,
+    "sha256": "5e8794a0ce9037293456e6978b9c9216cdab66a07b558b778512b3e1b4487575"
+  },
+  "run_manifest.json": {
+    "bytes": 1214,
+    "sha256": "2324c51a3d11c0fc315e70ab8af30010503c43b706f205c067547e505af0e320"
+  },
+  "summary.json": {
+    "bytes": 453,
+    "sha256": "4956b1e7ffcd084ddf0944a133574aba9caad1d80d6c5b83084ff361820fdb54"
+  }
+}

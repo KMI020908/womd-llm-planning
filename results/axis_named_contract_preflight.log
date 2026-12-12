@@ -1,0 +1,28 @@
+[16.938] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[16.938] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[16.938] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[16.938] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[16.938] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[16.938] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[17.349] stderr: test_calibration_prompt_has_no_reference_trajectory (__main__.AxisDiagnosticTests.test_calibration_prompt_has_no_reference_trajectory) ... ok
+[17.350] stderr: test_correct_diagonal_and_y_signs (__main__.AxisDiagnosticTests.test_correct_diagonal_and_y_signs) ... ok
+[17.351] stderr: test_detects_swap_but_not_time_scale_error (__main__.AxisDiagnosticTests.test_detects_swap_but_not_time_scale_error) ... ok
+[17.352] stderr: test_history_and_velocity_are_consistent_without_future (__main__.AxisDiagnosticTests.test_history_and_velocity_are_consistent_without_future) ... ok
+[17.352] stderr: test_stationary_output_is_not_misclassified_as_axis_swap (__main__.AxisDiagnosticTests.test_stationary_output_is_not_misclassified_as_axis_swap) ... ok
+[23.596] stderr: test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time (__main__.NamedAxisTests.test_lmfe_parser_accepts_signed_numbers_but_not_wrong_time) ... ok
+[23.596] stderr: test_named_prompt_preserves_observation_and_calibration (__main__.NamedAxisTests.test_named_prompt_preserves_observation_and_calibration) ... ok
+[23.599] stderr: test_pydantic_rejects_time_order_types_and_extra_fields (__main__.NamedAxisTests.test_pydantic_rejects_time_order_types_and_extra_fields) ... ok
+[23.609] stderr: test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points (__main__.NamedAxisTests.test_standard_regex_requires_exact_ordered_timestamps_and_fifty_points) ... ok
+[23.609] stderr: 
+[23.609] stderr: ----------------------------------------------------------------------
+[23.609] stderr: Ran 9 tests in 6.260s
+[23.609] stderr: 
+[23.609] stderr: OK
+[23.609] stdout: Synthetic inputs/scorer checks passed
+[23.627] stdout: NAMED_JSON_SCHEMA_CAN_END True
+[25.777] stderr: /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[25.777] stderr:   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[25.993] stderr: /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[25.993] stderr:   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[26.634] stderr: [NbConvertApp] Converting notebook __script__.ipynb to html
+[27.610] stderr: [NbConvertApp] Writing 550172 bytes to __results__.html

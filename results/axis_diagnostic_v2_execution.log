@@ -1,0 +1,101 @@
+[7.437] stderr: 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[7.437] stderr: 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[7.437] stderr: 0.00s - to python to disable frozen modules.
+[7.437] stderr: 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[8.036] stderr: 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[8.036] stderr: 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[8.036] stderr: 0.00s - to python to disable frozen modules.
+[8.036] stderr: 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[9.323] stdout: DNS preflight passed
+[30.639] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[30.639] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.639] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.639] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[30.639] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[30.639] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.842] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[30.842] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.842] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.842] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[30.842] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[30.842] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.842] stderr: 
+[30.842] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[30.842] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.842] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.842] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[30.842] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[30.842] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[30.963] stdout: Pinned package installation verified
+[37.757] stdout: Allocated CUDA devices: ['Tesla T4', 'Tesla T4']
+[37.964] stderr: test_calibration_prompt_has_no_reference_trajectory (__main__.AxisDiagnosticTests.test_calibration_prompt_has_no_reference_trajectory) ... 
+[37.965] stderr: test_calibration_prompt_has_no_reference_trajectory (__main__.AxisDiagnosticTests.test_calibration_prompt_has_no_reference_trajectory) ... ok
+[37.965] stderr: 
+[37.965] stderr: ok
+[37.966] stderr: test_correct_diagonal_and_y_signs (__main__.AxisDiagnosticTests.test_correct_diagonal_and_y_signs) ... 
+[37.967] stderr: test_correct_diagonal_and_y_signs (__main__.AxisDiagnosticTests.test_correct_diagonal_and_y_signs) ... ok
+[37.967] stderr: 
+[37.967] stderr: ok
+[37.968] stderr: test_detects_swap_but_not_time_scale_error (__main__.AxisDiagnosticTests.test_detects_swap_but_not_time_scale_error) ... 
+[37.969] stderr: test_detects_swap_but_not_time_scale_error (__main__.AxisDiagnosticTests.test_detects_swap_but_not_time_scale_error) ... ok
+[37.969] stderr: 
+[37.969] stderr: ok
+[37.971] stderr: test_history_and_velocity_are_consistent_without_future (__main__.AxisDiagnosticTests.test_history_and_velocity_are_consistent_without_future) ... 
+[37.972] stderr: test_history_and_velocity_are_consistent_without_future (__main__.AxisDiagnosticTests.test_history_and_velocity_are_consistent_without_future) ... ok
+[37.972] stderr: 
+[37.972] stderr: ok
+[37.973] stderr: test_stationary_output_is_not_misclassified_as_axis_swap (__main__.AxisDiagnosticTests.test_stationary_output_is_not_misclassified_as_axis_swap) ... 
+[37.975] stderr: test_stationary_output_is_not_misclassified_as_axis_swap (__main__.AxisDiagnosticTests.test_stationary_output_is_not_misclassified_as_axis_swap) ... ok
+[37.975] stderr: 
+[37.975] stderr: ok
+[37.975] stderr: 
+[37.975] stderr: 
+[37.975] stderr: 
+[37.976] stderr: ----------------------------------------------------------------------
+[37.976] stderr: Ran 5 tests in 0.011s
+[37.976] stderr: 
+[37.976] stderr: OK
+[37.976] stderr: 
+[37.976] stderr: ----------------------------------------------------------------------
+[37.976] stderr: Ran 5 tests in 0.011s
+[37.976] stderr: 
+[37.976] stderr: OK
+[37.977] stdout: Synthetic inputs/scorer checks passed
+[50.119] stderr: `torch_dtype` is deprecated! Use `dtype` instead!
+[50.119] stderr: 
+[50.119] stderr: `torch_dtype` is deprecated! Use `dtype` instead!
+[65.047] stderr: WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+[65.047] stderr: I0000 00:00:1794767338.548243      23 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[65.249] stderr: WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+[65.249] stderr: I0000 00:00:1794767338.548243      23 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[65.249] stderr: 
+[65.249] stderr: WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+[65.249] stderr: I0000 00:00:1794767338.548243      23 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[148.012] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[148.012] stderr:   torch._check_is_size(blocksize)
+[148.012] stderr: 
+[148.012] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[148.012] stderr:   torch._check_is_size(blocksize)
+[191.905] stderr: The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[191.906] stderr: 
+[191.906] stderr: The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[194.097] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[194.097] stderr:   torch._check_is_size(blocksize)
+[194.097] stderr: 
+[194.097] stderr: /usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:464: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+[194.097] stderr:   torch._check_is_size(blocksize)
+[235.499] stdout: {"case": "stationary", "status": "ok", "scores": {"ade_m": 0.0, "fde_5s_m": 0.0, "first_point": [0.0, 0.0], "last_point": [0.0, 0.0], "expected_first": [0.0, 0.0], "expected_last": [0.0, 0.0], "transform_ade_m": {"identity": 0.0, "swap_xy": 0.0, "negate_x": 0.0, "negate_y": 0.0, "negate_both": 0.0, "rotate_left_90": 0.0, "rotate_right_90": 0.0, "negate_swap": 0.0}, "best_transforms": ["identity", "swap_xy", "negate_x", "negate_y", "negate_both", "rotate_left_90", "rotate_right_90", "negate_swap"], "best_transform_ade_m": 0.0, "within_tolerance": true, "axis_confusion_evidence": false, "max_distance_from_origin_m": 0.0}, "prompt_tokens": 1328, "generated_tokens": 505, "generation_elapsed_s": 41.417362258000026}
+[277.933] stdout: {"case": "forward_5", "status": "ok", "scores": {"ade_m": 8.65, "fde_5s_m": 20.0, "first_point": [5.0, 0.0], "last_point": [5.0, 0.0], "expected_first": [0.5, 0.0], "expected_last": [25.0, 0.0], "transform_ade_m": {"identity": 8.65, "swap_xy": 14.10953608146535, "negate_x": 17.75, "negate_y": 8.65, "negate_both": 17.75, "rotate_left_90": 14.10953608146535, "rotate_right_90": 14.10953608146535, "negate_swap": 14.10953608146535}, "best_transforms": ["identity", "negate_y"], "best_transform_ade_m": 8.65, "within_tolerance": false, "axis_confusion_evidence": false, "max_distance_from_origin_m": 5.0}, "prompt_tokens": 1328, "generated_tokens": 509, "generation_elapsed_s": 42.419385207999994}
+[316.973] stdout: {"case": "forward_15", "status": "ok", "scores": {"ade_m": 0.0, "fde_5s_m": 0.0, "first_point": [1.5, 0.0], "last_point": [75.0, 0.0], "expected_first": [1.5, 0.0], "expected_last": [75.0, 0.0], "transform_ade_m": {"identity": 0.0, "swap_xy": 54.09366876077089, "negate_x": 76.5, "negate_y": 0.0, "negate_both": 76.5, "rotate_left_90": 54.09366876077089, "rotate_right_90": 54.09366876077089, "negate_swap": 54.09366876077089}, "best_transforms": ["identity", "negate_y"], "best_transform_ade_m": 0.0, "within_tolerance": true, "axis_confusion_evidence": false, "max_distance_from_origin_m": 75.0}, "prompt_tokens": 1345, "generated_tokens": 453, "generation_elapsed_s": 39.02684872399999}
+[359.866] stdout: {"case": "left_5", "status": "ok", "scores": {"ade_m": 8.65, "fde_5s_m": 20.0, "first_point": [0.0, 5.0], "last_point": [0.0, 5.0], "expected_first": [0.0, 0.5], "expected_last": [0.0, 25.0], "transform_ade_m": {"identity": 8.65, "swap_xy": 14.10953608146535, "negate_x": 8.65, "negate_y": 17.75, "negate_both": 17.75, "rotate_left_90": 14.10953608146535, "rotate_right_90": 14.10953608146535, "negate_swap": 14.10953608146535}, "best_transforms": ["identity", "negate_x"], "best_transform_ade_m": 8.65, "within_tolerance": false, "axis_confusion_evidence": false, "max_distance_from_origin_m": 5.0}, "prompt_tokens": 1339, "generated_tokens": 508, "generation_elapsed_s": 42.877923249999924}
+[403.083] stdout: {"case": "right_5", "status": "ok", "scores": {"ade_m": 8.65, "fde_5s_m": 20.0, "first_point": [0.0, -5.0], "last_point": [0.0, -5.0], "expected_first": [0.0, -0.5], "expected_last": [0.0, -25.0], "transform_ade_m": {"identity": 8.65, "swap_xy": 14.10953608146535, "negate_x": 8.65, "negate_y": 17.75, "negate_both": 17.75, "rotate_left_90": 14.10953608146535, "rotate_right_90": 14.10953608146535, "negate_swap": 14.10953608146535}, "best_transforms": ["identity", "negate_x"], "best_transform_ade_m": 8.65, "within_tolerance": false, "axis_confusion_evidence": false, "max_distance_from_origin_m": 5.0}, "prompt_tokens": 1339, "generated_tokens": 508, "generation_elapsed_s": 43.201192771000024}
+[454.780] stdout: {"case": "diagonal_3_4", "status": "ok", "scores": {"ade_m": 18.08101164620852, "fde_5s_m": 29.546573405388315, "first_point": [3.0, -7.0], "last_point": [3.0, -7.0], "expected_first": [0.3, 0.4], "expected_last": [15.0, 20.0], "transform_ade_m": {"identity": 18.08101164620852, "swap_xy": 16.755685234440342, "negate_x": 20.24360560844118, "negate_y": 7.787346385329066, "negate_both": 12.25845135848882, "rotate_left_90": 19.783937923552834, "rotate_right_90": 9.072417231333475, "negate_swap": 14.042935035138173}, "best_transforms": ["negate_y"], "best_transform_ade_m": 7.787346385329066, "within_tolerance": false, "axis_confusion_evidence": false, "max_distance_from_origin_m": 7.615773105863909}, "prompt_tokens": 1339, "generated_tokens": 608, "generation_elapsed_s": 51.68063607800002}
+[454.786] stdout: AXIS DIAGNOSTIC COMPLETE {"attempts": 6, "valid": 6, "within_tolerance": 2, "moving_valid": 5, "moving_transform_mean_ade_m": {"identity": 8.806202329241703, "swap_xy": 22.635592447921457, "negate_x": 26.358721121688234, "negate_y": 10.387469277065813, "negate_both": 28.401690271697767, "rotate_left_90": 23.241242985743956, "rotate_right_90": 21.098938847300083, "negate_swap": 22.093042408061024}, "axis_confusion_cases": []}
+[461.559] stderr: /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[461.559] stderr:   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[461.747] stderr: /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[461.747] stderr:   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[462.569] stderr: [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[462.673] stderr: [NbConvertApp] Writing 226995 bytes to __notebook__.ipynb
+[465.475] stderr: [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[466.263] stderr: [NbConvertApp] Writing 654781 bytes to __results__.html

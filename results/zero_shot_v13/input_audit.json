@@ -1,0 +1,50 @@
+[
+  {
+    "checks_passed": true,
+    "ego_history_states_checked": 11,
+    "current_speed_mps": 0.5003998401278722,
+    "observed_history_duration_s": 1.0,
+    "observed_history_displacement_m": 0.5000999900019995,
+    "neighbors_in_radius": 47,
+    "neighbors_kept": 16,
+    "map_points_in_radius": 2421,
+    "map_cells_in_radius": 1240,
+    "map_points_kept": 96,
+    "light_slots_in_radius": 0,
+    "light_slots_kept": 0,
+    "scene_sha256": "0fe871e4865607129fc7384df22896d667b728dd1badde7b3358d7b40a7525c0",
+    "scenario_key": "252d45c78762e18151d3a15413c8e0bba269ca564e8267461f9f74a27eab3957"
+  },
+  {
+    "checks_passed": true,
+    "ego_history_states_checked": 11,
+    "current_speed_mps": 15.510029013512515,
+    "observed_history_duration_s": 1.0,
+    "observed_history_displacement_m": 14.860272541242303,
+    "neighbors_in_radius": 45,
+    "neighbors_kept": 16,
+    "map_points_in_radius": 9906,
+    "map_cells_in_radius": 5098,
+    "map_points_kept": 96,
+    "light_slots_in_radius": 0,
+    "light_slots_kept": 0,
+    "scene_sha256": "24d0d56e9a4d772ac56493c42579c30a3a33d72ff835261e2625023210c089b4",
+    "scenario_key": "e89ef06ad2c30927de66ec5513957baac74c4d1293c8cf9276a64326e236dc63"
+  },
+  {
+    "checks_passed": true,
+    "ego_history_states_checked": 11,
+    "current_speed_mps": 0.02,
+    "observed_history_duration_s": 1.0,
+    "observed_history_displacement_m": 0.01,
+    "neighbors_in_radius": 123,
+    "neighbors_kept": 16,
+    "map_points_in_radius": 6012,
+    "map_cells_in_radius": 3199,
+    "map_points_kept": 96,
+    "light_slots_in_radius": 0,
+    "light_slots_kept": 0,
+    "scene_sha256": "5f601bd1a71cb7df26ccfcb1f1c28ef2e69f92ceb210edc1457bde8129c75a16",
+    "scenario_key": "dadd7326f5c7ce8315f8f9b0a15e90fc052cc57dff29522fe5394b440719a953"
+  }
+]

@@ -1,0 +1,16 @@
+[26.225] stderr: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[26.225] stderr: gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[26.225] stderr: gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[26.225] stderr: gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[26.225] stderr: google-genai 2.12.1 requires pydantic<3.0.0,>=2.12.5, but you have pydantic 2.12.3 which is incompatible.
+[26.225] stderr: diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.
+[55.160] stdout: NUMERIC_REPLAY_PASS positive
+[57.755] stdout: NUMERIC_REPLAY_PASS negative
+[60.128] stdout: NUMERIC_REPLAY_PASS mixed
+[63.545] stdout: NUMERIC_REPLAY_PASS exponents
+[68.669] stderr: /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[68.669] stderr:   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[69.031] stderr: /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[69.031] stderr:   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[69.962] stderr: [NbConvertApp] Converting notebook __script__.ipynb to html
+[71.317] stderr: [NbConvertApp] Writing 283168 bytes to __results__.html

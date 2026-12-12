@@ -1,0 +1,193 @@
+{
+  "scope": "Post-run diagnostic of complete JSON point fragments only. No partial response is repaired, scored or relabeled valid.",
+  "cases": [
+    {
+      "case": "stationary",
+      "prediction_status": "ok",
+      "complete_point_fragments": 50,
+      "mismatch_indices": [],
+      "first_fragments": [
+        {
+          "t": 0.1,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "t": 0.2,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "t": 0.3,
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "last_fragment": {
+        "t": 5.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "raw_tail": "\":0.0,\"y\":0.0},{\"t\":4.7,\"x\":0.0,\"y\":0.0},{\"t\":4.8,\"x\":0.0,\"y\":0.0},{\"t\":4.9,\"x\":0.0,\"y\":0.0},{\"t\":5.0,\"x\":0.0,\"y\":0.0}]}",
+      "generated_tokens": 915,
+      "generation_elapsed_s": 179.079006521
+    },
+    {
+      "case": "forward_5",
+      "prediction_status": "invalid_output",
+      "complete_point_fragments": 49,
+      "mismatch_indices": [],
+      "first_fragments": [
+        {
+          "t": 0.1,
+          "x": 0.5,
+          "y": 0.0
+        },
+        {
+          "t": 0.2,
+          "x": 1.0,
+          "y": 0.0
+        },
+        {
+          "t": 0.3,
+          "x": 1.5,
+          "y": 0.0
+        }
+      ],
+      "last_fragment": {
+        "t": 4.9,
+        "x": 24.5,
+        "y": 0.0
+      },
+      "raw_tail": ",\"x\":23.0,\"y\":0.0},{\"t\":4.7,\"x\":23.5,\"y\":0.0},{\"t\":4.8,\"x\":24.0,\"y\":0.0},{\"t\":4.9,\"x\":24.5,\"y\":0.0},{\"t\":5.0,\"x\":25.0,\"y",
+      "generated_tokens": 931,
+      "generation_elapsed_s": 180.19095590799998
+    },
+    {
+      "case": "forward_15",
+      "prediction_status": "invalid_output",
+      "complete_point_fragments": 48,
+      "mismatch_indices": [],
+      "first_fragments": [
+        {
+          "t": 0.1,
+          "x": 1.5,
+          "y": 0.0
+        },
+        {
+          "t": 0.2,
+          "x": 3.0,
+          "y": 0.0
+        },
+        {
+          "t": 0.3,
+          "x": 4.5,
+          "y": 0.0
+        }
+      ],
+      "last_fragment": {
+        "t": 4.8,
+        "x": 72.0,
+        "y": 0.0
+      },
+      "raw_tail": "4.5,\"x\":67.5,\"y\":0.0},{\"t\":4.6,\"x\":69.0,\"y\":0.0},{\"t\":4.7,\"x\":70.5,\"y\":0.0},{\"t\":4.8,\"x\":72.0,\"y\":0.0},{\"t\":4.9,\"x\":73.5",
+      "generated_tokens": 923,
+      "generation_elapsed_s": 180.15998569400006
+    },
+    {
+      "case": "left_5",
+      "prediction_status": "invalid_output",
+      "complete_point_fragments": 46,
+      "mismatch_indices": [],
+      "first_fragments": [
+        {
+          "t": 0.1,
+          "x": 0.0,
+          "y": 0.5
+        },
+        {
+          "t": 0.2,
+          "x": 0.0,
+          "y": 1.0
+        },
+        {
+          "t": 0.3,
+          "x": 0.0,
+          "y": 1.5
+        }
+      ],
+      "last_fragment": {
+        "t": 4.6,
+        "x": 0.0,
+        "y": 23.0
+      },
+      "raw_tail": "\":0.0,\"y\":21.5},{\"t\":4.4,\"x\":0.0,\"y\":22.0},{\"t\":4.5,\"x\":0.0,\"y\":22.5},{\"t\":4.6,\"x\":0.0,\"y\":23.0},{\"t\":4.7,\"x\":0.0,\"y\":23",
+      "generated_tokens": 922,
+      "generation_elapsed_s": 180.14519490299995
+    },
+    {
+      "case": "right_5",
+      "prediction_status": "invalid_output",
+      "complete_point_fragments": 47,
+      "mismatch_indices": [],
+      "first_fragments": [
+        {
+          "t": 0.1,
+          "x": 0.0,
+          "y": -0.5
+        },
+        {
+          "t": 0.2,
+          "x": 0.0,
+          "y": -1.0
+        },
+        {
+          "t": 0.3,
+          "x": 0.0,
+          "y": -1.5
+        }
+      ],
+      "last_fragment": {
+        "t": 4.7,
+        "x": 0.0,
+        "y": -23.5
+      },
+      "raw_tail": "1.5},{\"t\":4.4,\"x\":0.0,\"y\":-22.0},{\"t\":4.5,\"x\":0.0,\"y\":-22.5},{\"t\":4.6,\"x\":0.0,\"y\":-23.0},{\"t\":4.7,\"x\":0.0,\"y\":-23.5},{\"t",
+      "generated_tokens": 927,
+      "generation_elapsed_s": 180.19619165699987
+    },
+    {
+      "case": "diagonal_3_4",
+      "prediction_status": "invalid_output",
+      "complete_point_fragments": 46,
+      "mismatch_indices": [],
+      "first_fragments": [
+        {
+          "t": 0.1,
+          "x": 0.3,
+          "y": 0.4
+        },
+        {
+          "t": 0.2,
+          "x": 0.6,
+          "y": 0.8
+        },
+        {
+          "t": 0.3,
+          "x": 0.9,
+          "y": 1.2
+        }
+      ],
+      "last_fragment": {
+        "t": 4.6,
+        "x": 13.8,
+        "y": 18.4
+      },
+      "raw_tail": ".3,\"x\":12.9,\"y\":17.2},{\"t\":4.4,\"x\":13.2,\"y\":17.6},{\"t\":4.5,\"x\":13.5,\"y\":18.0},{\"t\":4.6,\"x\":13.8,\"y\":18.4},{\"t\":4.7,\"x\":1",
+      "generated_tokens": 923,
+      "generation_elapsed_s": 180.02491643500002
+    }
+  ],
+  "moving_complete_fragments": 236,
+  "moving_fragment_mismatches": 0
+}
