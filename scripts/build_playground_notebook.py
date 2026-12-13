@@ -74,7 +74,7 @@ print('DNS preflight passed', flush=True)
 PACKAGE_PINS = {'google-cloud-storage': '3.17.1', 'google-crc32c': '1.9.0',
                 'transformers': '5.2.0', 'accelerate': '1.11.0',
                 'bitsandbytes': '0.49.2', 'huggingface-hub': '1.3.0',
-                'lm-format-enforcer': '0.11.3', 'pydantic': '2.12.3'}
+                'pydantic': '2.12.3'}
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q',
                 '--disable-pip-version-check', '--retries', '1', '--timeout', '20',
                 *[f'{name}=={version}' for name, version in PACKAGE_PINS.items()]],
@@ -135,7 +135,7 @@ torch.cuda.manual_seed_all(17)
 from huggingface_hub import HfApi
 MODEL_REVISION = HfApi().model_info('Qwen/Qwen3.5-9B').sha
 GENERATION = {'model_id': 'Qwen/Qwen3.5-9B', 'revision': MODEL_REVISION,
-              'max_input_tokens': 8192, 'max_new_tokens': 2048, 'max_time_s': 240.0,
+              'max_input_tokens': 8192, 'max_new_tokens': 4096, 'max_time_s': 240.0,
               'prefill_chunk_size': 512, 'enforce_output_schema': False,
               'load_in_4bit': True,  # NF4, same proven path as V7
               'device_map': 'auto',  # split across both T4s; single-card peak OOMs at 14.5 GiB
@@ -434,14 +434,26 @@ print(raw_response)
 ''')
     add('markdown', '''
 ## Разбор: строгая валидация 50 точек, без ремонта
+
+Нет валидного JSON — ячейка не падает, а печатает вероятную причину (обрыв по
+токенам посреди thinking или ответ без JSON). График ниже тогда строится без
+линии предсказания.
 ''')
     add('code', '''
-start = raw_response.index('{')
-obj, _ = json.JSONDecoder().raw_decode(raw_response, start)
-prediction, error = parse_trajectory(json.dumps(obj))
-assert error is None, f'Invalid waypoints: {error}'
-print('first points:', [tuple(round(v, 2) for v in p) for p in prediction.waypoints[:5]])
-print('last point:', tuple(round(v, 2) for v in prediction.waypoints[-1]))
+extracted = extract_reasoned_json(raw_response)
+prediction = None
+if extracted is None:
+    if len(generated) >= GENERATION['max_new_tokens']:
+        print('NO VALID WAYPOINTS JSON: token budget exhausted mid-answer '
+              f'({len(generated)} tokens); thinking likely consumed the budget')
+    else:
+        print('NO VALID WAYPOINTS JSON: model answered without a valid 50-point object '
+              f'({len(generated)} tokens)')
+else:
+    prediction, error = parse_trajectory(extracted)
+    assert error is None, f'Invalid waypoints: {error}'
+    print('first points:', [tuple(round(v, 2) for v in p) for p in prediction.waypoints[:5]])
+    print('last point:', tuple(round(v, 2) for v in prediction.waypoints[-1]))
 print('GT last point:', tuple(round(v, 2) for v in target.waypoints[-1]),
       'valid:', all(target.valid))
 ''')
@@ -475,8 +487,9 @@ if neighbors:
                c='red', s=14, marker='s', label='neighbors now')
 ax.plot([p[0] for p in target.waypoints], [p[1] for p in target.waypoints],
         'g-o', markersize=2, label='GT future')
-ax.plot([p[0] for p in prediction.waypoints], [p[1] for p in prediction.waypoints],
-        color='orange', marker='x', markersize=2, label='LM prediction')
+if prediction is not None:
+    ax.plot([p[0] for p in prediction.waypoints], [p[1] for p in prediction.waypoints],
+            color='orange', marker='x', markersize=2, label='LM prediction')
 for method, style in [(predict_cv, '--'), (predict_ctrv, '-.')]:
     baseline = method(observation)
     ax.plot([p[0] for p in baseline.waypoints], [p[1] for p in baseline.waypoints],

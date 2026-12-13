@@ -8,7 +8,7 @@ import math
 import re
 
 from src.data.womd_dataset import Observation
-from src.models.hybrid_zero_shot import HYBRID_OUTPUT_INSTRUCTION, hybrid_output_model
+from src.models.zero_shot import parse_trajectory
 
 LANE_TYPES = (1, 2, 3)
 
@@ -26,6 +26,8 @@ vehicle ("ego") for the next 5 seconds from the observed scene in the user messa
 SCENE FORMAT
 - Coordinates: CURRENT ego frame, x forward, y left, meters. Your current position
   is the origin; that does not mean you are stationary.
+- Sign convention: positive y, positive body yaw and positive yaw rate all mean
+  left; negative means right.
 - Null means unobserved, not zero.
 - Map entities are ordered polylines; "yours" marks your current lane, "controls"
   links a traffic light to a lane.
@@ -43,7 +45,8 @@ RULES
   geometry, other actors and signals.
 - Move smoothly: each next point continues the measured motion, no jumps.
 - Fifty points at [0,0] mean staying in place; that is allowed only when the
-  scene warrants a stop. Do not invent a stop or a turn without scene evidence.'''
+  scene warrants a stop. Do not invent a stop or a turn without scene evidence.
+- Be brief: do not restate the scene or re-derive these conventions; decide.'''
 
 
 def with_compact_system(messages: list[dict]) -> list[dict]:
@@ -51,15 +54,6 @@ def with_compact_system(messages: list[dict]) -> list[dict]:
     result = [dict(message) for message in messages]
     result[0]['content'] = COMPACT_SYSTEM
     return result
-
-ROLE_SENTENCE = ('You are the motion planner of a self-driving car. '
-                 '"Ego" is your own vehicle; predict its future motion.')
-
-REASONING_OUTPUT_INSTRUCTION = '''First write 2-3 short sentences explaining the planned motion from the
-observed scene and the route intent. Then, on a new line, return ONLY the compact JSON object
-{"speed_mps":NUMBER,"curvature_1pm":NUMBER} with the same meaning as before: nonnegative speed
-in meters per second and signed curvature in 1/meter for the entire next five seconds.'''
-
 
 def derived_motion_summary(observation: Observation) -> dict:
     """Offload arithmetic the LLM is bad at: accel, yaw rate, lane offset."""
@@ -89,22 +83,6 @@ def derived_motion_summary(observation: Observation) -> dict:
             offset = (direction[0] * xyz[1] - direction[1] * xyz[0]) / norm
     return {'accel_mps2': round(accel, 2), 'yaw_rate_degps': round(math.degrees(yaw_rate), 2),
             'lane_offset_m': None if offset is None else round(offset, 2)}
-
-
-def with_role_prompt(messages: list[dict]) -> list[dict]:
-    """State the self-driving role; the word "ego" alone is undefined jargon."""
-    result = [dict(message) for message in messages]
-    result[0]['content'] = ROLE_SENTENCE + '\n' + result[0]['content']
-    return result
-
-
-def with_reasoning_output(messages: list[dict]) -> list[dict]:
-    """Ask for 2-3 rationale sentences before the same motion JSON."""
-    result = [dict(message) for message in messages]
-    assert result[0]['content'].count(HYBRID_OUTPUT_INSTRUCTION) == 1
-    result[0]['content'] = result[0]['content'].replace(HYBRID_OUTPUT_INSTRUCTION,
-                                                        REASONING_OUTPUT_INSTRUCTION)
-    return result
 
 
 def _user_payload(content: str) -> tuple[str, dict, str]:
@@ -231,18 +209,16 @@ def with_entities(messages: list[dict]) -> list[dict]:
 
 
 def extract_reasoned_json(text: str) -> str | None:
-    """Find the motion JSON anywhere in free text; return None when absent."""
-    number = r'-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?'
-    pattern = re.compile(re.escape('{"speed_mps":') + number
-                         + re.escape(',"curvature_1pm":') + number + re.escape('}'))
-    match = pattern.search(text)
-    if match is None:
-        return None
-    try:
-        hybrid_output_model().model_validate_json(match.group(0))
-    except ValueError:
-        return None
-    return match.group(0)
+    """Find a valid 50-point waypoints JSON anywhere in free text; None when absent."""
+    for match in re.finditer(r'\{', text):
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(text, match.start())
+        except ValueError:
+            continue
+        _, error = parse_trajectory(json.dumps(obj))
+        if error is None:
+            return json.dumps(obj)
+    return None
 
 
 def ego_lane_light_note(observation: Observation) -> str:

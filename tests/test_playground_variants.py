@@ -4,10 +4,8 @@ import math
 import unittest
 
 from src.data.womd_dataset import build_observation
-from src.models.hybrid_zero_shot import HYBRID_OUTPUT_INSTRUCTION, hybrid_output_model
-from src.models.playground_variants import (ROLE_SENTENCE, derived_motion_summary,
-                                            ego_lane_light_note, extract_reasoned_json,
-                                            with_reasoning_output, with_role_prompt)
+from src.models.playground_variants import (derived_motion_summary, ego_lane_light_note,
+                                            extract_reasoned_json)
 
 
 def example_features() -> dict:
@@ -58,18 +56,8 @@ class DerivedMotionTests(unittest.TestCase):
 
 class PromptVariantTests(unittest.TestCase):
     def messages(self) -> list[dict]:
-        return [{'role': 'system', 'content': 'BASE\n' + HYBRID_OUTPUT_INSTRUCTION},
+        return [{'role': 'system', 'content': 'BASE'},
                 {'role': 'user', 'content': 'u'}]
-
-    def test_role_prompt_prepends_once(self):
-        result = with_role_prompt(self.messages())
-        self.assertTrue(result[0]['content'].startswith(ROLE_SENTENCE))
-        self.assertEqual(result[0]['content'].count('BASE'), 1)
-
-    def test_reasoning_replaces_output_and_extracts(self):
-        result = with_reasoning_output(self.messages())
-        self.assertNotIn(HYBRID_OUTPUT_INSTRUCTION, result[0]['content'])
-        self.assertIn('2-3 short sentences', result[0]['content'])
 
     def test_decoded_labels(self):
         from src.models.playground_variants import with_decoded_labels
@@ -136,14 +124,12 @@ class PromptVariantTests(unittest.TestCase):
         self.assertEqual(result[1], self.messages()[1])
 
     def test_extract_reasoned_json(self):
-        text = ('The lead car brakes, so I slow down. Turn is near.\n'
-                '{"speed_mps":8.1,"curvature_1pm":0.01}')
-        found = extract_reasoned_json(text)
-        self.assertIsNotNone(found)
-        parsed = hybrid_output_model().model_validate_json(found)
-        self.assertEqual((parsed.speed_mps, parsed.curvature_1pm), (8.1, 0.01))
+        waypoints = json.dumps({"waypoints": [[round(i * 0.5, 2), 0.0] for i in range(50)]})
+        found = extract_reasoned_json('Some reasoning about the scene.\n' + waypoints)
+        self.assertEqual(found, waypoints)
         self.assertIsNone(extract_reasoned_json('no json here'))
-        self.assertIsNone(extract_reasoned_json('{"speed_mps":-1.0,"curvature_1pm":0.0}'))
+        self.assertIsNone(extract_reasoned_json('{"waypoints":[[1.0,2.0]]}'))  # wrong horizon
+        self.assertIsNone(extract_reasoned_json('{"speed_mps":8.1,"curvature_1pm":0.01}'))
 
 
 class LightLaneNoteTests(unittest.TestCase):
