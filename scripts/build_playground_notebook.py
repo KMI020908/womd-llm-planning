@@ -85,7 +85,7 @@ print('Pinned package installation verified', flush=True)
 ''')
     add('code', '''
 import os
-os.environ['HF_HOME'] = '/kaggle/working/hf_cache'  # /tmp is RAM-backed on Kaggle; the 19 GB cache OOMs the kernel
+os.environ['HF_HOME'] = '/tmp/womd_hf_cache'
 os.environ['HF_HUB_DISABLE_XET'] = '1'  # classic streaming download; Xet buffers chunks in RAM and OOMs the kernel
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
@@ -251,7 +251,7 @@ else:
                     return int(line.split()[1]) / 1024**2
         return -1.0
     print(f'RAM free before load: {ram_free_gb():.1f} GB', flush=True)
-    assert shutil.disk_usage('/kaggle/working').free > 32 * 1024**3, 'Need at least 32 GiB for model cache'
+    assert shutil.disk_usage('/tmp').free > 22 * 1024**3, 'Need at least 22 GiB for model cache'
     model_load_start = time.perf_counter()
     print('step 1/4: from_pretrained ...', flush=True)
     planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))
@@ -268,7 +268,6 @@ else:
     torch.cuda.synchronize()
     print(f'step 4/4: RAM free {ram_free_gb():.1f} GB; '
           f'VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB', flush=True)
-    shutil.rmtree(os.environ['HF_HOME'], ignore_errors=True)  # keep outputs clean; weights are in VRAM now
     print(f'model load: {model_load_s:.1f} s; peak allocated: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB')
 ''')
     add('markdown', '''
