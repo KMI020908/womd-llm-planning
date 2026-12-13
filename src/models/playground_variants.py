@@ -74,10 +74,22 @@ def with_reasoning_output(messages: list[dict]) -> list[dict]:
     return result
 
 
+def _user_payload(content: str) -> tuple[str, dict, str]:
+    """Split the scene JSON from its instruction prefix and motion suffix."""
+    index = content.index('{')
+    payload, end = json.JSONDecoder().raw_decode(content, index)
+    return content[:index], payload, content[end:]
+
+
+def _dump_payload(prefix: str, payload: dict, suffix: str) -> str:
+    return (prefix + json.dumps(payload, ensure_ascii=True, allow_nan=False,
+                                separators=(',', ':')) + suffix)
+
+
 def with_decoded_labels(messages: list[dict]) -> list[dict]:
     """Write label names into the scene JSON and drop the code legend from system."""
     result = [dict(message) for message in messages]
-    payload = json.loads(result[1]['content'])
+    prefix, payload, suffix = _user_payload(result[1]['content'])
     for row in payload.get('neighbors', []):
         row['type'] = AGENT_TYPE_NAMES.get(row['type'], row['type'])
     for row in payload.get('map_points', []):
@@ -86,11 +98,102 @@ def with_decoded_labels(messages: list[dict]) -> list[dict]:
         for entry in history:
             if entry is not None:
                 entry[1] = LIGHT_STATE_NAMES.get(entry[1], entry[1])
-    result[1]['content'] = json.dumps(payload, ensure_ascii=True, allow_nan=False,
-                                      separators=(',', ':'))
+    result[1]['content'] = _dump_payload(prefix, payload, suffix)
     lines = result[0]['content'].split('\n')
     result[0]['content'] = '\n'.join(line for line in lines
                                      if not line.startswith(LEGEND_PREFIXES))
+    return result
+
+
+LINE_TYPES = {'freeway_lane', 'lane', 'bike_lane', 'road_edge'}
+ENTITY_MAX_GAP_M = 3.0       # larger gap splits one feature into separate segments
+ENTITY_MAX_POINTS = 20       # decimate longer polylines, keep endpoints
+
+
+def _chain(points: list[tuple[float, float]]) -> list[list[tuple[float, float]]]:
+    """Greedy nearest-neighbour chains; a gap over ENTITY_MAX_GAP_M starts a segment."""
+    remaining = sorted(points)  # deterministic start
+    segments = []
+    current = [remaining.pop(0)]
+    while remaining:
+        tail = current[-1]
+        nearest = min(remaining, key=lambda p: math.dist(tail, p))
+        if math.dist(tail, nearest) > ENTITY_MAX_GAP_M:
+            segments.append(current)
+            current = [remaining.pop(remaining.index(nearest))]
+        else:
+            current.append(nearest)
+            remaining.remove(nearest)
+    segments.append(current)
+    return segments
+
+
+def _decimate(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    if len(points) <= ENTITY_MAX_POINTS:
+        return points
+    step = (len(points) - 1) / (ENTITY_MAX_POINTS - 1)
+    return [points[round(i * step)] for i in range(ENTITY_MAX_POINTS)]
+
+
+def with_entities(messages: list[dict]) -> list[dict]:
+    """Replace sparse map samples with named polyline/point entities."""
+    result = [dict(message) for message in messages]
+    prefix, payload, suffix = _user_payload(result[1]['content'])
+    groups: dict[str, list] = {}
+    for row in payload.get('map_points', []):
+        name = MAP_TYPE_NAMES.get(row[1], row[1])
+        groups.setdefault(row[0], []).append((name, (row[2], row[3])))
+    entities = []
+    lane_names: dict[str, str] = {}
+    origin_dist = lambda pts: min(math.hypot(*p) for p in pts)
+    line_index = 0
+    for feature, rows in sorted(groups.items(), key=lambda kv: origin_dist([p for _, p in kv[1]])):
+        etype = rows[0][0]
+        if etype in LINE_TYPES:
+            points = [p for _, p in rows]
+            for segment in _chain(points):
+                kept = _decimate(segment)
+                length = sum(math.dist(a, b) for a, b in zip(segment, segment[1:]))
+                line_index += 1
+                name = f'{etype}{line_index}'
+                # shortcut: a split feature's light points at the first segment; fine near ego
+                lane_names.setdefault(feature, name)
+                entities.append({'entity': etype, 'name': name,
+                                 'points': [[round(x, 2), round(y, 2)] for x, y in kept],
+                                 'length_m': round(length, 1),
+                                 '_dist': origin_dist(segment)})
+        else:
+            cx = sum(p[0] for _, p in rows) / len(rows)
+            cy = sum(p[1] for _, p in rows) / len(rows)
+            entities.append({'entity': etype, 'at': [round(cx, 2), round(cy, 2)]})
+    lane_like = [e for e in entities if e.get('entity') in ('freeway_lane', 'lane', 'bike_lane')]
+    if lane_like:
+        nearest = min(lane_like, key=lambda e: e['_dist'])
+        nearest['yours'] = True
+    for entity in entities:
+        entity.pop('_dist', None)
+    for history in payload.get('light_histories', []):
+        observed = [entry for entry in history if entry is not None]
+        if not observed:
+            continue
+        latest = observed[-1]
+        state = LIGHT_STATE_NAMES.get(latest[1], latest[1])
+        light = {'entity': 'traffic_light', 'state': state,
+                 'at': [round(latest[2], 2), round(latest[3], 2)]}
+        if latest[0] in lane_names:
+            light['controls'] = lane_names[latest[0]]
+        entities.append(light)
+    for key in ('map_columns', 'map_points', 'light_columns', 'light_histories'):
+        payload.pop(key, None)
+    payload['map_entities'] = entities
+    result[1]['content'] = _dump_payload(prefix, payload, suffix)
+    system = result[0]['content']
+    for sentence in (' All map feature and controlled-lane IDs are categorical labels.',
+                     'Map points are sparse samples; their order does not establish connectivity.\n'):
+        assert sentence in system, sentence
+        system = system.replace(sentence, '')
+    result[0]['content'] = system + ('\nMap entities are ordered polylines in the same ego frame; '
+                                     '"yours" marks your current lane, "controls" links a light to it.')
     return result
 
 

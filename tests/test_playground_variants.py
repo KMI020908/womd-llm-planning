@@ -76,16 +76,54 @@ class PromptVariantTests(unittest.TestCase):
         messages = [{'role': 'system', 'content':
                      'Header.\nMap types: 1 freeway lane.\nAgent types: 1 vehicle.\n'
                      'Traffic lights: 6 go.\nTail.'},
-                    {'role': 'user', 'content': json.dumps({
+                    {'role': 'user', 'content': 'Predict the next 5 seconds from this observed scene:\n'
+                     + json.dumps({
                         'neighbors': [{'type': 1, 'history': []}, {'type': 9, 'history': []}],
                         'map_points': [['feature_1', 2, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]],
                         'light_histories': [[['feature_2', 6, 0.0, 0.0, 0.0], None]]})}]
         result = with_decoded_labels(messages)
-        payload = json.loads(result[1]['content'])
+        payload = json.loads(result[1]['content'][result[1]['content'].index('{'):])
         self.assertEqual([n['type'] for n in payload['neighbors']], ['vehicle', 9])
         self.assertEqual(payload['map_points'][0][1], 'lane')
         self.assertEqual(payload['light_histories'][0][0][1], 'go')
         self.assertEqual(result[0]['content'], 'Header.\nTail.')
+
+    def test_entities_replace_sparse_samples(self):
+        from src.models.playground_variants import with_entities
+        system = ('Header. All map feature and controlled-lane IDs are categorical labels.\n'
+                  'Map points are sparse samples; their order does not establish connectivity.\n'
+                  'Tail.')
+        messages = [{'role': 'system', 'content': system},
+                    {'role': 'user', 'content': 'Predict the next 5 seconds from this observed scene:\n'
+                     + json.dumps({
+                        'map_columns': ['id', 'type', 'x', 'y', 'z', 'dx', 'dy', 'dz'],
+                        'map_points': [
+                            ['feature_1', 2, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0],   # shuffled order
+                            ['feature_1', 2, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+                            ['feature_1', 2, 0.0, 2.0, 0.0, 0.0, 1.0, 0.0],
+                            ['feature_1', 2, 0.0, 10.0, 0.0, 0.0, 1.0, 0.0],  # 8 m gap: new segment
+                            ['feature_2', 17, 10.0, 5.0, 0.0, 0.0, 0.0, 0.0],
+                            ['feature_2', 17, 11.0, 5.0, 0.0, 0.0, 0.0, 0.0]],
+                        'light_columns': ['lane_id', 'state', 'x', 'y', 'z'],
+                        'light_histories': [[['feature_1', 6, 0.5, 4.0, 0.0], None]]})}]
+        result = with_entities(messages)
+        payload = json.loads(result[1]['content'][result[1]['content'].index('{'):])
+        self.assertNotIn('map_points', payload)
+        self.assertNotIn('light_histories', payload)
+        entities = payload['map_entities']
+        lane = next(e for e in entities if e['entity'] == 'lane' and len(e['points']) == 3)
+        self.assertEqual(lane['points'], [[0.0, 0.0], [0.0, 2.0], [0.0, 4.0]])
+        self.assertEqual(lane['length_m'], 4.0)
+        self.assertTrue(lane['yours'])
+        second = next(e for e in entities if e['entity'] == 'lane' and len(e['points']) == 1)
+        self.assertEqual(second['name'], 'lane2')
+        stop = next(e for e in entities if e['entity'] == 'stop_sign')
+        self.assertEqual(stop['at'], [10.5, 5.0])
+        light = next(e for e in entities if e['entity'] == 'traffic_light')
+        self.assertEqual((light['state'], light['controls']), ('go', 'lane1'))
+        self.assertNotIn('categorical labels', result[0]['content'])
+        self.assertNotIn('sparse samples', result[0]['content'])
+        self.assertIn('ordered polylines', result[0]['content'])
 
     def test_extract_reasoned_json(self):
         text = ('The lead car brakes, so I slow down. Turn is near.\n'
