@@ -40,19 +40,25 @@ def build_notebook() -> None:
 # 06 · Песочница входа: один сценарий WOMD, ручные ручки, глазами
 
 **Exploratory — это не версия, не gate и не результат.** Один сценарий dev-шарда,
-Qwen2.5-14B-Instruct frozen NF4, greedy. Цель — видеть весь поток:
-какой текст читает модель, что она генерирует, во что это декодируется.
-Метрик по выборке здесь нет и быть не должно.
+frozen NF4, greedy. Цель — видеть весь поток: какой текст читает модель, что она
+генерирует, во что это декодируется. Метрик по выборке здесь нет и быть не должно.
 
-Ручки в ячейке PLAYGROUND: интент маршрута (oracle-route, динамика очищена),
-производные движения, роль self-driving в системном промпте, короткий ризонинг
-(ослабляет строгий формат), пометка светофора своей полосы, имена вместо кодов,
-сущности карты вместо россыпи точек, компактный системный промпт (несовместим
-с ризонингом — ризонинг включать только при выключенном compact). История WOMD
-фиксирована на 1 с (10 шагов) — увеличить её в этом датасете нельзя.
+Два блока. **Одноразовый** (сверху вниз один раз за сессию): установка, конфиг,
+код, авторизация, шард, сканер поворотов, модель. **Итеративный** (помечен ниже):
+сценарий → маршрут → INPUT → токены → генерация → разбор → график. Его и
+перезапускаешь целиком при смене ручек или record_index — шард и модель уже на
+месте, перекачки не будет.
 
-Только GPU T4 ×2 + Internet. Сырые WOMD и веса живут в /tmp, сценарий удаляется
-после чтения. Запуск — по явной команде пользователя.
+Ручки в ячейке PLAYGROUND: модель (model_id/model_revision, по умолчанию
+Qwen2.5-14B; 'Qwen/Qwen3-14B' работает, revision подставится сам), интент
+маршрута (oracle-route, динамика очищена), производные движения, роль
+self-driving, короткий ризонинг (ослабляет строгий формат; несовместим с
+compact system), пометка светофора своей полосы, имена вместо кодов, сущности
+карты вместо россыпи точек, компактный системный промпт, радиус соседей.
+История WOMD фиксирована на 1 с (10 шагов) — увеличить её нельзя.
+
+Только GPU T4 ×2 + Internet. Сырые WOMD и веса живут в /tmp до конца сессии.
+Запуск — по явной команде пользователя.
 ''')
     add('code', '''
 import subprocess
@@ -108,30 +114,41 @@ torch.manual_seed(17)
 torch.cuda.manual_seed_all(17)
 ''')
     add('markdown', '''
-## Ручки
+## Ручки и конфиг
 
-Меняй и перезапускай ячейки ниже начиная со сценария. `record_index` — индекс
+Меняешь здесь; применяются в итеративном блоке внизу. `record_index` — индекс
 записи в dev-шарде validation-00001 (первые 30 dev-сценариев протокола seed67
-лежат по индексам из списка ниже).
+лежат по индексам из списка ниже). Смена model_id перезагружает модель один раз
+(веса другой модели докачаются в /tmp при первом переключении).
 ''')
     add('code', 'PLAYGROUND = ' + repr({
-        'record_index': first30[0],
+        'record_index': 264,
+        'model_id': 'Qwen/Qwen2.5-14B-Instruct',
+        'model_revision': None,
         'use_intent': True,
         'use_derived_motion': True,
         'use_role_prompt': True,
-        'use_reasoning': False,
+        'use_reasoning': True,
         'use_light_lane_tag': True,
         'use_decoded_labels': True,
         'use_entities': True,
-        'use_compact_system': True,
+        'use_compact_system': False,
         'neighbor_radius_m': 50.0,
         'show_route_geometry': True,
-    }) + '\nGENERATION = ' + repr(model)
-        + '\nSCENE = {**' + repr(scene) + ", 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}"
-        + '\nSOURCE_INFO = json.loads(' + repr(json.dumps(source)) + ')'
-        + '\nDEV_FIRST30_INDICES = ' + repr(first30)
-        + '\nCODE_SHA256 = ' + repr(hashes)
-        + '\nprint("Dev first30 record indices:", DEV_FIRST30_INDICES)\n')
+    }) + '''
+from huggingface_hub import HfApi
+GENERATION_BASE = ''' + repr(model) + '''
+MODEL_REVISION = (PLAYGROUND['model_revision']
+                  or HfApi().model_info(PLAYGROUND['model_id']).sha)
+GENERATION = {**GENERATION_BASE, 'model_id': PLAYGROUND['model_id'],
+              'revision': MODEL_REVISION}
+SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
+SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
+DEV_FIRST30_INDICES = ''' + repr(first30) + '''
+CODE_SHA256 = ''' + repr(hashes) + '''
+print('model:', GENERATION['model_id'], '@', MODEL_REVISION[:12])
+print('Dev first30 record indices:', DEV_FIRST30_INDICES)
+''')
     for path in MODULES:
         source_text = '\n'.join(line for line in (ROOT / path).read_text().splitlines()
                                 if not line.startswith('from src.')) + '\n'
@@ -155,10 +172,11 @@ assert build_intent(_turn) == 'in 30 m turn left'
 print('route_paths / route_intent smoke asserts OK')
 ''')
     add('markdown', '''
-## Доступ к WOMD и один сценарий
+## Доступ к WOMD и шард (один раз за сессию)
 
-Авторизация пользователем уже подключена к этому аккаунту Kaggle. Шард скачивается
-в /tmp, сверяется по размеру и CRC32C, читается до record_index и удаляется.
+Авторизация пользователем уже подключена к этому аккаунту Kaggle. Шард
+скачивается в /tmp, сверяется по размеру и CRC32C и остаётся там до конца
+сессии — итеративный блок читает из него сценарии без перекачки.
 ''')
     previous = json.loads((ROOT / 'notebooks/01_dataset_api.ipynb').read_text())
     auth = next(''.join(c['source']) for c in previous['cells']
@@ -181,17 +199,74 @@ def file_crc32c(path: Path) -> str:
     return base64.b64encode(checksum.digest()).decode('ascii')
 
 src = SOURCE_INFO[0]
-with tempfile.TemporaryDirectory(prefix='womd_playground_', dir='/tmp') as directory:
-    assert shutil.disk_usage(directory).free > src['bytes'] + 512 * 1024**2
-    shard = Path(directory) / 'dev.tfrecord'
+SHARD = Path('/tmp/womd_playground_dev.tfrecord')
+if not SHARD.exists():
+    assert shutil.disk_usage('/tmp').free > src['bytes'] + 512 * 1024**2
     blob = storage_client.bucket(src['bucket']).blob(src['object'], generation=int(src['generation']))
-    blob.download_to_filename(str(shard), checksum='crc32c')
-    assert shard.stat().st_size == src['bytes'] and file_crc32c(shard) == src['crc32c']
-    records = iter_tfrecord_features(str(shard), PLAYGROUND['record_index'] + 1)
-    raw = None
-    for raw in records:
-        pass
-    records.close()
+    blob.download_to_filename(str(SHARD), checksum='crc32c')
+assert SHARD.stat().st_size == src['bytes'] and file_crc32c(SHARD) == src['crc32c']
+print('dev shard ready:', SHARD, SHARD.stat().st_size, 'bytes')
+''')
+    add('markdown', '''
+## Сканер поворотов (необязательная ячейка)
+
+Пробегает весь dev-шард и для каждого сценария считает изменение курса по
+GT-будущему (5 с). Запусти, чтобы выбрать `record_index` с реальным поворотом.
+''')
+    add('code', '''
+scan = []
+for index, raw in enumerate(iter_tfrecord_features(str(SHARD), src['records'])):
+    observation, frame = build_observation(raw)
+    target = build_target(raw, observation.ego_index, len(observation.agents.valid),
+                          frame, ProtocolConfig())
+    pts = [xy for xy, ok in zip(target.waypoints, target.valid) if ok]
+    headings = [math.atan2(b[1] - a[1], b[0] - a[0])
+                for a, b in zip(pts, pts[1:]) if math.dist(a, b) > 0.05]
+    if headings:
+        delta = headings[-1] - headings[0]
+        turn = math.degrees(math.atan2(math.sin(delta), math.cos(delta)))
+    else:
+        turn = 0.0
+    path_m = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+    scan.append((index, turn, path_m))
+scan.sort(key=lambda row: -abs(row[1]))
+print('top turns over the 5 s GT horizon (* = dev first30):')
+for index, turn, path_m in scan[:15]:
+    mark = '*' if index in DEV_FIRST30_INDICES else ' '
+    print(f'{mark} record {index}: turn {turn:+.0f} deg, path {path_m:.1f} m')
+''')
+    add('markdown', '''
+## Модель (frozen NF4, greedy; один раз на выбранную модель)
+''')
+    add('code', '''
+requested = (GENERATION['model_id'], GENERATION['revision'])
+if 'planner' in dir() and getattr(planner, '_requested', None) == requested:
+    print('model already loaded, reuse:', requested[0])
+else:
+    if 'planner' in dir():
+        del planner
+        torch.cuda.empty_cache()
+    assert shutil.disk_usage('/tmp').free > 32 * 1024**3, 'Need at least 32 GiB for model cache'
+    model_load_start = time.perf_counter()
+    planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))
+    planner._requested = requested
+    model_load_s = time.perf_counter() - model_load_start
+    assert not planner.model.training and not any(p.requires_grad for p in planner.model.parameters())
+    planner.warmup()
+    print(f'model load: {model_load_s:.1f} s; peak allocated: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB')
+''')
+    add('markdown', '''
+## Итеративный блок — запускать отсюда и вниз
+
+Сюда возвращаешься при смене record_index или ручек: выдели следующую ячейку и
+Run → Run After. Шард и модель уже в памяти, повторной загрузки не будет.
+''')
+    add('code', '''
+records = iter_tfrecord_features(str(SHARD), PLAYGROUND['record_index'] + 1)
+raw = None
+for raw in records:
+    pass
+records.close()
 assert raw is not None and 'path_samples/on_route' in raw, 'Scenario must contain path_samples'
 observation, frame = build_observation(raw)
 config = ProtocolConfig()
@@ -205,41 +280,6 @@ scenario_key = hashlib.sha256(raw['scenario/id'][0]).hexdigest()
 print('record_index:', PLAYGROUND['record_index'], '; scenario_key:', scenario_key[:16])
 print(f'current speed: {speed_now:.2f} m/s; GT displacement over 5 s: {gt_displacement:.2f} m')
 print('agents:', sum(any(m) for m in observation.agents.valid), '; map points:', sum(observation.roadgraph.valid))
-''')
-    add('markdown', '''
-## Сканер поворотов (необязательная ячейка)
-
-Пробегает весь dev-шард и для каждого сценария считает изменение курса по
-GT-будущему (5 с). Запусти, чтобы выбрать `record_index` с реальным поворотом.
-''')
-    add('code', '''
-config = ProtocolConfig()
-scan = []
-src = SOURCE_INFO[0]
-with tempfile.TemporaryDirectory(prefix='womd_scan_', dir='/tmp') as directory:
-    assert shutil.disk_usage(directory).free > src['bytes'] + 512 * 1024**2
-    shard = Path(directory) / 'dev.tfrecord'
-    blob = storage_client.bucket(src['bucket']).blob(src['object'], generation=int(src['generation']))
-    blob.download_to_filename(str(shard), checksum='crc32c')
-    assert shard.stat().st_size == src['bytes'] and file_crc32c(shard) == src['crc32c']
-    for index, raw in enumerate(iter_tfrecord_features(str(shard), src['records'])):
-        observation, frame = build_observation(raw)
-        target = build_target(raw, observation.ego_index, len(observation.agents.valid), frame, config)
-        pts = [xy for xy, ok in zip(target.waypoints, target.valid) if ok]
-        headings = [math.atan2(b[1] - a[1], b[0] - a[0])
-                    for a, b in zip(pts, pts[1:]) if math.dist(a, b) > 0.05]
-        if headings:
-            delta = headings[-1] - headings[0]
-            turn = math.degrees(math.atan2(math.sin(delta), math.cos(delta)))
-        else:
-            turn = 0.0
-        path_m = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-        scan.append((index, turn, path_m))
-scan.sort(key=lambda row: -abs(row[1]))
-print('top turns over the 5 s GT horizon (* = dev first30):')
-for index, turn, path_m in scan[:15]:
-    mark = '*' if index in DEV_FIRST30_INDICES else ' '
-    print(f'{mark} record {index}: turn {turn:+.0f} deg, path {path_m:.1f} m')
 ''')
     add('markdown', '''
 ## Маршрут и интент
@@ -312,22 +352,14 @@ print(messages[1]['content'])
 from transformers import AutoTokenizer
 tokenizer = AutoTokenizer.from_pretrained(GENERATION['model_id'],
     revision=GENERATION['revision'], trust_remote_code=False)
-rendered = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+template_kwargs = {}
+if 'qwen3' in GENERATION['model_id'].lower():
+    template_kwargs['enable_thinking'] = PLAYGROUND['use_reasoning']
+rendered = tokenizer.apply_chat_template(messages, tokenize=False,
+                                         add_generation_prompt=True, **template_kwargs)
 prompt_tokens = len(tokenizer(rendered, add_special_tokens=False).input_ids)
 print('prompt tokens:', prompt_tokens, '; budget:', GENERATION['max_input_tokens'])
 assert prompt_tokens <= GENERATION['max_input_tokens'], 'Overflow: disable knobs or trim the scene'
-''')
-    add('markdown', '''
-## Модель (frozen NF4, greedy)
-''')
-    add('code', '''
-assert shutil.disk_usage('/tmp').free > 32 * 1024**3, 'Need at least 32 GiB for model download/cache'
-model_load_start = time.perf_counter()
-planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))
-model_load_s = time.perf_counter() - model_load_start
-assert not planner.model.training and not any(p.requires_grad for p in planner.model.parameters())
-planner.warmup()
-print(f'model load: {model_load_s:.1f} s; peak allocated: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB')
 ''')
     add('markdown', '''
 ## Генерация и RAW OUTPUT
