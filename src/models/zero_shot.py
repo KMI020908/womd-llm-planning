@@ -15,6 +15,7 @@ class SceneTextConfig:
     max_map_points: int = 96
     max_lights: int = 8
     radius_m: float = 100.0
+    neighbor_radius_m: float | None = None
     map_cell_m: float = 2.0
     decimal_places: int = 2
 
@@ -24,7 +25,9 @@ class SceneTextConfig:
                 raise ValueError("Scene limits must be nonnegative integers")
         if type(self.decimal_places) is not int or not 0 <= self.decimal_places <= 6:
             raise ValueError("Invalid decimal precision")
-        if not all(math.isfinite(v) and v > 0 for v in (self.radius_m, self.map_cell_m)):
+        neighbor_radius = self.radius_m if self.neighbor_radius_m is None else self.neighbor_radius_m
+        if not all(math.isfinite(v) and v > 0
+                   for v in (self.radius_m, neighbor_radius, self.map_cell_m)):
             raise ValueError("Spatial limits must be finite and positive")
 
 
@@ -43,6 +46,8 @@ def scene_text(observation: Observation, config: SceneTextConfig = SceneTextConf
     if observation.history_times_s != tuple(i / 10 for i in range(-10, 1)) or not agents.valid[ego][-1]:
         raise ValueError("Expected valid current ego and eleven history steps")
     digits = config.decimal_places
+    neighbor_radius = (config.radius_m if config.neighbor_radius_m is None
+                       else config.neighbor_radius_m)
 
     def state(slot: int, t: int) -> list | None:
         if not agents.valid[slot][t]:
@@ -57,7 +62,7 @@ def scene_text(observation: Observation, config: SceneTextConfig = SceneTextConf
             continue
         latest = max(t for t, valid in enumerate(mask) if valid)
         distance = math.hypot(*agents.xyz[slot][latest][:2])
-        if distance <= config.radius_m:
+        if distance <= neighbor_radius:
             neighbors.append((distance, slot))
     neighbors.sort()
     neighbor_rows = [{"type": agents.object_type[slot], "history": [state(slot, t) for t in (0, 5, 10)]}
@@ -81,7 +86,7 @@ def scene_text(observation: Observation, config: SceneTextConfig = SceneTextConf
         observed = [t for t in range(11) if lights.valid[t][slot]]
         if observed:
             distance = math.hypot(*lights.xyz[observed[-1]][slot][:2])
-            if distance <= config.radius_m:
+            if distance <= neighbor_radius:
                 light_slots.append((distance, slot))
     light_slots.sort()
     light_rows = []

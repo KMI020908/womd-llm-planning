@@ -120,9 +120,10 @@ torch.cuda.manual_seed_all(17)
         'use_reasoning': False,
         'use_light_lane_tag': True,
         'use_decoded_labels': True,
+        'neighbor_radius_m': 50.0,
         'show_route_geometry': True,
     }) + '\nGENERATION = ' + repr(model)
-        + '\nSCENE = ' + repr(scene)
+        + '\nSCENE = {**' + repr(scene) + ", 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}"
         + '\nSOURCE_INFO = json.loads(' + repr(json.dumps(source)) + ')'
         + '\nDEV_FIRST30_INDICES = ' + repr(first30)
         + '\nCODE_SHA256 = ' + repr(hashes)

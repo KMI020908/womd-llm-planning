@@ -97,6 +97,29 @@ class ZeroShotTests(unittest.TestCase):
         self.assertEqual(metadata['neighbors_kept'], 0)
         self.assertEqual(len(obj['ego']), 11)
 
+    def test_neighbor_radius_leaves_map_radius_untouched(self):
+        raw = example_features()
+        for part in ("past", "current", "future"):
+            raw[f"state/{part}/x"] = [70 if i % 2 else v
+                                      for i, v in enumerate(raw[f"state/{part}/x"])]  # neighbor 60 m away
+            raw[f"traffic_light_state/{part}/y"] = [82 if v == 22 else v
+                                                    for v in raw[f"traffic_light_state/{part}/y"]]  # 62 m
+        raw["roadgraph_samples/xyz"] += [85, 20, 3]  # map point 75 m away
+        raw["roadgraph_samples/dir"] += [1, 0, 0]
+        raw["roadgraph_samples/id"] += [102]
+        raw["roadgraph_samples/type"] += [2]
+        raw["roadgraph_samples/valid"] += [1]
+        obs = build_observation(raw)[0]
+        wide, _ = scene_text(obs)
+        self.assertEqual(len(json.loads(wide)['neighbors']), 1)
+        self.assertEqual(len(json.loads(wide)['light_histories']), 1)
+        tight, metadata = scene_text(obs, replace(SceneTextConfig(), neighbor_radius_m=50.0))
+        obj = json.loads(tight)
+        self.assertEqual(obj['neighbors'], [])
+        self.assertEqual(obj['light_histories'], [])
+        self.assertEqual(len(obj['map_points']), 2)  # 2 m and 75 m points both kept
+        self.assertEqual(metadata['neighbors_kept'], 0)
+
     def test_valid_trajectory_roundtrip_no_current_point(self):
         points = [[i / 10, -i / 20] for i in range(1, 51)]
         prediction, error = parse_trajectory(json.dumps({'waypoints': points}))
