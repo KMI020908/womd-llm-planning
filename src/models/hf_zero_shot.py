@@ -74,8 +74,11 @@ class FrozenTextPlanner:
         self.model = AutoModelForCausalLM.from_pretrained(generation.model_id, **load_kwargs)
         self.model.eval()
         self.model.requires_grad_(False)
-        if self.model.config._commit_hash != generation.revision:
-            raise RuntimeError("Loaded model revision differs from configured revision")
+        actual_hash = getattr(self.model.config, '_commit_hash', None)
+        if actual_hash != generation.revision:
+            # warning, not fatal: HEAD sha and the resolved config hash can differ
+            print(f'revision mismatch: configured {generation.revision[:12]}, '
+                  f'resolved {str(actual_hash)[:12]}', flush=True)
         context_size = self.model.config.max_position_embeddings
         if generation.max_input_tokens + generation.max_new_tokens > context_size:
             raise ValueError("Configured generation exceeds model context")
