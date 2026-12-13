@@ -21,6 +21,7 @@ class GenerationConfig:
     prefill_chunk_size: int = 512
     enforce_output_schema: bool = False
     load_in_4bit: bool = True
+    device_map: str = "single"
     prompt_revision: str = "v2"
 
     def __post_init__(self) -> None:
@@ -35,6 +36,8 @@ class GenerationConfig:
             raise ValueError("enforce_output_schema must be bool")
         if type(self.load_in_4bit) is not bool:
             raise ValueError("load_in_4bit must be bool")
+        if self.device_map not in {"single", "auto"}:
+            raise ValueError("device_map must be 'single' or 'auto'")
         if self.prompt_revision not in {"v2", "motion_v3"}:
             raise ValueError("Unknown prompt revision")
 
@@ -64,7 +67,8 @@ class FrozenTextPlanner:
             quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                               bnb_4bit_use_double_quant=True,
                                               bnb_4bit_compute_dtype=torch.float16)
-            load_kwargs.update(quantization_config=quantization, device_map={"": 0})
+            load_kwargs.update(quantization_config=quantization,
+                               device_map={"": 0} if generation.device_map == "single" else "auto")
         else:
             load_kwargs['device_map'] = 'auto'  # fp16 spread over both T4s; bnb-free diagnostic
         self.model = AutoModelForCausalLM.from_pretrained(generation.model_id, **load_kwargs)

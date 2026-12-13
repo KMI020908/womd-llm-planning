@@ -137,7 +137,8 @@ MODEL_REVISION = HfApi().model_info('Qwen/Qwen3.5-9B').sha
 GENERATION = {'model_id': 'Qwen/Qwen3.5-9B', 'revision': MODEL_REVISION,
               'max_input_tokens': 8192, 'max_new_tokens': 2048, 'max_time_s': 240.0,
               'prefill_chunk_size': 512, 'enforce_output_schema': False,
-              'load_in_4bit': True,  # NF4 on one T4, same proven path as V7
+              'load_in_4bit': True,  # NF4, same proven path as V7
+              'device_map': 'auto',  # split across both T4s; single-card peak OOMs at 14.5 GiB
               'prompt_revision': 'motion_v3'}
 SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
 SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
@@ -259,6 +260,10 @@ else:
                     return int(line.split()[1]) / 1024**2
         return -1.0
     print(f'RAM free before load: {ram_free_gb():.1f} GB', flush=True)
+    import importlib.metadata as _md
+    import torch as _torch
+    print('versions:', {p: _md.version(p) for p in ('torch', 'transformers', 'bitsandbytes', 'accelerate')},
+          '; cuda:', _torch.version.cuda, flush=True)
     assert shutil.disk_usage('/tmp').free > 22 * 1024**3, 'Need at least 22 GiB for model cache'
     from huggingface_hub import snapshot_download
     for attempt in range(3):
