@@ -20,6 +20,7 @@ class GenerationConfig:
     max_time_s: float = 180.0
     prefill_chunk_size: int = 512
     enforce_output_schema: bool = False
+    load_in_4bit: bool = True
     prompt_revision: str = "v2"
 
     def __post_init__(self) -> None:
@@ -32,6 +33,8 @@ class GenerationConfig:
             raise ValueError("Invalid generation time budget")
         if type(self.enforce_output_schema) is not bool:
             raise ValueError("enforce_output_schema must be bool")
+        if type(self.load_in_4bit) is not bool:
+            raise ValueError("load_in_4bit must be bool")
         if self.prompt_revision not in {"v2", "motion_v3"}:
             raise ValueError("Unknown prompt revision")
 
@@ -49,17 +52,22 @@ class FrozenTextPlanner:
         self.torch, self.generation, self.scene = torch, generation, scene
         self.tokenizer = AutoTokenizer.from_pretrained(generation.model_id, revision=generation.revision,
                                                        trust_remote_code=False)
-        quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                          bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
         import transformers
         # fp16 everywhere: T4 (sm75) has no bf16 hardware; bf16 CUDA ops abort the
         # kernel silently on the new hybrid layers.
         dtype_kwarg = ('dtype' if int(transformers.__version__.split('.')[0]) >= 5
                        else 'torch_dtype')
-        self.model = AutoModelForCausalLM.from_pretrained(
-            generation.model_id, revision=generation.revision, trust_remote_code=False,
-            quantization_config=quantization, device_map={"": 0}, low_cpu_mem_usage=True,
-            attn_implementation="sdpa", **{dtype_kwarg: torch.float16})
+        load_kwargs = {'revision': generation.revision, 'trust_remote_code': False,
+                       'low_cpu_mem_usage': True, 'attn_implementation': 'sdpa',
+                       dtype_kwarg: torch.float16}
+        if generation.load_in_4bit:
+            quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                              bnb_4bit_use_double_quant=True,
+                                              bnb_4bit_compute_dtype=torch.float16)
+            load_kwargs.update(quantization_config=quantization, device_map={"": 0})
+        else:
+            load_kwargs['device_map'] = 'auto'  # fp16 spread over both T4s; bnb-free diagnostic
+        self.model = AutoModelForCausalLM.from_pretrained(generation.model_id, **load_kwargs)
         self.model.eval()
         self.model.requires_grad_(False)
         if self.model.config._commit_hash != generation.revision:

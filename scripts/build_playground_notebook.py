@@ -136,6 +136,7 @@ MODEL_REVISION = HfApi().model_info('Qwen/Qwen3.5-9B').sha
 GENERATION = {'model_id': 'Qwen/Qwen3.5-9B', 'revision': MODEL_REVISION,
               'max_input_tokens': 8192, 'max_new_tokens': 2048, 'max_time_s': 240.0,
               'prefill_chunk_size': 512, 'enforce_output_schema': False,
+              'load_in_4bit': False,  # fp16 across both T4s; isolates a suspected bnb crash
               'prompt_revision': 'motion_v3'}
 SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
 SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
