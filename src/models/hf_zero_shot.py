@@ -93,7 +93,7 @@ class FrozenTextPlanner:
         """Prime kernels using unrelated text, without any trajectory example."""
         text = self.tokenizer.apply_chat_template([{"role": "user", "content": "Say ready."}],
                                                   tokenize=False, add_generation_prompt=True)
-        inputs = self.tokenizer(text, return_tensors="pt").to("cuda:0")
+        inputs = self.tokenizer(text, return_tensors="pt").to(self.model.device)
         with self.torch.inference_mode():
             self.model.generate(**inputs, max_new_tokens=8, do_sample=False,
                                 pad_token_id=self.tokenizer.eos_token_id)

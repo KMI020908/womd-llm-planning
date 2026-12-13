@@ -396,15 +396,34 @@ assert prompt_tokens <= GENERATION['max_input_tokens'], 'Overflow: disable knobs
 ## Генерация и RAW OUTPUT
 ''')
     add('code', '''
-inputs = tokenizer(rendered, return_tensors='pt').to('cuda:0')
+device = next(planner.model.parameters()).device
+inputs = tokenizer(rendered, return_tensors='pt').to(device)
 torch.cuda.synchronize()
+
+def generate():
+    with torch.inference_mode():
+        return planner.model.generate(
+            **inputs, do_sample=False, num_beams=1,
+            max_new_tokens=GENERATION['max_new_tokens'], max_time=GENERATION['max_time_s'],
+            use_cache=True, prefill_chunk_size=GENERATION['prefill_chunk_size'], logits_to_keep=1,
+            pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
+
 generation_start = time.perf_counter()
-with torch.inference_mode():
-    output = planner.model.generate(
-        **inputs, do_sample=False, num_beams=1,
-        max_new_tokens=GENERATION['max_new_tokens'], max_time=GENERATION['max_time_s'],
-        use_cache=True, prefill_chunk_size=GENERATION['prefill_chunk_size'], logits_to_keep=1,
-        pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
+try:
+    output = generate()
+except ValueError as error:
+    if 'prefill chunking' not in str(error):
+        raise
+    print('prefill chunking unsupported by this model cache; retrying without it', flush=True)
+    GENERATION['prefill_chunk_size'] = None
+    def generate():
+        with torch.inference_mode():
+            return planner.model.generate(
+                **inputs, do_sample=False, num_beams=1,
+                max_new_tokens=GENERATION['max_new_tokens'], max_time=GENERATION['max_time_s'],
+                use_cache=True, logits_to_keep=1,
+                pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
+    output = generate()
 generated = output[0, inputs.input_ids.shape[1]:]
 raw_response = tokenizer.decode(generated, skip_special_tokens=True)
 torch.cuda.synchronize()
