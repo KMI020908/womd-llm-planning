@@ -241,6 +241,8 @@ else:
     if 'planner' in dir():
         del planner
         torch.cuda.empty_cache()
+    import gc
+    gc.collect()  # free host RAM before materializing the bf16 checkpoint
     assert shutil.disk_usage('/tmp').free > 32 * 1024**3, 'Need at least 32 GiB for model cache'
     model_load_start = time.perf_counter()
     planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))

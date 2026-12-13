@@ -51,10 +51,16 @@ class FrozenTextPlanner:
                                                        trust_remote_code=False)
         quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                           bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
+        import transformers
+        # bf16-native checkpoints (Qwen3.5+) load without an fp16 cast copy, which
+        # transiently doubles host RAM and OOM-kills the Kaggle kernel.
+        dtype = torch.bfloat16 if 'Qwen3.5' in generation.model_id else torch.float16
+        dtype_kwarg = ('dtype' if int(transformers.__version__.split('.')[0]) >= 5
+                       else 'torch_dtype')
         self.model = AutoModelForCausalLM.from_pretrained(
             generation.model_id, revision=generation.revision, trust_remote_code=False,
-            quantization_config=quantization, device_map={"": 0}, torch_dtype=torch.float16,
-            attn_implementation="sdpa")
+            quantization_config=quantization, device_map={"": 0}, low_cpu_mem_usage=True,
+            attn_implementation="sdpa", **{dtype_kwarg: dtype})
         self.model.eval()
         self.model.requires_grad_(False)
         if self.model.config._commit_hash != generation.revision:
