@@ -207,6 +207,41 @@ print(f'current speed: {speed_now:.2f} m/s; GT displacement over 5 s: {gt_displa
 print('agents:', sum(any(m) for m in observation.agents.valid), '; map points:', sum(observation.roadgraph.valid))
 ''')
     add('markdown', '''
+## Сканер поворотов (необязательная ячейка)
+
+Пробегает весь dev-шард и для каждого сценария считает изменение курса по
+GT-будущему (5 с). Запусти, чтобы выбрать `record_index` с реальным поворотом.
+''')
+    add('code', '''
+config = ProtocolConfig()
+scan = []
+src = SOURCE_INFO[0]
+with tempfile.TemporaryDirectory(prefix='womd_scan_', dir='/tmp') as directory:
+    assert shutil.disk_usage(directory).free > src['bytes'] + 512 * 1024**2
+    shard = Path(directory) / 'dev.tfrecord'
+    blob = storage_client.bucket(src['bucket']).blob(src['object'], generation=int(src['generation']))
+    blob.download_to_filename(str(shard), checksum='crc32c')
+    assert shard.stat().st_size == src['bytes'] and file_crc32c(shard) == src['crc32c']
+    for index, raw in enumerate(iter_tfrecord_features(str(shard), src['records'])):
+        observation, frame = build_observation(raw)
+        target = build_target(raw, observation.ego_index, len(observation.agents.valid), frame, config)
+        pts = [xy for xy, ok in zip(target.waypoints, target.valid) if ok]
+        headings = [math.atan2(b[1] - a[1], b[0] - a[0])
+                    for a, b in zip(pts, pts[1:]) if math.dist(a, b) > 0.05]
+        if headings:
+            delta = headings[-1] - headings[0]
+            turn = math.degrees(math.atan2(math.sin(delta), math.cos(delta)))
+        else:
+            turn = 0.0
+        path_m = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+        scan.append((index, turn, path_m))
+scan.sort(key=lambda row: -abs(row[1]))
+print('top turns over the 5 s GT horizon (* = dev first30):')
+for index, turn, path_m in scan[:15]:
+    mark = '*' if index in DEV_FIRST30_INDICES else ' '
+    print(f'{mark} record {index}: turn {turn:+.0f} deg, path {path_m:.1f} m')
+''')
+    add('markdown', '''
 ## Маршрут и интент
 
 `path_samples` — кандидатные легальные пути из карты. Флаг `on_route` выбирает,
