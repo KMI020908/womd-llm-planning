@@ -100,8 +100,8 @@ import tempfile
 import time
 import google_crc32c
 from google.cloud import storage
-import tensorflow as tf
-tf.config.set_visible_devices([], 'GPU')
+# TensorFlow must NOT be imported before torch: it breaks torch NVML device
+# enumeration (nvmlDeviceGetHandleByPciBusId assert). It loads lazily later.
 import torch
 assert torch.cuda.is_available(), 'Select a Kaggle GPU runtime with CUDA PyTorch before continuing'
 gpu_devices = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
@@ -207,9 +207,13 @@ print('dev shard ready:', SHARD, SHARD.stat().st_size, 'bytes')
 ## Сканер поворотов (закомментирован по умолчанию)
 
 Пробегает весь dev-шард и для каждого сценария считает изменение курса по
-GT-будущему (5 с). Чтобы запустить, раскомментируй код ниже.
+GT-будущему (5 с). Чтобы запустить, раскомментируй код ниже. **Важно: сканер
+импортирует TensorFlow, который убивает torch, если подключён до загрузки
+модели — поэтому эту ячейку перенеси ниже ячейки модели перед запуском.**
 ''')
     add('code', '''
+# import tensorflow as tf
+# tf.config.set_visible_devices([], 'GPU')
 # scan = []
 # for index, raw in enumerate(iter_tfrecord_features(str(SHARD), src['records'])):
 #     observation, frame = build_observation(raw)
@@ -290,6 +294,11 @@ else:
 Run → Run After. Шард и модель уже в памяти, повторной загрузки не будет.
 ''')
     add('code', '''
+import tensorflow as tf  # lazy, AFTER the model is on GPU: TF-before-torch kills NVML
+try:
+    tf.config.set_visible_devices([], 'GPU')
+except RuntimeError:
+    pass  # already configured earlier in this session
 records = iter_tfrecord_features(str(SHARD), PLAYGROUND['record_index'] + 1)
 raw = None
 for raw in records:
