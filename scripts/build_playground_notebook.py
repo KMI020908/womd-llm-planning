@@ -253,7 +253,18 @@ else:
                     return int(line.split()[1]) / 1024**2
         return -1.0
     print(f'RAM free before load: {ram_free_gb():.1f} GB', flush=True)
-    assert shutil.disk_usage('/tmp').free > 22 * 1024**3, 'Need at least 22 GiB for model cache'
+    assert shutil.disk_usage('/tmp').free > 32 * 1024**3, 'Need at least 32 GiB for model cache'
+    from huggingface_hub import snapshot_download
+    for attempt in range(3):
+        try:
+            snapshot_download(GENERATION['model_id'], revision=GENERATION['revision'])
+            break
+        except Exception as error:
+            print(f'download attempt {attempt + 1} failed: {type(error).__name__}: {str(error)[:150]}',
+                  flush=True)
+            if attempt == 2:
+                raise
+    print('weights snapshot complete', flush=True)
     model_load_start = time.perf_counter()
     print('step 1/4: from_pretrained ...', flush=True)
     planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))
