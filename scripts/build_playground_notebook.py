@@ -86,7 +86,8 @@ print('Pinned package installation verified', flush=True)
     add('code', '''
 import os
 os.environ['HF_HOME'] = '/tmp/womd_hf_cache'
-os.environ['HF_HUB_DISABLE_XET'] = '1'  # classic streaming download; Xet buffers chunks in RAM and OOMs the kernel
+os.environ['HF_HUB_DISABLE_XET'] = '1'
+os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'  # NF4 load peaks fragmented VRAM  # classic streaming download; Xet buffers chunks in RAM and OOMs the kernel
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
 import base64
@@ -249,6 +250,7 @@ else:
         torch.cuda.empty_cache()
     import gc
     gc.collect()  # free host RAM before materializing the bf16 checkpoint
+    torch.cuda.empty_cache()  # defragment VRAM before the NF4 load peak
 
     def ram_free_gb() -> float:
         with open('/proc/meminfo') as meminfo:
