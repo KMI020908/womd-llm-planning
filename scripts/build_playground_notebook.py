@@ -204,32 +204,33 @@ assert SHARD.stat().st_size == src['bytes'] and file_crc32c(SHARD) == src['crc32
 print('dev shard ready:', SHARD, SHARD.stat().st_size, 'bytes')
 ''')
     add('markdown', '''
-## Сканер поворотов (необязательная ячейка)
+## Сканер поворотов (закомментирован по умолчанию)
 
 Пробегает весь dev-шард и для каждого сценария считает изменение курса по
-GT-будущему (5 с). Запусти, чтобы выбрать `record_index` с реальным поворотом.
+GT-будущему (5 с). Чтобы запустить, раскомментируй код ниже.
 ''')
     add('code', '''
-scan = []
-for index, raw in enumerate(iter_tfrecord_features(str(SHARD), src['records'])):
-    observation, frame = build_observation(raw)
-    target = build_target(raw, observation.ego_index, len(observation.agents.valid),
-                          frame, ProtocolConfig())
-    pts = [xy for xy, ok in zip(target.waypoints, target.valid) if ok]
-    headings = [math.atan2(b[1] - a[1], b[0] - a[0])
-                for a, b in zip(pts, pts[1:]) if math.dist(a, b) > 0.05]
-    if headings:
-        delta = headings[-1] - headings[0]
-        turn = math.degrees(math.atan2(math.sin(delta), math.cos(delta)))
-    else:
-        turn = 0.0
-    path_m = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-    scan.append((index, turn, path_m))
-scan.sort(key=lambda row: -abs(row[1]))
-print('top turns over the 5 s GT horizon (* = dev first30):')
-for index, turn, path_m in scan[:15]:
-    mark = '*' if index in DEV_FIRST30_INDICES else ' '
-    print(f'{mark} record {index}: turn {turn:+.0f} deg, path {path_m:.1f} m')
+# scan = []
+# for index, raw in enumerate(iter_tfrecord_features(str(SHARD), src['records'])):
+#     observation, frame = build_observation(raw)
+#     target = build_target(raw, observation.ego_index, len(observation.agents.valid),
+#                           frame, ProtocolConfig())
+#     pts = [xy for xy, ok in zip(target.waypoints, target.valid) if ok]
+#     headings = [math.atan2(b[1] - a[1], b[0] - a[0])
+#                 for a, b in zip(pts, pts[1:]) if math.dist(a, b) > 0.05]
+#     if headings:
+#         delta = headings[-1] - headings[0]
+#         turn = math.degrees(math.atan2(math.sin(delta), math.cos(delta)))
+#     else:
+#         turn = 0.0
+#     path_m = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+#     scan.append((index, turn, path_m))
+# scan.sort(key=lambda row: -abs(row[1]))
+# print('top turns over the 5 s GT horizon (* = dev first30):')
+# for index, turn, path_m in scan[:15]:
+#     mark = '*' if index in DEV_FIRST30_INDICES else ' '
+#     print(f'{mark} record {index}: turn {turn:+.0f} deg, path {path_m:.1f} m')
+print('turn scanner disabled; uncomment to run')
 ''')
     add('markdown', '''
 ## Модель (frozen NF4, greedy; один раз на выбранную модель)
