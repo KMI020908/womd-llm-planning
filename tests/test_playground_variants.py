@@ -74,8 +74,8 @@ class PromptVariantTests(unittest.TestCase):
     def test_decoded_labels(self):
         from src.models.playground_variants import with_decoded_labels
         messages = [{'role': 'system', 'content':
-                     'Header.\nMap types: 1 freeway lane.\nAgent types: 1 vehicle.\n'
-                     'Traffic lights: 6 go.\nTail.'},
+                     'Header.\nMap types: 1 freeway lane,\n17 stop sign, 18 crosswalk.\n'
+                     'Agent types: 1 vehicle.\nTraffic lights: 4 stop,\n5 caution, 6 go.\nTail.'},
                     {'role': 'user', 'content': 'Predict the next 5 seconds from this observed scene:\n'
                      + json.dumps({
                         'neighbors': [{'type': 1, 'history': []}, {'type': 9, 'history': []}],
@@ -124,6 +124,16 @@ class PromptVariantTests(unittest.TestCase):
         self.assertNotIn('categorical labels', result[0]['content'])
         self.assertNotIn('sparse samples', result[0]['content'])
         self.assertIn('ordered polylines', result[0]['content'])
+
+    def test_compact_system(self):
+        from src.models.playground_variants import COMPACT_SYSTEM, with_compact_system
+        result = with_compact_system(self.messages())
+        self.assertEqual(result[0]['content'], COMPACT_SYSTEM)
+        for section in ('SCENE FORMAT', 'TASK', 'RULES',
+                        '{"speed_mps":NUMBER,"curvature_1pm":NUMBER}'):
+            self.assertIn(section, result[0]['content'])
+        self.assertNotIn('Map types:', result[0]['content'])
+        self.assertEqual(result[1], self.messages()[1])
 
     def test_extract_reasoned_json(self):
         text = ('The lead car brakes, so I slow down. Turn is near.\n'

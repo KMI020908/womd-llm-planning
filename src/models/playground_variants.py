@@ -17,7 +17,43 @@ MAP_TYPE_NAMES = {1: 'freeway_lane', 2: 'lane', 3: 'bike_lane', 15: 'road_edge',
 AGENT_TYPE_NAMES = {0: 'unknown', 1: 'vehicle', 2: 'pedestrian', 3: 'cyclist', 4: 'other'}
 LIGHT_STATE_NAMES = {0: 'unknown', 1: 'arrow_stop', 2: 'arrow_caution', 3: 'arrow_go',
                      4: 'stop', 5: 'caution', 6: 'go', 7: 'flashing_stop', 8: 'flashing_caution'}
-LEGEND_PREFIXES = ('Map types:', 'Agent types:', 'Traffic lights:')
+LEGEND_PREFIXES = ('Map types:', 'Agent types:', 'Traffic lights:',
+                   '17 stop sign,', '5 caution,')
+
+COMPACT_SYSTEM = '''You are the motion planner of a self-driving car. Predict the motion of your own
+vehicle ("ego") for the next 5 seconds from the observed scene in the user message.
+
+SCENE FORMAT
+- Coordinates: CURRENT ego frame, x forward, y left, meters. Your current position
+  is the origin; that does not mean you are stationary.
+- Null means unobserved, not zero.
+- Map entities are ordered polylines; "yours" marks your current lane, "controls"
+  links a traffic light to a lane.
+- The route intent, when given, is a navigation command to follow.
+
+TASK
+Return ONLY a compact JSON object with exactly two keys in this order:
+{"speed_mps":NUMBER,"curvature_1pm":NUMBER}
+- speed_mps: nonnegative scalar speed in m/s, two decimals.
+- curvature_1pm: signed path curvature in 1/m, four decimals; positive turns left,
+  negative right, zero straight.
+- A deterministic generator integrates these constants over the full 5 seconds,
+  starting from the CURRENT measured velocity direction. Do not output positions
+  or timestamps. No markdown, explanation, extra keys, or missing values.
+
+RULES
+- Stay consistent with the measured velocity and history; account for road
+  geometry, other actors and signals.
+- Zero speed means staying in place; zero curvature means straight motion.
+- Stopping is allowed when warranted; do not invent a stop or a turn without
+  scene evidence.'''
+
+
+def with_compact_system(messages: list[dict]) -> list[dict]:
+    """Replace the whole system prompt with the compact structured version."""
+    result = [dict(message) for message in messages]
+    result[0]['content'] = COMPACT_SYSTEM
+    return result
 
 ROLE_SENTENCE = ('You are the motion planner of a self-driving car. '
                  '"Ego" is your own vehicle; predict its future motion.')

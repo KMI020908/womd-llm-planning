@@ -46,7 +46,9 @@ Qwen2.5-14B-Instruct frozen NF4, greedy. Цель — видеть весь по
 
 Ручки в ячейке PLAYGROUND: интент маршрута (oracle-route, динамика очищена),
 производные движения, роль self-driving в системном промпте, короткий ризонинг
-(ослабляет строгий формат), пометка светофора своей полосы. История WOMD
+(ослабляет строгий формат), пометка светофора своей полосы, имена вместо кодов,
+сущности карты вместо россыпи точек, компактный системный промпт (несовместим
+с ризонингом — ризонинг включать только при выключенном compact). История WOMD
 фиксирована на 1 с (10 шагов) — увеличить её в этом датасете нельзя.
 
 Только GPU T4 ×2 + Internet. Сырые WOMD и веса живут в /tmp, сценарий удаляется
@@ -121,6 +123,7 @@ torch.cuda.manual_seed_all(17)
         'use_light_lane_tag': True,
         'use_decoded_labels': True,
         'use_entities': True,
+        'use_compact_system': True,
         'neighbor_radius_m': 50.0,
         'show_route_geometry': True,
     }) + '\nGENERATION = ' + repr(model)
@@ -254,6 +257,8 @@ if PLAYGROUND['use_decoded_labels']:
     messages = with_decoded_labels(messages)
 if PLAYGROUND['use_entities']:
     messages = with_entities(messages)
+if PLAYGROUND['use_compact_system']:
+    messages = with_compact_system(messages)  # replaces the whole system prompt; wipes reasoning wording
 extras = []
 if PLAYGROUND['use_derived_motion']:
     extras.append('Derived ego motion: ' + json.dumps(derived_motion_summary(observation)))
