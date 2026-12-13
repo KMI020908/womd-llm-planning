@@ -243,16 +243,31 @@ else:
         torch.cuda.empty_cache()
     import gc
     gc.collect()  # free host RAM before materializing the bf16 checkpoint
-    with open('/proc/meminfo') as meminfo:
-        print('RAM before load:', meminfo.readline().strip(), ';',
-              meminfo.readline().strip(), ';', meminfo.readline().strip())
+
+    def ram_free_gb() -> float:
+        with open('/proc/meminfo') as meminfo:
+            for line in meminfo:
+                if line.startswith('MemAvailable'):
+                    return int(line.split()[1]) / 1024**2
+        return -1.0
+    print(f'RAM free before load: {ram_free_gb():.1f} GB', flush=True)
     assert shutil.disk_usage('/kaggle/working').free > 32 * 1024**3, 'Need at least 32 GiB for model cache'
     model_load_start = time.perf_counter()
+    print('step 1/4: from_pretrained ...', flush=True)
     planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))
+    print(f'step 2/4: weights loaded; RAM free {ram_free_gb():.1f} GB; '
+          f'VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB', flush=True)
     planner._requested = requested
     model_load_s = time.perf_counter() - model_load_start
     assert not planner.model.training and not any(p.requires_grad for p in planner.model.parameters())
-    planner.warmup()
+    print('step 3/4: warmup ...', flush=True)
+    try:
+        planner.warmup()
+    except Exception as error:
+        print('warmup failed, continuing without it:', type(error).__name__, str(error)[:200], flush=True)
+    torch.cuda.synchronize()
+    print(f'step 4/4: RAM free {ram_free_gb():.1f} GB; '
+          f'VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB', flush=True)
     shutil.rmtree(os.environ['HF_HOME'], ignore_errors=True)  # keep outputs clean; weights are in VRAM now
     print(f'model load: {model_load_s:.1f} s; peak allocated: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB')
 ''')
