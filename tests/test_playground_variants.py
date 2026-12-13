@@ -130,7 +130,7 @@ class PromptVariantTests(unittest.TestCase):
         result = with_compact_system(self.messages())
         self.assertEqual(result[0]['content'], COMPACT_SYSTEM)
         for section in ('SCENE FORMAT', 'TASK', 'RULES',
-                        '{"speed_mps":NUMBER,"curvature_1pm":NUMBER}'):
+                        '"waypoints"', 'exactly 50 points'):
             self.assertIn(section, result[0]['content'])
         self.assertNotIn('Map types:', result[0]['content'])
         self.assertEqual(result[1], self.messages()[1])

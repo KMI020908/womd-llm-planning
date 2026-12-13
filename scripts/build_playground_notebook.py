@@ -40,8 +40,10 @@ def build_notebook() -> None:
 # 06 · Песочница входа: один сценарий WOMD, ручные ручки, глазами
 
 **Exploratory — это не версия, не gate и не результат.** Один сценарий dev-шарда,
-frozen NF4, greedy. Цель — видеть весь поток: какой текст читает модель, что она
-генерирует, во что это декодируется. Метрик по выборке здесь нет и быть не должно.
+Qwen3.5-9B frozen NF4, greedy, нативный thinking. Выход — 50 пространственных
+точек (x,y), никаких констант и детерминированного интегратора. Цель — видеть
+весь поток: какой текст читает модель, что она думает и генерирует, какие
+точки выходят. Метрик по выборке здесь нет и быть не должно.
 
 Два блока. **Одноразовый** (сверху вниз один раз за сессию): установка, конфиг,
 код, авторизация, шард, сканер поворотов, модель. **Итеративный** (помечен ниже):
@@ -49,13 +51,10 @@ frozen NF4, greedy. Цель — видеть весь поток: какой т
 перезапускаешь целиком при смене ручек или record_index — шард и модель уже на
 месте, перекачки не будет.
 
-Ручки в ячейке PLAYGROUND: модель (model_id/model_revision, по умолчанию
-Qwen2.5-14B; 'Qwen/Qwen3-14B' работает, revision подставится сам), интент
-маршрута (oracle-route, динамика очищена), производные движения, роль
-self-driving, короткий ризонинг (ослабляет строгий формат; несовместим с
-compact system), пометка светофора своей полосы, имена вместо кодов, сущности
-карты вместо россыпи точек, компактный системный промпт, радиус соседей.
-История WOMD фиксирована на 1 с (10 шагов) — увеличить её нельзя.
+Ручки в ячейке PLAYGROUND: ризонинг (enable_thinking в chat template),
+интент маршрута (oracle-route, динамика очищена), производные движения,
+пометка светофора своей полосы, имена вместо кодов, сущности карты вместо
+россыпи точек, радиус соседей. История WOMD фиксирована на 1 с (10 шагов).
 
 Только GPU T4 ×2 + Internet. Сырые WOMD и веса живут в /tmp до конца сессии.
 Запуск — по явной команде пользователя.
@@ -74,8 +73,8 @@ if network_check.returncode != 0:
     raise RuntimeError('DNS/Internet is unavailable. Enable Internet in Kaggle Session options and start a fresh session.')
 print('DNS preflight passed', flush=True)
 PACKAGE_PINS = {'google-cloud-storage': '3.17.1', 'google-crc32c': '1.9.0',
-                'transformers': '4.57.1', 'accelerate': '1.11.0',
-                'bitsandbytes': '0.48.2', 'huggingface-hub': '0.36.0',
+                'transformers': '5.2.0', 'accelerate': '1.11.0',
+                'bitsandbytes': '0.49.2', 'huggingface-hub': '1.3.0',
                 'lm-format-enforcer': '0.11.3', 'pydantic': '2.12.3'}
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q',
                 '--disable-pip-version-check', '--retries', '1', '--timeout', '20',
@@ -118,30 +117,25 @@ torch.cuda.manual_seed_all(17)
 
 Меняешь здесь; применяются в итеративном блоке внизу. `record_index` — индекс
 записи в dev-шарде validation-00001 (первые 30 dev-сценариев протокола seed67
-лежат по индексам из списка ниже). Смена model_id перезагружает модель один раз
-(веса другой модели докачаются в /tmp при первом переключении).
+лежат по индексам из списка ниже). Модель одна — Qwen3.5-9B, revision
+подставляется автоматически.
 ''')
     add('code', 'PLAYGROUND = ' + repr({
         'record_index': 264,
-        'model_id': 'Qwen/Qwen2.5-14B-Instruct',
-        'model_revision': None,
+        'use_reasoning': True,
         'use_intent': True,
         'use_derived_motion': True,
-        'use_role_prompt': True,
-        'use_reasoning': True,
         'use_light_lane_tag': True,
         'use_decoded_labels': True,
         'use_entities': True,
-        'use_compact_system': False,
         'neighbor_radius_m': 50.0,
         'show_route_geometry': True,
     }) + '''
 from huggingface_hub import HfApi
 GENERATION_BASE = ''' + repr(model) + '''
-MODEL_REVISION = (PLAYGROUND['model_revision']
-                  or HfApi().model_info(PLAYGROUND['model_id']).sha)
-GENERATION = {**GENERATION_BASE, 'model_id': PLAYGROUND['model_id'],
-              'revision': MODEL_REVISION}
+MODEL_REVISION = HfApi().model_info('Qwen/Qwen3.5-9B').sha
+GENERATION = {**GENERATION_BASE, 'model_id': 'Qwen/Qwen3.5-9B',
+              'revision': MODEL_REVISION, 'enforce_output_schema': False}
 SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
 SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
 DEV_FIRST30_INDICES = ''' + repr(first30) + '''
@@ -306,34 +300,23 @@ print('ROUTE INTENT:', json.dumps(intent_text))
     add('markdown', '''
 ## INPUT: что реально читает модель
 
-Собираем сообщения тем же кодом, что V7 (named ego + гибридный выход), затем
-применяем ручки. Ниже печатается **весь** system- и user-текст без сокращений
-и число токенов входа.
+Собираем сообщения: user — та же сцена, что у V7 (named ego), плюс ручки;
+system — компактный контракт под выход точками. Ниже печатается **весь**
+system- и user-текст без сокращений и число токенов входа.
 ''')
     add('code', '''
 scene_cfg = SceneTextConfig(**SCENE)
 messages, diagnostics = planning_messages(observation, scene_cfg, flat_waypoints=True,
                                           prompt_revision=GENERATION['prompt_revision'])
-messages[0]['content'] = messages[0]['content'].replace(FLAT_OUTPUT_INSTRUCTION, NAMED_OUTPUT_INSTRUCTION)
-for old, new in [('The first output pair', 'The first output point'),
-                 ('then one pair every', 'then one point every'),
-                 ('Every pair uses', 'Every point uses')]:
-    messages[0]['content'] = messages[0]['content'].replace(old, new)
 original, _ = scene_text(observation, scene_cfg)
 named, _ = named_ego_scene_text(observation, scene_cfg)
 assert messages[1]['content'].count(original) == 1
 messages[1]['content'] = messages[1]['content'].replace(original, named, 1)
-messages = with_hybrid_output(messages)
-if PLAYGROUND['use_reasoning']:
-    messages = with_reasoning_output(messages)
-if PLAYGROUND['use_role_prompt']:
-    messages = with_role_prompt(messages)
 if PLAYGROUND['use_decoded_labels']:
     messages = with_decoded_labels(messages)
 if PLAYGROUND['use_entities']:
     messages = with_entities(messages)
-if PLAYGROUND['use_compact_system']:
-    messages = with_compact_system(messages)  # replaces the whole system prompt; wipes reasoning wording
+messages[0]['content'] = COMPACT_SYSTEM
 extras = []
 if PLAYGROUND['use_derived_motion']:
     extras.append('Derived ego motion: ' + json.dumps(derived_motion_summary(observation)))
@@ -352,11 +335,9 @@ print(messages[1]['content'])
 from transformers import AutoTokenizer
 tokenizer = AutoTokenizer.from_pretrained(GENERATION['model_id'],
     revision=GENERATION['revision'], trust_remote_code=False)
-template_kwargs = {}
-if 'qwen3' in GENERATION['model_id'].lower():
-    template_kwargs['enable_thinking'] = PLAYGROUND['use_reasoning']
-rendered = tokenizer.apply_chat_template(messages, tokenize=False,
-                                         add_generation_prompt=True, **template_kwargs)
+rendered = tokenizer.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True,
+    enable_thinking=PLAYGROUND['use_reasoning'])
 prompt_tokens = len(tokenizer(rendered, add_special_tokens=False).input_ids)
 print('prompt tokens:', prompt_tokens, '; budget:', GENERATION['max_input_tokens'])
 assert prompt_tokens <= GENERATION['max_input_tokens'], 'Overflow: disable knobs or trim the scene'
@@ -366,7 +347,6 @@ assert prompt_tokens <= GENERATION['max_input_tokens'], 'Overflow: disable knobs
 ''')
     add('code', '''
 inputs = tokenizer(rendered, return_tensors='pt').to('cuda:0')
-constraints = {} if PLAYGROUND['use_reasoning'] else planner.output_constraint()
 torch.cuda.synchronize()
 generation_start = time.perf_counter()
 with torch.inference_mode():
@@ -374,7 +354,6 @@ with torch.inference_mode():
         **inputs, do_sample=False, num_beams=1,
         max_new_tokens=GENERATION['max_new_tokens'], max_time=GENERATION['max_time_s'],
         use_cache=True, prefill_chunk_size=GENERATION['prefill_chunk_size'], logits_to_keep=1,
-        **constraints,
         pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
 generated = output[0, inputs.input_ids.shape[1]:]
 raw_response = tokenizer.decode(generated, skip_special_tokens=True)
@@ -385,14 +364,13 @@ print('=' * 30, 'RAW OUTPUT', '=' * 30)
 print(raw_response)
 ''')
     add('markdown', '''
-## Разбор и детерминированный декодер
+## Разбор: строгая валидация 50 точек, без ремонта
 ''')
     add('code', '''
-text_json = extract_reasoned_json(raw_response) if PLAYGROUND['use_reasoning'] else raw_response
-assert text_json is not None, 'No motion JSON found in the response'
-motion = hybrid_output_model().model_validate_json(text_json)
-prediction = predict_speed_curvature(observation, motion.speed_mps, motion.curvature_1pm, config)
-print(f'parsed: speed={motion.speed_mps} m/s, curvature={motion.curvature_1pm} 1/m')
+start = raw_response.index('{')
+obj, _ = json.JSONDecoder().raw_decode(raw_response, start)
+prediction, error = parse_trajectory(json.dumps(obj))
+assert error is None, f'Invalid waypoints: {error}'
 print('first points:', [tuple(round(v, 2) for v in p) for p in prediction.waypoints[:5]])
 print('last point:', tuple(round(v, 2) for v in prediction.waypoints[-1]))
 print('GT last point:', tuple(round(v, 2) for v in target.waypoints[-1]),

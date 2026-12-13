@@ -32,21 +32,18 @@ SCENE FORMAT
 - The route intent, when given, is a navigation command to follow.
 
 TASK
-Return ONLY a compact JSON object with exactly two keys in this order:
-{"speed_mps":NUMBER,"curvature_1pm":NUMBER}
-- speed_mps: nonnegative scalar speed in m/s, two decimals.
-- curvature_1pm: signed path curvature in 1/m, four decimals; positive turns left,
-  negative right, zero straight.
-- A deterministic generator integrates these constants over the full 5 seconds,
-  starting from the CURRENT measured velocity direction. Do not output positions
-  or timestamps. No markdown, explanation, extra keys, or missing values.
+Return ONLY a compact JSON object with one key: {"waypoints":[[x,y],...]}
+holding exactly 50 points.
+- Point i is the absolute position in the CURRENT ego frame at time i*0.1 seconds
+  (0.1, 0.2, ..., 5.0). Not displacements between steps; no timestamps.
+- Use two decimal places. No markdown, extra keys, or missing points.
 
 RULES
 - Stay consistent with the measured velocity and history; account for road
   geometry, other actors and signals.
-- Zero speed means staying in place; zero curvature means straight motion.
-- Stopping is allowed when warranted; do not invent a stop or a turn without
-  scene evidence.'''
+- Move smoothly: each next point continues the measured motion, no jumps.
+- Fifty points at [0,0] mean staying in place; that is allowed only when the
+  scene warrants a stop. Do not invent a stop or a turn without scene evidence.'''
 
 
 def with_compact_system(messages: list[dict]) -> list[dict]:
