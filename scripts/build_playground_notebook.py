@@ -17,7 +17,6 @@ MODULES = ('src/data/womd_dataset.py', 'src/data/route_paths.py',
 
 def build_notebook() -> None:
     """Assemble notebooks/06_input_playground.ipynb from current src modules."""
-    model = json.loads((ROOT / 'configs/zero_shot_v7.json').read_text())['model']
     scene = json.loads((ROOT / 'configs/zero_shot_v7.json').read_text())['scene']
     manifest = json.loads((ROOT / 'results/data_protocol_v4/run_manifest.json').read_text())
     source = [s for s in manifest['sources'] if s['role'] == 'dev']
@@ -87,6 +86,7 @@ print('Pinned package installation verified', flush=True)
     add('code', '''
 import os
 os.environ['HF_HOME'] = '/tmp/womd_hf_cache'
+os.environ['HF_HUB_DISABLE_XET'] = '1'  # classic streaming download; Xet buffers chunks in RAM and OOMs the kernel
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
 import base64
@@ -132,10 +132,11 @@ torch.cuda.manual_seed_all(17)
         'show_route_geometry': True,
     }) + '''
 from huggingface_hub import HfApi
-GENERATION_BASE = ''' + repr(model) + '''
 MODEL_REVISION = HfApi().model_info('Qwen/Qwen3.5-9B').sha
-GENERATION = {**GENERATION_BASE, 'model_id': 'Qwen/Qwen3.5-9B',
-              'revision': MODEL_REVISION, 'enforce_output_schema': False}
+GENERATION = {'model_id': 'Qwen/Qwen3.5-9B', 'revision': MODEL_REVISION,
+              'max_input_tokens': 8192, 'max_new_tokens': 2048, 'max_time_s': 240.0,
+              'prefill_chunk_size': 512, 'enforce_output_schema': False,
+              'prompt_revision': 'motion_v3'}
 SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
 SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
 DEV_FIRST30_INDICES = ''' + repr(first30) + '''

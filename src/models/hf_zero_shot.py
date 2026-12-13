@@ -13,7 +13,7 @@ from src.models.trajectory_output import trajectory_output_model
 class GenerationConfig:
     """Pinned model and generation budget; defaults are project choices, not EMMA."""
 
-    model_id: str = "Qwen/Qwen2.5-7B-Instruct"
+    model_id: str = "Qwen/Qwen3.5-9B"
     revision: str = "a09a35458c702b33eeacc393d103063234e8bc28"
     max_input_tokens: int = 8192
     max_new_tokens: int = 1024
