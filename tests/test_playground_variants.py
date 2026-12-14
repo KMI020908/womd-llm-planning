@@ -35,7 +35,7 @@ class DerivedMotionTests(unittest.TestCase):
     def test_constant_motion_is_zero(self):
         obs, _ = build_observation(example_features())
         summary = derived_motion_summary(obs)
-        self.assertEqual(summary, {'accel_mps2': 0.0, 'yaw_rate_degps': 0.0, 'lane_offset_m': 0.0})
+        self.assertEqual(summary, {'accel_mps2': 0.0, 'yaw_rate_degps': 0.0, 'lane_offset_left_m': 0.0})
 
     def test_accel_and_yaw_rate_from_history(self):
         raw = example_features()
@@ -48,10 +48,11 @@ class DerivedMotionTests(unittest.TestCase):
 
     def test_lane_offset_sign(self):
         raw = example_features()
-        raw["roadgraph_samples/xyz"] = [10, 23, 3, -1, -1, -1]  # local (3, 0)
-        raw["roadgraph_samples/dir"] = [1, 0, 0, -1, -1, -1]     # local (0, -1)
+        raw["roadgraph_samples/xyz"] = [10, 23, 3, -1, -1, -1]  # local (3, 0): 3 m ahead
+        raw["roadgraph_samples/dir"] = [1, 0, 0, -1, -1, -1]     # local (0, -1): lane runs right
         obs, _ = build_observation(raw)
-        self.assertEqual(derived_motion_summary(obs)['lane_offset_m'], 3.0)
+        # ego is 3 m to the right of the lane direction -> negative (positive means left)
+        self.assertEqual(derived_motion_summary(obs)['lane_offset_left_m'], -3.0)
 
 
 class PromptVariantTests(unittest.TestCase):

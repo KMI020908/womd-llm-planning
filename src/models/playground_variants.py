@@ -27,10 +27,14 @@ SCENE FORMAT
 - Coordinates: CURRENT ego frame, x forward, y left, meters. Your current position
   is the origin; that does not mean you are stationary.
 - Sign convention: positive y, positive body yaw and positive yaw rate all mean
-  left; negative means right.
+  left; negative means right. Angles (body_yaw, velocity_yaw) are in radians.
 - Null means unobserved, not zero.
-- Map entities are ordered polylines; "yours" marks your current lane, "controls"
-  links a traffic light to a lane.
+- Map entities are ordered polylines; "yours" marks the lane nearest to you now
+  (it may end at an intersection and does not say where your route goes next);
+  "controls" links a traffic light to a lane.
+- Derived ego motion reports accel (m/s^2), yaw rate (deg/s) and
+  lane_offset_left_m: your signed distance from your lane centerline,
+  positive = you are left of it.
 - The route intent, when given, is a navigation command to follow.
 
 TASK
@@ -80,9 +84,10 @@ def derived_motion_summary(observation: Observation) -> dict:
         if best is None or distance < best:
             best = distance
             norm = math.hypot(direction[0], direction[1]) or 1.0
-            offset = (direction[0] * xyz[1] - direction[1] * xyz[0]) / norm
+            # + = ego is left of the lane centerline
+            offset = (direction[1] * xyz[0] - direction[0] * xyz[1]) / norm
     return {'accel_mps2': round(accel, 2), 'yaw_rate_degps': round(math.degrees(yaw_rate), 2),
-            'lane_offset_m': None if offset is None else round(offset, 2)}
+            'lane_offset_left_m': None if offset is None else round(offset, 2)}
 
 
 def _user_payload(content: str) -> tuple[str, dict, str]:
