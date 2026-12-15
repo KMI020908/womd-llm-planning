@@ -39,7 +39,7 @@ def build_notebook() -> None:
 # 06 · Песочница входа: один сценарий WOMD, ручные ручки, глазами
 
 **Exploratory — это не версия, не gate и не результат.** Один сценарий dev-шарда,
-Qwen3.5-9B frozen NF4, greedy, нативный thinking. Выход — 50 пространственных
+Qwen3.5-9B GGUF Q4_K_M через Ollama (llama.cpp), greedy, нативный thinking. Выход — 50 пространственных
 точек (x,y), никаких констант и детерминированного интегратора. Цель — видеть
 весь поток: какой текст читает модель, что она думает и генерирует, какие
 точки выходят. Метрик по выборке здесь нет и быть не должно.
@@ -50,7 +50,7 @@ Qwen3.5-9B frozen NF4, greedy, нативный thinking. Выход — 50 пр
 перезапускаешь целиком при смене ручек или record_index — шард и модель уже на
 месте, перекачки не будет.
 
-Ручки в ячейке PLAYGROUND: ризонинг (enable_thinking в chat template),
+Ручки в ячейке PLAYGROUND: ризонинг (think: true в запросе Ollama),
 интент маршрута (oracle-route, динамика очищена), производные движения,
 пометка светофора своей полосы, имена вместо кодов, сущности карты вместо
 россыпи точек, радиус соседей. История WOMD фиксирована на 1 с (10 шагов).
@@ -72,9 +72,7 @@ if network_check.returncode != 0:
     raise RuntimeError('DNS/Internet is unavailable. Enable Internet in Kaggle Session options and start a fresh session.')
 print('DNS preflight passed', flush=True)
 PACKAGE_PINS = {'google-cloud-storage': '3.17.1', 'google-crc32c': '1.9.0',
-                'transformers': '5.2.0', 'accelerate': '1.11.0',
-                'bitsandbytes': '0.49.2', 'huggingface-hub': '1.3.0',
-                'pydantic': '2.12.3'}
+                'zstandard': '0.25.0', 'pydantic': '2.12.3'}
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q',
                 '--disable-pip-version-check', '--retries', '1', '--timeout', '20',
                 *[f'{name}=={version}' for name, version in PACKAGE_PINS.items()]],
@@ -85,11 +83,7 @@ print('Pinned package installation verified', flush=True)
 ''')
     add('code', '''
 import os
-os.environ['HF_HOME'] = '/tmp/womd_hf_cache'
-os.environ['HF_HUB_DISABLE_XET'] = '1'
-os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'  # NF4 load peaks fragmented VRAM  # classic streaming download; Xet buffers chunks in RAM and OOMs the kernel
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
-os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -97,29 +91,28 @@ import json
 import math
 from pathlib import Path
 import shutil
+import tarfile
 import tempfile
 import time
+import urllib.request
+import zstandard
 import google_crc32c
 from google.cloud import storage
-# TensorFlow must NOT be imported before torch: it breaks torch NVML device
-# enumeration (nvmlDeviceGetHandleByPciBusId assert). It loads lazily later.
-import torch
-assert torch.cuda.is_available(), 'Select a Kaggle GPU runtime with CUDA PyTorch before continuing'
-gpu_devices = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+gpu_devices = [line.strip() for line in subprocess.run(
+    ['nvidia-smi', '--query-gpu=name', '--format=csv,noheader'],
+    capture_output=True, text=True, check=True).stdout.splitlines() if line.strip()]
 print('Allocated CUDA devices:', gpu_devices, flush=True)
 assert len(gpu_devices) == 2 and all('T4' in name for name in gpu_devices), 'This playground expects exactly two Tesla T4 GPUs'
 OUT = Path('/kaggle/working/playground_outputs')
 OUT.mkdir(parents=True, exist_ok=True)
-torch.manual_seed(17)
-torch.cuda.manual_seed_all(17)
 ''')
     add('markdown', '''
 ## Ручки и конфиг
 
 Меняешь здесь; применяются в итеративном блоке внизу. `record_index` — индекс
 записи в dev-шарде validation-00001 (первые 30 dev-сценариев протокола seed67
-лежат по индексам из списка ниже). Модель одна — Qwen3.5-9B, revision
-подставляется автоматически.
+лежат по индексам из списка ниже). Модель одна — Qwen3.5-9B GGUF Q4_K_M
+через Ollama (llama.cpp), без torch и HF-загрузки.
 ''')
     add('code', 'PLAYGROUND = ' + repr({
         'record_index': 264,
@@ -132,19 +125,14 @@ torch.cuda.manual_seed_all(17)
         'neighbor_radius_m': 50.0,
         'show_route_geometry': True,
     }) + '''
-from huggingface_hub import HfApi
-MODEL_REVISION = HfApi().model_info('Qwen/Qwen3.5-9B').sha
-GENERATION = {'model_id': 'Qwen/Qwen3.5-9B', 'revision': MODEL_REVISION,
-              'max_input_tokens': 8192, 'max_new_tokens': 4096, 'max_time_s': 240.0,
-              'prefill_chunk_size': 512, 'enforce_output_schema': False,
-              'load_in_4bit': True,  # NF4, same proven path as V7
-              'device_map': 'auto',  # split across both T4s; single-card peak OOMs at 14.5 GiB
+GENERATION = {'model_id': 'hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M',
+              'num_ctx': 16384, 'max_new_tokens': 4096, 'max_time_s': 1200.0,  # HTTP timeout
               'prompt_revision': 'motion_v3'}
 SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
 SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
 DEV_FIRST30_INDICES = ''' + repr(first30) + '''
 CODE_SHA256 = ''' + repr(hashes) + '''
-print('model:', GENERATION['model_id'], '@', MODEL_REVISION[:12])
+print('model:', GENERATION['model_id'])
 print('Dev first30 record indices:', DEV_FIRST30_INDICES)
 ''')
     for path in MODULES:
@@ -209,9 +197,9 @@ print('dev shard ready:', SHARD, SHARD.stat().st_size, 'bytes')
 ## Сканер поворотов (закомментирован по умолчанию)
 
 Пробегает весь dev-шард и для каждого сценария считает изменение курса по
-GT-будущему (5 с). Чтобы запустить, раскомментируй код ниже. **Важно: сканер
-импортирует TensorFlow, который убивает torch, если подключён до загрузки
-модели — поэтому эту ячейку перенеси ниже ячейки модели перед запуском.**
+GT-будущему (5 с). Чтобы запустить, раскомментируй код ниже. Сканер читает
+весь шард и не нужен для обычного прогона; модель Ollama живёт в отдельном
+процессе, так что эта ячейка на неё не влияет.
 ''')
     add('code', '''
 # import tensorflow as tf
@@ -239,69 +227,69 @@ GT-будущему (5 с). Чтобы запустить, раскоммент�
 print('turn scanner disabled; uncomment to run')
 ''')
     add('markdown', '''
-## Модель (frozen NF4, greedy; один раз на выбранную модель)
+## Модель: Ollama (llama.cpp), GGUF Q4_K_M (один раз за сессию)
+
+Ollama — один бинарник со своими CUDA-библиотеками; torch/transformers не нужны.
+Сервер живёт в фоне до конца сессии, модель остаётся в VRAM между прогонами
+(`keep_alive`), а на первом запросе грузится (load_duration в метриках).
+Повторный запуск ячейки переиспользует скачанный бинарник, сервер и модель.
 ''')
     add('code', '''
-requested = (GENERATION['model_id'], GENERATION['revision'])
-if 'planner' in dir() and getattr(planner, '_requested', None) == requested:
-    print('model already loaded, reuse:', requested[0])
-else:
-    if 'planner' in dir():
-        del planner
-        torch.cuda.empty_cache()
-    import gc
-    gc.collect()  # free host RAM before materializing the bf16 checkpoint
-    torch.cuda.empty_cache()  # defragment VRAM before the NF4 load peak
+OLLAMA_DIR = Path('/tmp/ollama')
+OLLAMA_URL = 'http://127.0.0.1:11434'
+if not (OLLAMA_DIR / 'bin/ollama').exists():
+    assert shutil.disk_usage('/tmp').free > 15 * 1024**3, 'Need ~15 GiB for ollama and the GGUF'
+    url = 'https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-linux-amd64.tar.zst'
+    print('downloading', url, flush=True)
+    with urllib.request.urlopen(url, timeout=600) as response:
+        with zstandard.ZstdDecompressor().stream_reader(response) as reader:
+            with tarfile.open(fileobj=reader, mode='r|') as archive:
+                archive.extractall(OLLAMA_DIR)
+print('ollama binary ready', flush=True)
+subprocess.run([str(OLLAMA_DIR / 'bin/ollama'), '--version'], check=True)
+env = {**os.environ,
+       'PATH': str(OLLAMA_DIR / 'bin') + ':' + os.environ.get('PATH', ''),
+       'OLLAMA_MODELS': '/tmp/ollama_models',
+       'OLLAMA_HOST': '127.0.0.1:11434',
+       'OLLAMA_NUM_PARALLEL': '1'}
 
-    def ram_free_gb() -> float:
-        with open('/proc/meminfo') as meminfo:
-            for line in meminfo:
-                if line.startswith('MemAvailable'):
-                    return int(line.split()[1]) / 1024**2
-        return -1.0
-    print(f'RAM free before load: {ram_free_gb():.1f} GB', flush=True)
-    import importlib.metadata as _md
-    import torch as _torch
-    print('versions:', {p: _md.version(p) for p in ('torch', 'transformers', 'bitsandbytes', 'accelerate')},
-          '; cuda:', _torch.version.cuda, flush=True)
-    assert shutil.disk_usage('/tmp').free > 22 * 1024**3, 'Need at least 22 GiB for model cache'
-    from huggingface_hub import snapshot_download
-    for attempt in range(3):
-        try:
-            snapshot_download(GENERATION['model_id'], revision=GENERATION['revision'])
-            break
-        except Exception as error:
-            print(f'download attempt {attempt + 1} failed: {type(error).__name__}: {str(error)[:150]}',
-                  flush=True)
-            if attempt == 2:
-                raise
-    print('weights snapshot complete', flush=True)
-    model_load_start = time.perf_counter()
-    print('step 1/4: from_pretrained ...', flush=True)
-    planner = HybridTextPlanner(GenerationConfig(**GENERATION), SceneTextConfig(**SCENE))
-    print(f'step 2/4: weights loaded; RAM free {ram_free_gb():.1f} GB; '
-          f'VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB', flush=True)
-    planner._requested = requested
-    model_load_s = time.perf_counter() - model_load_start
-    assert not planner.model.training and not any(p.requires_grad for p in planner.model.parameters())
-    print('step 3/4: warmup ...', flush=True)
+def ollama_up() -> bool:
     try:
-        planner.warmup()
-    except Exception as error:
-        print('warmup failed, continuing without it:', type(error).__name__, str(error)[:200], flush=True)
-    torch.cuda.synchronize()
-    print(f'step 4/4: RAM free {ram_free_gb():.1f} GB; '
-          f'VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB', flush=True)
-    print(f'model load: {model_load_s:.1f} s; peak allocated: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB')
+        urllib.request.urlopen(OLLAMA_URL + '/api/tags', timeout=2).close()
+        return True
+    except OSError:
+        return False
+
+if ollama_up():
+    print('ollama serve already running, reuse', flush=True)
+else:
+    server_log = open('/tmp/ollama_serve.log', 'w')
+    server = subprocess.Popen([str(OLLAMA_DIR / 'bin/ollama'), 'serve'], env=env,
+                              stdout=server_log, stderr=subprocess.STDOUT)
+    for _ in range(60):
+        if ollama_up():
+            break
+        time.sleep(2)
+    else:
+        raise RuntimeError('ollama server did not start; see /tmp/ollama_serve.log')
+    print('ollama serve is up', flush=True)
+pull_start = time.perf_counter()
+pull = subprocess.run([str(OLLAMA_DIR / 'bin/ollama'), 'pull', GENERATION['model_id']], env=env,
+                      capture_output=True, text=True, timeout=1800)
+print(pull.stdout[-500:], pull.stderr[-500:], flush=True)
+assert pull.returncode == 0, 'ollama pull failed'
+print(f'pull: {time.perf_counter() - pull_start:.1f} s', flush=True)
+print(subprocess.run([str(OLLAMA_DIR / 'bin/ollama'), 'list'], env=env,
+                     capture_output=True, text=True).stdout, flush=True)
 ''')
     add('markdown', '''
 ## Итеративный блок — запускать отсюда и вниз
 
 Сюда возвращаешься при смене record_index или ручек: выдели следующую ячейку и
-Run → Run After. Шард и модель уже в памяти, повторной загрузки не будет.
+Run → Run After. Шард и модель уже на месте, повторной загрузки не будет.
 ''')
     add('code', '''
-import tensorflow as tf  # lazy, AFTER the model is on GPU: TF-before-torch kills NVML
+import tensorflow as tf  # lazy; only needed to parse the TFRecord shard
 try:
     tf.config.set_visible_devices([], 'GPU')
 except RuntimeError:
@@ -352,7 +340,8 @@ print('ROUTE INTENT:', json.dumps(intent_text))
 
 Собираем сообщения: user — та же сцена, что у V7 (named ego), плюс ручки;
 system — компактный контракт под выход точками. Ниже печатается **весь**
-system- и user-текст без сокращений и число токенов входа.
+system- и user-текст без сокращений. Шаблон чата применит Ollama; число токенов
+входа (`prompt_eval_count`) появится в метриках ответа.
 ''')
     add('code', '''
 scene_cfg = SceneTextConfig(**SCENE)
@@ -381,56 +370,53 @@ print(messages[0]['content'])
 print('=' * 30, 'USER', '=' * 30)
 print(messages[1]['content'])
 ''')
-    add('code', '''
-from transformers import AutoTokenizer
-tokenizer = AutoTokenizer.from_pretrained(GENERATION['model_id'],
-    revision=GENERATION['revision'], trust_remote_code=False)
-rendered = tokenizer.apply_chat_template(
-    messages, tokenize=False, add_generation_prompt=True,
-    enable_thinking=PLAYGROUND['use_reasoning'])
-prompt_tokens = len(tokenizer(rendered, add_special_tokens=False).input_ids)
-print('prompt tokens:', prompt_tokens, '; budget:', GENERATION['max_input_tokens'])
-assert prompt_tokens <= GENERATION['max_input_tokens'], 'Overflow: disable knobs or trim the scene'
-''')
     add('markdown', '''
 ## Генерация и RAW OUTPUT
+
+Запрос к локальному Ollama `/api/chat`: greedy (`temperature: 0`), лимит
+`num_predict`, контекст `num_ctx`, thinking включается ручкой `use_reasoning`.
+Ollama сам применяет chat template GGUF-модели и возвращает `thinking` и
+`response` раздельно плюс метрики (`prompt_eval_count`, `eval_count`, tok/s,
+`load_duration`). Первый запрос после старта дополнительно грузит модель в VRAM.
 ''')
     add('code', '''
-device = next(planner.model.parameters()).device
-inputs = tokenizer(rendered, return_tensors='pt').to(device)
-torch.cuda.synchronize()
-
-def generate():
-    with torch.inference_mode():
-        return planner.model.generate(
-            **inputs, do_sample=False, num_beams=1,
-            max_new_tokens=GENERATION['max_new_tokens'], max_time=GENERATION['max_time_s'],
-            use_cache=True, prefill_chunk_size=GENERATION['prefill_chunk_size'], logits_to_keep=1,
-            pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
-
+body = json.dumps({
+    'model': GENERATION['model_id'],
+    'messages': messages,
+    'stream': False,
+    'think': PLAYGROUND['use_reasoning'],
+    'keep_alive': '1h',
+    'options': {'temperature': 0,
+                'num_predict': GENERATION['max_new_tokens'],
+                'num_ctx': GENERATION['num_ctx']},
+}).encode()
 generation_start = time.perf_counter()
-try:
-    output = generate()
-except ValueError as error:
-    if 'prefill chunking' not in str(error):
-        raise
-    print('prefill chunking unsupported by this model cache; retrying without it', flush=True)
-    GENERATION['prefill_chunk_size'] = None
-    def generate():
-        with torch.inference_mode():
-            return planner.model.generate(
-                **inputs, do_sample=False, num_beams=1,
-                max_new_tokens=GENERATION['max_new_tokens'], max_time=GENERATION['max_time_s'],
-                use_cache=True, logits_to_keep=1,
-                pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
-    output = generate()
-generated = output[0, inputs.input_ids.shape[1]:]
-raw_response = tokenizer.decode(generated, skip_special_tokens=True)
-torch.cuda.synchronize()
+with urllib.request.urlopen(
+        urllib.request.Request(OLLAMA_URL + '/api/chat', data=body,
+                               headers={'Content-Type': 'application/json'}),
+        timeout=GENERATION['max_time_s']) as response:
+    result = json.loads(response.read())
 generation_s = time.perf_counter() - generation_start
-print(f'generation: {generation_s:.1f} s; generated tokens: {len(generated)}')
+message = result.get('message') or {}
+thinking = message.get('thinking') or ''
+raw_response = message.get('content') or ''
+generated_tokens = int(result.get('eval_count', 0))
+eval_duration = result.get('eval_duration') or 0
+tok_s = generated_tokens / (eval_duration / 1e9) if eval_duration else 0.0
+prompt_tokens = int(result.get('prompt_eval_count', 0))
+prompt_eval_duration = result.get('prompt_eval_duration') or 0
+prompt_tok_s = prompt_tokens / (prompt_eval_duration / 1e9) if prompt_eval_duration else 0.0
+load_s = (result.get('load_duration') or 0) / 1e9
+print('=' * 30, 'THINKING', '=' * 30)
+print(thinking)
 print('=' * 30, 'RAW OUTPUT', '=' * 30)
 print(raw_response)
+print(f'generation: {generation_s:.1f} s; load: {load_s:.1f} s; '
+      f'prompt tokens: {prompt_tokens} ({prompt_tok_s:.0f} tok/s); '
+      f'completion tokens: {generated_tokens} ({tok_s:.1f} tok/s); '
+      f'done_reason: {result.get("done_reason")}', flush=True)
+if prompt_tokens >= GENERATION['num_ctx'] - GENERATION['max_new_tokens']:
+    print('WARNING: prompt is close to num_ctx; answer may be truncated by context', flush=True)
 ''')
     add('markdown', '''
 ## Разбор: строгая валидация 50 точек, без ремонта
@@ -443,12 +429,12 @@ print(raw_response)
 extracted = extract_reasoned_json(raw_response)
 prediction = None
 if extracted is None:
-    if len(generated) >= GENERATION['max_new_tokens']:
+    if result.get('done_reason') == 'length' or generated_tokens >= GENERATION['max_new_tokens']:
         print('NO VALID WAYPOINTS JSON: token budget exhausted mid-answer '
-              f'({len(generated)} tokens); thinking likely consumed the budget')
+              f'({generated_tokens} tokens); thinking likely consumed the budget')
     else:
         print('NO VALID WAYPOINTS JSON: model answered without a valid 50-point object '
-              f'({len(generated)} tokens)')
+              f'({generated_tokens} tokens)')
 else:
     prediction, error = parse_trajectory(extracted)
     assert error is None, f'Invalid waypoints: {error}'
