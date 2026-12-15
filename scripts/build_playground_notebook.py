@@ -126,7 +126,7 @@ OUT.mkdir(parents=True, exist_ok=True)
         'show_route_geometry': True,
     }) + '''
 GENERATION = {'model_id': 'hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M',
-              'num_ctx': 16384, 'max_new_tokens': 4096, 'max_time_s': 1200.0,  # HTTP timeout
+              'num_ctx': 65536, 'max_new_tokens': 65536, 'max_time_s': 3600.0,  # HTTP timeout
               'prompt_revision': 'motion_v3'}
 SCENE = {**''' + repr(scene) + ''', 'neighbor_radius_m': PLAYGROUND['neighbor_radius_m']}
 SOURCE_INFO = json.loads(''' + repr(json.dumps(source)) + ''')
@@ -373,8 +373,9 @@ print(messages[1]['content'])
     add('markdown', '''
 ## Генерация и RAW OUTPUT
 
-Запрос к локальному Ollama `/api/chat`: greedy (`temperature: 0`), лимит
-`num_predict`, контекст `num_ctx`, thinking включается ручкой `use_reasoning`.
+Запрос к локальному Ollama `/api/chat`: sampling (`temperature: 0.6`,
+`top_p: 0.95`, `top_k: 20`, `min_p: 0`), лимит `num_predict`, контекст `num_ctx`,
+thinking включается ручкой `use_reasoning`.
 Ollama сам применяет chat template GGUF-модели и возвращает `thinking` и
 `response` раздельно плюс метрики (`prompt_eval_count`, `eval_count`, tok/s,
 `load_duration`). Первый запрос после старта дополнительно грузит модель в VRAM.
@@ -386,7 +387,7 @@ body = json.dumps({
     'stream': False,
     'think': PLAYGROUND['use_reasoning'],
     'keep_alive': '1h',
-    'options': {'temperature': 0,
+    'options': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'min_p': 0,
                 'num_predict': GENERATION['max_new_tokens'],
                 'num_ctx': GENERATION['num_ctx']},
 }).encode()
